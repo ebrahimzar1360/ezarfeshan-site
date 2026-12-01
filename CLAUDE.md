@@ -205,8 +205,17 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   `*-scene.ts` modules and `three/kit.ts`.
 - **Inner pages** open with `PageBand` (forest, grid, one line of lead); closing
   invitation is `CtaBand`. Gold *type* is allowed only on forest.
-- **Logo**: `public/brand/ez-monogram*.webp` are cut from the owner's logo sheet by
-  `tools/logo/crop-sheet.mjs`; `Logo` renders them with live text beside.
+- **Logo**: `public/brand/ez-monogram*.webp` are cut by `tools/logo/cut-v5.mjs`;
+  `Logo` renders the mark and the Persian name only — no Latin name, no
+  "Management × AI" subline (owner, 1405/09: English on an all-Persian page reads
+  as decoration).
+- **Header** (1405/09) is a floating glass bar (`.glass-bar`, § GLASS HEADER).
+  `HeaderTone` samples what is under it and sets `data-tone`: dark glass with
+  paper type and the gold button over any `.tone-inverse` section, light glass
+  elsewhere. A page whose `#main` opens with a `.tone-inverse` element lets it
+  run up under the header (`margin-block-end: -6rem` via `:has()`), and a
+  PageBand in that spot pads its top by 6rem. A new page that opens with a dark
+  section gets this for free; one that opens light keeps a normal strip.
 - **Projects** are the CMS section `projects.items`, mapped by `getProjects()` in
   `lib/content/projects.ts`. A project without an image shows a drawn mock.
 - **Contact** has four channels and a four-field form → `/api/contact`, stored as a

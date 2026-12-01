@@ -23,7 +23,7 @@ export async function Footer() {
     <footer className="tone-inverse bg-forest">
       <Container className="py-12 md:py-14">
         <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-          <Logo tone="light" name={identity.name} nameLatin={identity.nameLatin} subline={identity.logoSubline} />
+          <Logo tone="light" name={identity.name} />
 
           {footer.showMainNav && (
             <nav aria-label="ناوبری فوتر">
