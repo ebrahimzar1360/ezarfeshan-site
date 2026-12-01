@@ -908,10 +908,32 @@ samp {
   .fill-gold-d2 { fill: color-mix(in oklab, var(--color-gold) 90%, var(--color-ink)); }
 
   /* ---- hero photograph (Hero.tsx) ---------------------------------
-     The picture fades in once and then stays still. No light sweeps, dust,
-     blur-in or drift (removed 1405/09: they read as generated).
+     The owner's own portrait at his desk, on the end side (left in RTL),
+     fading into the burgundy ground toward the copy. No light sweeps, dust or
+     drift (removed 1405/09: they read as generated); the picture fades in once.
      cue: a thin line with a bead running down it, at the foot. */
-  .hp-in { animation: hp-in 1400ms var(--ease-brand) both; }
+  .hp-portrait {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 100%;
+    /* small screens: the picture takes the top and fades out above the copy,
+       which sits at the foot on the plain ground */
+    inset-block-end: auto;
+    height: 64%;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    animation: hp-in 1400ms var(--ease-brand) both;
+  }
+  @media (min-width: 48rem) {
+    .hp-portrait {
+      inset-block-end: 0;
+      height: auto;
+      width: 48%;
+      /* the copy is on the start side; in RTL that is physically right, so the
+         fade runs toward the right edge of the picture */
+      mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+    }
+  }
   .hp-rule {
     display: block;
     width: 4.5rem;
@@ -1134,7 +1156,7 @@ samp {
 }
 @media (prefers-reduced-motion: reduce) {
   .ha-in, .ha-float, .ha-spin, .ha-pulse, .ha-glow, .hero-rise { animation: none; }
-  .hp-in, .hp-cue::after { animation: none; }
+  .hp-portrait, .hp-cue::after { animation: none; }
   .pj-poster, .pj-canvas, .pj-step { transition: none; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }
