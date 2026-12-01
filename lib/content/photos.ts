@@ -1,7 +1,6 @@
 /**
  * The owner's image pack (public/site-images/, 1405/07/27): generated,
  * illustrative photographs, all 16:9 WebP, with the alt text the pack ships.
- * The homepage hero is the exception: a real portrait (see homeHero).
  * None of the others shows the owner's face and none is a screenshot of a real
  * product — project pictures are marked «تصویر مفهومی» where they appear.
  *
@@ -30,9 +29,8 @@ const photo = (name: string, alt: string, width: number, height: number): SitePh
 })
 
 export const PHOTOS = {
-  // the one real photograph here: the owner at his desk, graded by
-  // tools/photos/grade-hero.mjs from brand-source/photos/IMG_0242.jpeg
-  homeHero: photo('home-hero-portrait', 'ابراهیم زرفشان پشت میز کارش', 1100, 1465),
+  // toned down from the pack's original by tools/photos/grade-office.mjs
+  homeHero: photo('home-hero', 'از آشفتگی عملیات روزمره تا مدیریت داده‌محور و منظم', 1536, 864),
   aboutWorkplace: photo('about-workplace', 'فضای مدیریت واقعی در کنار تعمیرگاه و خدمات خودرویی', 1536, 864),
   systems: photo('systems-four-layers', 'شبکه‌ای فیزیکی از اجزای فرایند و داده، متصل به یکدیگر', 1536, 864),
   performance: photo('performance-evaluation', 'کار با نمودارهای عملکرد و شاخص‌های مدیریتی روی لپ‌تاپ', 510, 287),
