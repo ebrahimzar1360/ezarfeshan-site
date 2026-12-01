@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import { HeroStage } from './HeroStage'
 
 /**
  * The homepage hero's central graphic, drawn in SVG so it scales cleanly and
@@ -13,9 +12,10 @@ import { HeroStage } from './HeroStage'
  *
  * Colours come from the theme tokens (fill-forest, stroke-gold…), never hex.
  *
- * This SVG is also the poster for the 3D stage (HeroStage → hero-scene.ts).
- * When WebGL draws its first frame the slab and monogram here (.ha-core) fade
- * out and the real solids take their place; the rings and nodes stay. The four
+ * The 3D stage (HeroStage → hero-scene.ts) is not mounted since the ribbon
+ * logo replaced the old EZ (1405/09): its solids are extruded from the old
+ * mark's outlines (monogram-shapes.ts) and would show the retired logo. The
+ * raster ribbon mark floats on the slab instead. The four
  * floating cards that used to sit around the mark were removed at the owner's
  * request (1405/07/26) so the logo stands alone.
  */
@@ -115,19 +115,18 @@ export function HeroArt() {
             <ellipse cx="290" cy="338" rx="74" ry="17" className="fill-forest-deep/45" filter="url(#ha-soft)" />
             <g className="ha-float" style={delay(0.2, 9)}>
               <image
-                href="/brand/ez-monogram.webp"
-                x="190"
-                y="152"
-                width="200"
-                height="186"
-                preserveAspectRatio="xMidYMid meet"
+                href="/brand/ez-monogram-light.webp"
+                x="150"
+                y="160"
+                width="280"
+                height="170"
+                preserveAspectRatio="xMidYMax meet"
               />
             </g>
           </g>
         </g>
 
       </svg>
-      <HeroStage />
     </div>
   )
 }

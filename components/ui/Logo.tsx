@@ -6,9 +6,10 @@ import Link from 'next/link'
  * thin gold rule, then the name as live text, the Latin name in spaced
  * capitals and the subline ("Management × AI") with its × in gold.
  *
- * The monogram is a raster cut from that sheet (tools/logo/crop-sheet.mjs). The
- * `light` tone swaps in the variant whose emerald pieces are ivory, for the
- * dark footer. The × is a mark, not reading text: on the light ground it takes
+ * The mark is the owner's burgundy/champagne ribbon EZ (tools/logo/cut-v5.mjs).
+ * On light paper it sits in its own dark tile, as the brand sheet's app icon
+ * does — its ribbon shading is the ground colour and cannot be keyed onto ivory.
+ * The `light` tone, for the dark footer, uses the mark keyed off its ground. The × is a mark, not reading text: on the light ground it takes
  * the dark gold stop (3.23:1, above the 3:1 for graphics), never Warm Gold.
  */
 export function Logo({
@@ -33,11 +34,11 @@ export function Logo({
       <Image
         src={light ? '/brand/ez-monogram-light.webp' : '/brand/ez-monogram.webp'}
         alt=""
-        width={640}
-        height={621}
-        sizes="48px"
+        width={light ? 640 : 256}
+        height={light ? 389 : 256}
+        sizes={light ? '80px' : '48px'}
         priority
-        className="h-11 w-auto shrink-0"
+        className={`h-11 w-auto shrink-0 ${light ? '' : 'rounded-[22%] shadow-sm'}`}
       />
       <span aria-hidden className="h-10 w-px shrink-0 bg-gold" />
       <span className="flex flex-col leading-none">

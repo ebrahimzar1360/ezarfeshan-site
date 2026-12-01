@@ -19,8 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     authors: [{ name: identity.name }],
     icons: {
-      icon: [{ url: '/brand/favicon.svg', type: 'image/svg+xml' }],
-      apple: [{ url: '/brand/icon-maskable.svg' }],
+      icon: [
+        { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/brand/favicon-64.png', sizes: '64x64', type: 'image/png' },
+      ],
+      apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180' }],
     },
     openGraph: {
       type: 'website',

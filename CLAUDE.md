@@ -145,8 +145,16 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   light sweep, rising dust motes, scroll cue) and a pointer lean from
   `HeroParallax`. All of it stops under reduced motion. **No 3D in the hero** —
   the 3D monogram (HeroArt, below) closes the homepage, in the `home.cta` band.
-- **Brand sheet v4** (`brand-source/logo-sheet-v4.webp`) is the source of the
-  logo, palette and finishes: Deep Emerald `#0F4D3F`, Warm Gold `#D4AF6B`, Warm
+- **Brand sheet v5** (`brand-source/logo-sheet-v5.webp`, 1405/09, burgundy and
+  champagne) replaced v4's emerald: deep burgundy `#6A0D2B` (token `forest`),
+  dark burgundy `#2A0611` (`forest-deep`), champagne `#D8B385` (`gold`), cream
+  `#F6EFE6` (`paper`). The token *names* are v4's on purpose — no component
+  changed. The ribbon logo (`brand-source/logo-main-v5.webp`) is cut by
+  `tools/logo/cut-v5.mjs` (`npm run logo`): a dark tile on light grounds, a keyed
+  cut on dark ones; favicons are PNG tiles. The 3D monogram is the *old* mark's
+  outlines, so `HeroStage` is not mounted any more; the raster mark floats on
+  HeroArt's slab instead. Notes below on v4's vector/3D logo are historical.
+  v4 was: Deep Emerald `#0F4D3F`, Warm Gold `#D4AF6B`, Warm
   Ivory `#F8F4EC`, Charcoal `#1F2937`. Solid `bg-gold`/`bg-forest`/
   `bg-forest-deep` carry the sheet's metallic gold / emerald gradients
   (`--metal-*`, § BRAND FINISH in globals.css); tints stay flat. The raster
