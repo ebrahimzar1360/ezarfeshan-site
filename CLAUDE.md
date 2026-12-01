@@ -188,10 +188,12 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   off-screen; shared helpers in `components/site/three/` — `gate.ts` has no
   three.js and is the only part client islands may import, `kit.ts` is for the
   scene modules):
-  - *Pillars* ("از شفافیت تا هوشمندی") are scroll beats like the RCA site's
-    R/C/A: `PillarsJourney` + `pillars-scene.ts`, one particle cloud that takes
-    each card's shape (`pillar-forms.ts`). The drawn `PillarIllustration` is the
-    poster and the no-WebGL picture.
+  - *Pillars* ("از شفافیت تا هوشمندی", reworked 1405/09) are still scroll
+    beats, but without 3D: a sticky framed board (`PillarsBoard`, SVG + CSS
+    transitions, `.pb-*`) whose nine sheets go scattered (processes) -> grid
+    (systems) -> lit network with a burgundy hub (ai), by each card's CMS
+    `kind`, with a three-step stepper under it. The particle cloud it replaced
+    read as generated.
   - *Projects* on the homepage are a roadmap grouped by the CMS status
     (`ProjectsRoadmap` + `projects-scene.ts`), like RCA's "از ایده تا محصول".
   - *Articles* on the homepage get 3D topic renders and a mouse tilt (`Tilt`).

@@ -3,10 +3,10 @@ import { getSection } from '@/lib/cms/content'
 import { PillarsJourney } from './PillarsJourney'
 
 /**
- * "از شفافیت تا هوشمندی" — one scroll beat per card, as the RCA site walks
- * through R, C and A: the card in view on the reading side, a 3D figure of its
- * pillar on the other, flowing into the next figure as the visitor scrolls.
- * Copy and order come from the CMS (home.pillars), unchanged; the figures are
+ * "از شفافیت تا هوشمندی" — one scroll beat per card: the step's text on the
+ * reading side, a framed board on the other that changes with it (scattered
+ * sheets -> a grid -> a lit network; PillarsBoard). Copy, order and each
+ * step's picture (`kind`) come from the CMS (home.pillars); the board is
  * decorative.
  */
 export async function Pillars() {

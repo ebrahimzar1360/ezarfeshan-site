@@ -1070,9 +1070,77 @@ samp {
     50% { opacity: 1; }
   }
 
-  /* ---- pillars journey (PillarsJourney) ---------------------------
-     The stage shows the active card's drawn illustration until the particle
-     scene has drawn, then the canvas takes over. */
+  /* ---- pillars journey (PillarsJourney + PillarsBoard), pb- = pillars board ----
+     Nine sheets on a drafting board. Each sheet is placed by a CSS transform
+     from its own variables, so moving between the three states is a plain
+     transition: scattered (processes) -> grid (systems) -> grid + network (ai). */
+  .pb-frame { --grid-size: 40px; }
+  .pb-board { overflow: visible; }
+  .pb-tile {
+    transform: translate(var(--gx), var(--gy));
+    transition: transform 900ms var(--ease-brand) calc(var(--i) * 35ms);
+  }
+  .pb-board[data-state='processes'] .pb-tile { transform: translate(var(--sx), var(--sy)) rotate(var(--sr)); }
+  .pb-sheet {
+    fill: var(--bg-raised);
+    stroke: var(--border-strong);
+    stroke-width: 1;
+    filter: drop-shadow(0 6px 10px var(--ink-06));
+    transition: fill 600ms var(--ease-brand), stroke 600ms var(--ease-brand);
+  }
+  .pb-head { fill: color-mix(in oklab, var(--color-forest) 55%, transparent); transition: fill 600ms var(--ease-brand); }
+  .pb-line { fill: var(--ink-12); transition: fill 600ms var(--ease-brand); }
+  .pb-path { opacity: 0; transition: opacity 500ms var(--ease-brand); }
+  .pb-board[data-state='processes'] .pb-path { opacity: 1; transition-delay: 500ms; }
+  .pb-net path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.7; transition: stroke-dashoffset 900ms var(--ease-brand); }
+  .pb-board[data-state='ai'] .pb-net path { stroke-dashoffset: 0; transition-delay: 350ms; }
+  .pb-chart, .pb-core { opacity: 0; transition: opacity 500ms var(--ease-brand); }
+  .pb-board[data-state='ai'] .pb-chart { opacity: 1; transition-delay: 700ms; }
+  /* ai: the middle sheet becomes the hub */
+  .pb-board[data-state='ai'] .pb-hub .pb-sheet { fill: var(--color-forest); stroke: var(--color-forest); }
+  .pb-board[data-state='ai'] .pb-hub .pb-head,
+  .pb-board[data-state='ai'] .pb-hub .pb-line { fill: transparent; }
+  .pb-board[data-state='ai'] .pb-core { opacity: 1; transition-delay: 500ms; }
+  .pb-pulse { transform-box: fill-box; transform-origin: center; animation: pb-pulse 2.6s ease-out infinite; }
+  @keyframes pb-pulse {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(2.4); opacity: 0; }
+  }
+  /* the stepper under the board */
+  .pb-step {
+    display: flex;
+    flex-direction: column;
+    gap: --spacing(1.5);
+    font-size: var(--text-200);
+    font-weight: 700;
+    color: var(--text-subtle);
+    transition: color 300ms var(--ease-brand);
+  }
+  .pb-step-bar { height: 3px; border-radius: 2px; background: var(--border); position: relative; overflow: hidden; }
+  .pb-step-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--metal-gold);
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+    transition: transform 600ms var(--ease-brand);
+  }
+  .pb-step.is-done .pb-step-bar::after,
+  .pb-step.is-on .pb-step-bar::after { transform: none; }
+  .pb-step.is-on { color: var(--text); }
+  /* the text of the step not in view steps back */
+  .pb-text { opacity: 0.35; transition: opacity 500ms var(--ease-brand); }
+  .pb-text.is-on { opacity: 1; }
+  .pb-num {
+    font-size: clamp(2.6rem, 2rem + 2.2vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--link);
+  }
+
+  /* poster / canvas cross-fade, used by the projects roadmap's 3D stage: the
+     drawn poster shows until the scene has drawn, then the canvas takes over */
   .pj-poster {
     opacity: 0;
     transform: scale(0.94);
@@ -1082,29 +1150,6 @@ samp {
   [data-live] .pj-poster { opacity: 0; }
   .pj-canvas { opacity: 0; transition: opacity 800ms var(--ease-brand); }
   [data-live] .pj-canvas { opacity: 1; }
-  /* the big index beside each card's title, like the RCA letters */
-  .pj-glyph {
-    font-size: clamp(3.2rem, 2.4rem + 3vw, 4.6rem);
-    font-weight: 900;
-    line-height: 1;
-    color: var(--link);
-    padding-inline-end: --spacing(5);
-    border-inline-end: 3px solid var(--accent);
-  }
-  .pj-step {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: --spacing(1.5) --spacing(3);
-    font-size: var(--text-200);
-    font-weight: 700;
-    color: var(--text-subtle);
-    transition: background-color 300ms var(--ease-brand), color 300ms var(--ease-brand);
-  }
-  .pj-step.is-on {
-    border-color: var(--color-forest);
-    background: var(--color-forest);
-    color: var(--color-paper);
-  }
 
   /* ---- projects roadmap (ProjectsRoadmap), rm- = roadmap -------------------------- */
   .rm-roadmap {
@@ -1202,7 +1247,9 @@ samp {
   .ha-in, .ha-float, .ha-spin, .ha-pulse, .ha-glow, .hero-rise { animation: none; }
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
-  .pj-poster, .pj-canvas, .pj-step { transition: none; }
+  .pj-poster, .pj-canvas { transition: none; }
+  .pb-tile, .pb-sheet, .pb-path, .pb-net path, .pb-chart, .pb-core, .pb-step, .pb-step-bar::after, .pb-text { transition: none; }
+  .pb-pulse { animation: none; opacity: 0; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }
 }
