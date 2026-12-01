@@ -85,7 +85,7 @@ export function PillarsJourney({ cards }: { cards: Card[] }) {
     <div ref={rootRef} className="relative lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-16" data-live={live || undefined}>
       {/* board: first in the DOM so it sticks above the text on a phone; the end column on a wide screen */}
       <div className="sticky top-0 z-10 -mx-[clamp(1.25rem,5vw,4rem)] bg-bg px-[clamp(1.25rem,5vw,4rem)] pt-24 pb-3 lg:order-last lg:top-28 lg:pt-0 lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:self-start">
-        <div className="pb-frame bp-grid card-v3 flex h-[36svh] flex-col p-3 lg:h-[min(34rem,calc(100svh-9rem))] lg:p-6">
+        <div className="flex h-[40svh] flex-col lg:h-[min(36rem,calc(100svh-9rem))]">
           <div className="relative min-h-0 flex-1">
             {cards.map((c, i) => (
               <div

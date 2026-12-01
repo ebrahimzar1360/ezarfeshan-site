@@ -1,70 +1,74 @@
 /**
- * The drawn illustration of a pillar card (process, system, AI). It is the
- * poster of the pillars' 3D stage and the whole picture where WebGL is not
- * available. Decorative SVG; colours from tokens.
+ * The drawn picture of a pillar (process, system, AI): the poster of the
+ * pillars' 3D stage and the whole picture where WebGL is not available. Same
+ * symbols as the 3D objects (pillars-scene.ts): meshed gears; a database stack
+ * under a shield with a check; a bulb with a gear inside. Decorative SVG;
+ * colours from tokens.
  */
 export type Kind = 'processes' | 'systems' | 'ai'
+
+/** a gear path: `n` teeth around a ring, centred on (cx, cy) */
+function gear(cx: number, cy: number, n: number, rOut: number, rIn: number) {
+  const step = (Math.PI * 2) / n
+  let d = ''
+  for (let i = 0; i < n; i++) {
+    const a = i * step
+    const pts: [number, number][] = [
+      [rIn, a],
+      [rOut, a + step * 0.18],
+      [rOut, a + step * 0.48],
+      [rIn, a + step * 0.66],
+    ]
+    pts.forEach(([r, t], j) => {
+      d += `${i === 0 && j === 0 ? 'M' : 'L'}${(cx + Math.cos(t) * r).toFixed(2)} ${(cy + Math.sin(t) * r).toFixed(2)}`
+    })
+  }
+  return d + 'Z'
+}
 
 export function PillarIllustration({ kind, className = 'size-32' }: { kind: Kind; className?: string }) {
   return (
     <svg viewBox="0 0 96 96" aria-hidden focusable="false" className={className}>
-      <ellipse cx="48" cy="84" rx="30" ry="6" className="fill-forest-deep/10" />
+      <ellipse cx="48" cy="88" rx="26" ry="4" className="fill-forest-deep/10" />
       {kind === 'processes' && (
         <g>
-          <rect x="20" y="12" width="46" height="62" rx="7" className="fill-white stroke-forest/25" strokeWidth="1.4" />
-          <rect x="28" y="22" width="22" height="5" rx="2.5" className="fill-forest/35" />
-          <rect x="28" y="33" width="30" height="4" rx="2" className="fill-forest/18" />
-          <rect x="28" y="42" width="26" height="4" rx="2" className="fill-forest/18" />
-          {[0, 1, 2].map((i) => (
-            <rect key={i} x={29 + i * 9} y={64 - [8, 14, 20][i]!} width="6" height={[8, 14, 20][i]} rx="1.5" className={i === 2 ? 'fill-gold' : 'fill-emerald'} />
-          ))}
-          <circle cx="62" cy="58" r="15" className="fill-white/70 stroke-gold" strokeWidth="4" />
-          <path d="M55 58l5 5 8-9" className="fill-none stroke-emerald" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M73 69l10 10" className="stroke-gold" strokeWidth="5" strokeLinecap="round" />
+          <path d={gear(40, 50, 14, 22, 17.5)} className="fill-forest" />
+          <circle cx="40" cy="50" r="7" className="fill-gold" />
+          <path d={gear(66, 30, 10, 15, 12)} className="fill-gold" />
+          <circle cx="66" cy="30" r="4.5" className="fill-forest" />
+          <path d={gear(62, 72, 8, 12, 9.5)} className="fill-emerald" />
+          <circle cx="62" cy="72" r="3.6" className="fill-gold" />
         </g>
       )}
       {kind === 'systems' && (
         <g>
-          {[
-            { y: 62, top: 'fill-sand', left: 'fill-sand-d1', right: 'fill-sand-d2' },
-            { y: 50, top: 'fill-gold', left: 'fill-gold-d1', right: 'fill-gold-d2' },
-            { y: 38, top: 'fill-emerald', left: 'fill-forest-deep', right: 'fill-forest' },
-          ].map((s) => (
-            <g key={s.y}>
-              <polygon points={`18,${s.y} 48,${s.y + 15} 48,${s.y + 23} 18,${s.y + 8}`} className={s.left} />
-              <polygon points={`48,${s.y + 15} 78,${s.y} 78,${s.y + 8} 48,${s.y + 23}`} className={s.right} />
-              <polygon points={`48,${s.y - 15} 78,${s.y} 48,${s.y + 15} 18,${s.y}`} className={`${s.top} stroke-white/40`} strokeWidth="1" />
+          {[62, 48, 34].map((y, i) => (
+            <g key={y}>
+              <rect x="16" y={y - 6} width="44" height="12" className={i === 1 ? 'fill-emerald' : 'fill-forest'} />
+              <ellipse cx="38" cy={y + 6} rx="22" ry="6" className={i === 1 ? 'fill-emerald' : 'fill-forest'} />
+              <ellipse cx="38" cy={y - 6} rx="22" ry="6" className="fill-forest-deep/40" />
+              {[0, 1, 2].map((k) => (
+                <circle key={k} cx={46 + k * 4.5} cy={y + 4 + k * 0.4} r="1.3" className="fill-gold" />
+              ))}
             </g>
           ))}
+          <ellipse cx="38" cy="28" rx="22" ry="6" className="fill-forest" />
+          <path d="M70 40c5 2 9 2 13 1v14c0 9-6 15-13 18-7-3-13-9-13-18V41c4 1 8 1 13-1z" className="fill-gold" />
+          <path d="M64 56l4 4 8-9" className="fill-none stroke-forest" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       )}
       {kind === 'ai' && (
         <g>
-          <circle cx="48" cy="46" r="32" className="fill-white stroke-emerald/35" strokeWidth="1.6" />
-          {(
-            [
-              [34, 34, 36, 60],
-              [34, 34, 62, 32],
-              [62, 32, 50, 50],
-              [34, 34, 50, 50],
-              [50, 50, 36, 60],
-              [50, 50, 64, 62],
-              [62, 32, 64, 62],
-            ] as const
-          ).map(([x1, y1, x2, y2], i) => (
-            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} className="stroke-forest/45" strokeWidth="1.8" />
+          <ellipse cx="48" cy="46" rx="34" ry="11" className="fill-none stroke-gold/70" strokeWidth="1.2" transform="rotate(-14 48 46)" />
+          <path d="M48 12c-13 0-22 9-22 21 0 8 4 13 8 17 2 2 3 5 3 8h22c0-3 1-6 3-8 4-4 8-9 8-17 0-12-9-21-22-21z" className="fill-white stroke-gold" strokeWidth="1.6" />
+          <path d={gear(48, 33, 10, 9, 7)} className="fill-gold" />
+          <circle cx="48" cy="33" r="2.6" className="fill-white" />
+          {[60, 65, 70].map((y) => (
+            <rect key={y} x="37" y={y} width="22" height="4" rx="2" className="fill-gold" />
           ))}
-          {(
-            [
-              [34, 34],
-              [62, 32],
-              [36, 60],
-              [64, 62],
-            ] as const
-          ).map(([cx, cy]) => (
-            <circle key={`${cx}${cy}`} cx={cx} cy={cy} r="5.5" className="fill-forest" />
-          ))}
-          <circle cx="50" cy="50" r="8" className="fill-gold" />
+          <path d="M42 75h12l-3 5h-6z" className="fill-forest" />
+          <circle cx="15" cy="52" r="3.4" className="fill-forest" />
+          <circle cx="81" cy="40" r="2.8" className="fill-gold" />
         </g>
       )}
     </svg>

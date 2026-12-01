@@ -1,5 +1,12 @@
 import {
   Color,
+  DoubleSide,
+  ExtrudeGeometry,
+  LatheGeometry,
+  Path,
+  PointLight,
+  Shape,
+  Vector2,
   CylinderGeometry,
   DirectionalLight,
   Group,
@@ -12,30 +19,27 @@ import {
   PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
-  Quaternion,
   Scene,
   SphereGeometry,
   TorusGeometry,
-  Vector3,
   WebGLRenderer,
   type BufferGeometry,
   type CanvasTexture,
   type Material,
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { playMorph } from '@/lib/sound'
 import { makeResolver, quality, shadowTexture } from '../three/kit'
 
 /**
  * The stage beside "از شفافیت تا هوشمندی" (1405/09 rework): one solid,
- * lacquered object per pillar, drawn from the same motifs as the drawn poster
- * (PillarIllustration), in the brand's burgundy and gold:
+ * lacquered object per pillar in the brand's burgundy and gold, after the
+ * owner's reference images:
  *
- *   processes  a white sheet with a header, lines and a bar chart, and a gold
- *              magnifying glass held over it
- *   systems    three slabs stacked with air between them: cream, gold, burgundy
- *   ai         burgundy nodes on gold rods around a gold core, inside a ring
+ *   processes  three meshed gears, turning
+ *   systems    a database stack of three discs, a gold shield with a check
+ *   ai         a glass bulb on a gold screw base, a glowing gear turning
+ *              inside it, a ring of nodes orbiting
  *
  * The card in view decides the object: the old one sinks and shrinks away, the
  * new one rises and turns into place. Between changes it sways and floats, and
@@ -65,10 +69,8 @@ type Mats = {
   sand: MeshPhysicalMaterial
   line: MeshPhysicalMaterial
   glass: MeshPhysicalMaterial
+  glow: MeshPhysicalMaterial
 }
-
-const rbox = (w: number, h: number, d: number, r: number) =>
-  new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2, h / 2, d / 2))
 
 function mesh(geo: BufferGeometry, mat: Material, parent: Group, pos: [number, number, number] = [0, 0, 0]) {
   const m = new Mesh(geo, mat)
@@ -77,89 +79,192 @@ function mesh(geo: BufferGeometry, mat: Material, parent: Group, pos: [number, n
   return m
 }
 
-const UP = new Vector3(0, 1, 0)
-function rod(a: Vector3, b: Vector3, r: number, mat: Material, parent: Group) {
-  const m = mesh(new CylinderGeometry(r, r, a.distanceTo(b), 12), mat, parent)
-  m.position.copy(a).add(b).multiplyScalar(0.5)
-  m.quaternion.copy(new Quaternion().setFromUnitVectors(UP, b.clone().sub(a).normalize()))
-  return m
-}
+/* ---- the three objects ------------------------------------------------
+   Symbols after the owner's references (1405/09): gears for process, a
+   database stack under a shield for system, a lit bulb with a gear inside for
+   intelligence. Each group may carry `userData.tick(dt)` for its own motion. */
 
-/* ---- the three objects ------------------------------------------------ */
+type Tick = (dt: number) => void
+
+/** a gear: `teeth` trapezoid teeth around a ring with a hole, extruded with a bevel */
+function gearGeometry(teeth: number, rOut: number, rIn: number, hole: number, depth: number) {
+  const shape = new Shape()
+  const step = (Math.PI * 2) / teeth
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step
+    const pts: [number, number][] = [
+      [rIn, a],
+      [rOut, a + step * 0.18],
+      [rOut, a + step * 0.48],
+      [rIn, a + step * 0.66],
+    ]
+    pts.forEach(([r, t], j) => {
+      const x = Math.cos(t) * r
+      const y = Math.sin(t) * r
+      if (i === 0 && j === 0) shape.moveTo(x, y)
+      else shape.lineTo(x, y)
+    })
+  }
+  shape.closePath()
+  const h = new Path()
+  h.absarc(0, 0, hole, 0, Math.PI * 2, true)
+  shape.holes.push(h)
+  const geo = new ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3, curveSegments: 24 })
+  geo.center()
+  return geo
+}
 
 function processes(M: Mats) {
   const g = new Group()
-  const sheet = new Group()
-  sheet.rotation.set(-0.32, 0.18, 0.04)
-  g.add(sheet)
-  mesh(rbox(1.8, 2.35, 0.12, 0.09), M.white, sheet)
-  mesh(rbox(0.9, 0.16, 0.06, 0.03), M.forest, sheet, [-0.28, 0.85, 0.08])
-  mesh(rbox(1.3, 0.08, 0.04, 0.02), M.line, sheet, [-0.08, 0.55, 0.07])
-  mesh(rbox(1.1, 0.08, 0.04, 0.02), M.line, sheet, [-0.18, 0.36, 0.07])
-  ;[0.34, 0.6, 0.92].forEach((h, i) =>
-    mesh(rbox(0.26, h, 0.22, 0.05), i === 2 ? M.gold : M.emerald, sheet, [-0.5 + i * 0.38, -0.95 + h / 2, 0.15]),
-  )
-  // the magnifying glass, held over the sheet's corner
-  const lens = new Group()
-  lens.position.set(0.62, -0.18, 0.62)
-  lens.rotation.set(-0.1, -0.35, 0.5)
-  mesh(new TorusGeometry(0.42, 0.07, 24, 72), M.gold, lens)
-  const glass = mesh(new CylinderGeometry(0.38, 0.38, 0.03, 48), M.glass, lens)
-  glass.rotation.x = Math.PI / 2
-  mesh(new CylinderGeometry(0.075, 0.09, 0.75, 24), M.gold, lens, [0, -0.82, 0])
-  g.add(lens)
-  g.position.y = 0.1
+  // three meshed gears; speeds in inverse ratio to their teeth, turning in turn
+  const specs: { teeth: number; r: number; mat: Material; pos: [number, number, number]; dir: number }[] = [
+    { teeth: 14, r: 1.05, mat: M.forest, pos: [-0.35, -0.15, 0], dir: 1 },
+    { teeth: 10, r: 0.75, mat: M.gold, pos: [1.16, 0.62, 0.05], dir: -1 },
+    { teeth: 8, r: 0.6, mat: M.emerald, pos: [0.45, -1.32, 0.1], dir: -1 },
+  ]
+  const gears = specs.map((sp) => {
+    const m = mesh(gearGeometry(sp.teeth, sp.r, sp.r * 0.8, sp.r * 0.28, 0.32), sp.mat, g, sp.pos)
+    // a gold hub in each
+    const hub = mesh(new CylinderGeometry(sp.r * 0.3, sp.r * 0.3, 0.46, 32), M.gold, g, sp.pos)
+    hub.rotation.x = Math.PI / 2
+    return { m, speed: (sp.dir * 0.5 * 14) / sp.teeth }
+  })
+  gears[1]!.m.rotation.z = 0.16
+  gears[2]!.m.rotation.z = 0.2
+  g.rotation.set(-0.25, 0.35, 0)
+  g.userData.tick = ((dt) => gears.forEach((x) => (x.m.rotation.z += x.speed * dt))) as Tick
   return g
+}
+
+/** a heraldic shield outline, centred on the origin */
+function shieldShape(w: number, h: number) {
+  const s = new Shape()
+  s.moveTo(0, h / 2)
+  s.bezierCurveTo(w * 0.25, h * 0.42, w * 0.45, h * 0.46, w / 2, h * 0.4)
+  s.lineTo(w / 2, -h * 0.02)
+  s.bezierCurveTo(w / 2, -h * 0.28, w * 0.22, -h * 0.42, 0, -h / 2)
+  s.bezierCurveTo(-w * 0.22, -h * 0.42, -w / 2, -h * 0.28, -w / 2, -h * 0.02)
+  s.lineTo(-w / 2, h * 0.4)
+  s.bezierCurveTo(-w * 0.45, h * 0.46, -w * 0.25, h * 0.42, 0, h / 2)
+  return s
+}
+
+function checkShape(size: number, t: number) {
+  const s = new Shape()
+  const p: [number, number][] = [
+    [-0.5, 0.02],
+    [-0.16, -0.32],
+    [0.52, 0.36],
+  ]
+  const k = size
+  // a thick polyline, drawn as an outline
+  s.moveTo(p[0]![0] * k - t * 0.7, p[0]![1] * k + t * 0.7)
+  s.lineTo(p[1]![0] * k, p[1]![1] * k + t * 1.0)
+  s.lineTo(p[2]![0] * k - t * 0.7, p[2]![1] * k + t * 0.7)
+  s.lineTo(p[2]![0] * k + t * 0.7, p[2]![1] * k - t * 0.7)
+  s.lineTo(p[1]![0] * k, p[1]![1] * k - t * 1.0)
+  s.lineTo(p[0]![0] * k + t * 0.7, p[0]![1] * k - t * 0.7)
+  s.closePath()
+  return s
 }
 
 function systems(M: Mats) {
   const g = new Group()
-  const slabs: [Material, number][] = [
-    [M.sand, -0.78],
-    [M.gold, 0],
-    [M.forest, 0.78],
-  ]
-  for (const [mat, y] of slabs) {
-    const s = mesh(rbox(1.9, 0.34, 1.9, 0.1), mat, g, [0, y, 0])
-    s.rotation.y = Math.PI / 4
+  // a database stack: three rounded discs with gold bands between
+  const disc = () => {
+    const pts = [
+      [0, -0.27],
+      [0.95, -0.27],
+      [1.05, -0.2],
+      [1.05, 0.2],
+      [0.95, 0.27],
+      [0, 0.27],
+    ].map(([x, y]) => new Vector2(x, y))
+    return new LatheGeometry(pts, 72)
   }
-  // thin gold posts at the corners, holding the layers apart
-  for (let k = 0; k < 4; k++) {
-    const a = Math.PI / 4 + (k * Math.PI) / 2 + Math.PI / 4
-    const x = Math.cos(a) * 1.15
-    const z = Math.sin(a) * 1.15
-    rod(new Vector3(x, -0.95, z), new Vector3(x, 0.95, z), 0.028, M.gold, g)
-  }
+  const stack = new Group()
+  ;[-0.68, 0, 0.68].forEach((y, i) => {
+    mesh(disc(), i === 1 ? M.emerald : M.forest, stack, [0, y, 0])
+    // a row of little gold lights on the front of each disc
+    for (let k = 0; k < 3; k++) mesh(new SphereGeometry(0.055, 16, 12), M.gold, stack, [0.42 + k * 0.17, y, 0.93 - k * 0.07])
+  })
+  ;[-0.34, 0.34].forEach((y) => {
+    const band = mesh(new TorusGeometry(1.0, 0.035, 12, 96), M.gold, stack, [0, y, 0])
+    band.rotation.x = Math.PI / 2
+  })
+  stack.position.set(-0.45, -0.1, -0.3)
+  g.add(stack)
+  // the shield with its check, standing in front
+  const shield = new Group()
+  const body = mesh(
+    new ExtrudeGeometry(shieldShape(1.15, 1.4), { depth: 0.22, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 4, curveSegments: 32 }),
+    M.gold,
+    shield,
+  )
+  body.geometry.center()
+  const inner = mesh(new ExtrudeGeometry(shieldShape(0.92, 1.14), { depth: 0.1, bevelEnabled: false, curveSegments: 32 }), M.forest, shield, [0, 0, 0.12])
+  inner.geometry.center()
+  const tick = mesh(
+    new ExtrudeGeometry(checkShape(0.62, 0.09), { depth: 0.12, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }),
+    M.gold,
+    shield,
+    [0.02, 0.02, 0.2],
+  )
+  tick.geometry.center()
+  shield.position.set(0.95, -0.25, 0.75)
+  shield.rotation.y = -0.35
+  g.add(shield)
   g.rotation.x = 0.12
+  let t = 0
+  g.userData.tick = ((dt) => {
+    t += dt
+    shield.position.y = -0.25 + Math.sin(t * 1.4) * 0.07
+    shield.rotation.y = -0.35 + Math.sin(t * 0.8) * 0.12
+  }) as Tick
   return g
 }
 
 function ai(M: Mats) {
   const g = new Group()
-  mesh(new SphereGeometry(0.42, 48, 32), M.gold, g)
-  const nodes = [
-    [1.15, 0.55, 0.2],
-    [-1.05, 0.7, -0.25],
-    [0.95, -0.7, -0.3],
-    [-1.1, -0.55, 0.35],
-    [0.1, 1.2, -0.4],
-    [-0.15, -1.15, 0.2],
-  ].map(([x, y, z]) => new Vector3(x, y, z))
-  nodes.forEach((p, i) => {
-    mesh(new SphereGeometry(i % 3 === 0 ? 0.24 : 0.19, 40, 24), i % 2 ? M.emerald : M.forest, g, [p.x, p.y, p.z])
-    rod(new Vector3(), p, 0.03, M.gold, g)
-  })
-  // a few links between the outer nodes
-  ;[
-    [0, 4],
-    [4, 1],
-    [1, 3],
-    [3, 5],
-    [5, 2],
-    [2, 0],
-  ].forEach(([a, b]) => rod(nodes[a!]!, nodes[b!]!, 0.018, M.gold, g))
-  const ring = mesh(new TorusGeometry(1.55, 0.022, 16, 128), M.gold, g)
-  ring.rotation.set(Math.PI / 2.3, 0.2, 0)
+  // the bulb: a glass lathe, a gold screw base in rings, a burgundy tip
+  const profile = [
+    [0.36, -0.55],
+    [0.42, -0.35],
+    [0.62, -0.05],
+    [0.86, 0.35],
+    [0.92, 0.7],
+    [0.84, 1.05],
+    [0.62, 1.3],
+    [0.32, 1.44],
+    [0.0, 1.48],
+  ].map(([x, y]) => new Vector2(x, y))
+  mesh(new LatheGeometry(profile, 64), M.glass, g)
+  for (let i = 0; i < 4; i++) {
+    const ring = mesh(new TorusGeometry(0.37, 0.06, 16, 64), M.gold, g, [0, -0.62 - i * 0.13, 0])
+    ring.rotation.x = Math.PI / 2
+  }
+  mesh(new CylinderGeometry(0.36, 0.36, 0.5, 48), M.gold, g, [0, -0.81, 0])
+  mesh(new SphereGeometry(0.2, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M.forest, g, [0, -1.06, 0])
+  // the gear that thinks, glowing inside
+  const core = mesh(gearGeometry(10, 0.42, 0.33, 0.12, 0.12), M.glow, g, [0, 0.62, 0])
+  const glow = new PointLight(0xffd9a0, 2.2, 3.2, 1.6)
+  glow.position.set(0, 0.62, 0.2)
+  g.add(glow)
+  // a ring of burgundy nodes orbiting the bulb
+  const orbit = new Group()
+  orbit.position.y = 0.45
+  orbit.rotation.set(0.5, 0, 0.25)
+  const ring = mesh(new TorusGeometry(1.45, 0.014, 12, 128), M.gold, orbit)
+  ring.rotation.x = Math.PI / 2
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2
+    mesh(new SphereGeometry(i % 2 ? 0.1 : 0.13, 24, 16), i % 2 ? M.gold : M.forest, orbit, [Math.cos(a) * 1.45, 0, Math.sin(a) * 1.45])
+  }
+  g.add(orbit)
+  g.userData.tick = ((dt) => {
+    core.rotation.y += dt * 0.9
+    orbit.rotation.y += dt * 0.35
+  }) as Tick
   return g
 }
 
@@ -199,7 +304,8 @@ export function mountPillarsScene({ canvas, host, kinds, still, onReady, onLost 
     gold: new MeshPhysicalMaterial({ metalness: 1, roughness: 0.24, clearcoat: 0.4 }),
     sand: new MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.3 }),
     line: new MeshPhysicalMaterial({ roughness: 0.6 }),
-    glass: new MeshPhysicalMaterial({ roughness: 0.05, transmission: 0.9, thickness: 0.2, ior: 1.4, transparent: true, opacity: 0.85 }),
+    glass: new MeshPhysicalMaterial({ roughness: 0.04, transmission: 1, thickness: 0.35, ior: 1.45, transparent: true, opacity: 0.9, side: DoubleSide }),
+    glow: new MeshPhysicalMaterial({ metalness: 0.6, roughness: 0.3, emissiveIntensity: 0.9 }),
   }
 
   const world = new Group()
@@ -243,6 +349,8 @@ export function mountPillarsScene({ canvas, host, kinds, still, onReady, onLost 
     resolve('var(--color-sand)', M.sand.color)
     resolve('color-mix(in oklab, var(--color-ink) 22%, var(--color-paper))', M.line.color)
     M.glass.color.setRGB(1, 1, 1)
+    resolve('var(--color-gold)', M.glow.color)
+    resolve('var(--color-gold)', M.glow.emissive)
     resolve('var(--color-gold)', ringMat.color)
     shadowTex?.dispose()
     shadowTex = shadowTexture(resolve('var(--color-forest-deep)'), 0.4)
@@ -283,6 +391,7 @@ export function mountPillarsScene({ canvas, host, kinds, still, onReady, onLost 
       o.group.scale.setScalar(0.55 + 0.45 * e)
       o.group.position.y = (1 - e) * -0.9
       o.group.rotation.y = (1 - e) * (k === active ? -1.4 : 1.4)
+      if (!still && o.group.visible) (o.group.userData.tick as Tick | undefined)?.(dt)
     }
 
     const live = !still && !coarse && performance.now() - pointer.at < 1500

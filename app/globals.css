@@ -1071,9 +1071,8 @@ samp {
   }
 
   /* ---- pillars journey (PillarsJourney), pb- = pillars board ----
-     The framed stage (3D scene over its drawn poster: .pj-poster/.pj-canvas
-     below), the stepper under it, and the steps' text. */
-  .pb-frame { --grid-size: 40px; }
+     The stage (3D scene over its drawn poster: .pj-poster/.pj-canvas below),
+     standing straight on the page, the stepper under it, and the steps' text. */
   /* the stepper under the board */
   .pb-step {
     display: flex;
