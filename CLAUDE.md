@@ -139,12 +139,14 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
 تماس. `/consult` still exists, out of the nav, because the chatbot's knowledge
 (`lib/chat/knowledge.ts`) quotes it.
 
-- **Hero** (since 1405/07/28, owner's choice) is the photograph alone:
-  `home-hero` (`lib/content/photos.ts`), mirrored, under `.photo-scrim`, with
-  CSS-only motion (`.hp-*` in globals.css: blur-in settle, slow drift, gold
-  light sweep, rising dust motes, scroll cue) and a pointer lean from
-  `HeroParallax`. All of it stops under reduced motion. **No 3D in the hero** —
-  the 3D monogram (HeroArt, below) closes the homepage, in the `home.cta` band.
+- **Hero** (1405/09) is the owner's real portrait at his desk
+  (`home-hero-portrait`, graded from `brand-source/photos/IMG_0242.jpeg` by
+  `tools/photos/grade-hero.mjs`, which pulls the LED blue-violet cast to warm
+  grey), on the end side, masked into the dark burgundy ground (`.hp-portrait`);
+  on phones it fills the top and fades down to the copy. It replaced a generated
+  office scene whose gold light sweep, dust motes, blur-in and drift read as
+  AI-made — do not bring those back. No scrim over the face. **No 3D in the
+  hero** — HeroArt closes the homepage, in the `home.cta` band.
 - **Brand sheet v5** (`brand-source/logo-sheet-v5.webp`, 1405/09, burgundy and
   champagne) replaced v4's emerald: deep burgundy `#6A0D2B` (token `forest`),
   dark burgundy `#2A0611` (`forest-deep`), champagne `#D8B385` (`gold`), cream
