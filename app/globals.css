@@ -1070,42 +1070,10 @@ samp {
     50% { opacity: 1; }
   }
 
-  /* ---- pillars journey (PillarsJourney + PillarsBoard), pb- = pillars board ----
-     Nine sheets on a drafting board. Each sheet is placed by a CSS transform
-     from its own variables, so moving between the three states is a plain
-     transition: scattered (processes) -> grid (systems) -> grid + network (ai). */
+  /* ---- pillars journey (PillarsJourney), pb- = pillars board ----
+     The framed stage (3D scene over its drawn poster: .pj-poster/.pj-canvas
+     below), the stepper under it, and the steps' text. */
   .pb-frame { --grid-size: 40px; }
-  .pb-board { overflow: visible; }
-  .pb-tile {
-    transform: translate(var(--gx), var(--gy));
-    transition: transform 900ms var(--ease-brand) calc(var(--i) * 35ms);
-  }
-  .pb-board[data-state='processes'] .pb-tile { transform: translate(var(--sx), var(--sy)) rotate(var(--sr)); }
-  .pb-sheet {
-    fill: var(--bg-raised);
-    stroke: var(--border-strong);
-    stroke-width: 1;
-    filter: drop-shadow(0 6px 10px var(--ink-06));
-    transition: fill 600ms var(--ease-brand), stroke 600ms var(--ease-brand);
-  }
-  .pb-head { fill: color-mix(in oklab, var(--color-forest) 55%, transparent); transition: fill 600ms var(--ease-brand); }
-  .pb-line { fill: var(--ink-12); transition: fill 600ms var(--ease-brand); }
-  .pb-path { opacity: 0; transition: opacity 500ms var(--ease-brand); }
-  .pb-board[data-state='processes'] .pb-path { opacity: 1; transition-delay: 500ms; }
-  .pb-net path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.7; transition: stroke-dashoffset 900ms var(--ease-brand); }
-  .pb-board[data-state='ai'] .pb-net path { stroke-dashoffset: 0; transition-delay: 350ms; }
-  .pb-chart, .pb-core { opacity: 0; transition: opacity 500ms var(--ease-brand); }
-  .pb-board[data-state='ai'] .pb-chart { opacity: 1; transition-delay: 700ms; }
-  /* ai: the middle sheet becomes the hub */
-  .pb-board[data-state='ai'] .pb-hub .pb-sheet { fill: var(--color-forest); stroke: var(--color-forest); }
-  .pb-board[data-state='ai'] .pb-hub .pb-head,
-  .pb-board[data-state='ai'] .pb-hub .pb-line { fill: transparent; }
-  .pb-board[data-state='ai'] .pb-core { opacity: 1; transition-delay: 500ms; }
-  .pb-pulse { transform-box: fill-box; transform-origin: center; animation: pb-pulse 2.6s ease-out infinite; }
-  @keyframes pb-pulse {
-    from { transform: scale(1); opacity: 0.8; }
-    to { transform: scale(2.4); opacity: 0; }
-  }
   /* the stepper under the board */
   .pb-step {
     display: flex;
@@ -1248,8 +1216,7 @@ samp {
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
   .pj-poster, .pj-canvas { transition: none; }
-  .pb-tile, .pb-sheet, .pb-path, .pb-net path, .pb-chart, .pb-core, .pb-step, .pb-step-bar::after, .pb-text { transition: none; }
-  .pb-pulse { animation: none; opacity: 0; }
+  .pb-step, .pb-step-bar::after, .pb-text { transition: none; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }
 }

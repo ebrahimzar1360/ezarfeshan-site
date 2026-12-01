@@ -274,9 +274,9 @@ export const SECTIONS = {
             name: 'kind',
             label: 'تصویر',
             options: [
-              { value: 'processes', label: 'فرایند (برگه‌های پراکنده)' },
-              { value: 'systems', label: 'سیستم (جدول منظم)' },
-              { value: 'ai', label: 'هوش مصنوعی (شبکهٔ روشن)' },
+              { value: 'processes', label: 'فرایند (برگه و ذره‌بین)' },
+              { value: 'systems', label: 'سیستم (لایه‌ها)' },
+              { value: 'ai', label: 'هوش مصنوعی (شبکه)' },
             ],
           },
           { type: 'text', name: 'title', label: 'عنوان', required: true, max: 60 },
