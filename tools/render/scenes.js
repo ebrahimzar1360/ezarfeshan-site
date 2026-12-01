@@ -12,13 +12,13 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 const P = {
-  paper: '#f8f4ec',
-  sand: '#efe7d7',
-  forest: '#0f4d3f',
-  emerald: '#1c6b58',
-  gold: '#d4af6b',
-  goldLight: '#e9d3a0',
-  deep: '#0a3229',
+  paper: '#F6EFE6',
+  sand: '#EFE3D6',
+  forest: '#6A0D2B',
+  emerald: '#8E1A3C',
+  gold: '#D8B385',
+  goldLight: '#ECD6B4',
+  deep: '#2A0611',
 }
 
 function rng(seed) {

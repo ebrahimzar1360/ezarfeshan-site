@@ -19,13 +19,13 @@ const OUT = 'public/brand'
 
 // palette — the brand sheet v4, as in app/globals.css
 const C = {
-  emerald: '#0F4D3F',
-  emeraldLight: '#1C6B58',
-  emeraldDeep: '#0A3229',
-  gold: '#D4AF6B',
-  goldLight: '#E9D3A0',
-  goldDark: '#A8823F',
-  ivory: '#F8F4EC',
+  emerald: '#6A0D2B',
+  emeraldLight: '#8E1A3C',
+  emeraldDeep: '#2A0611',
+  gold: '#D8B385',
+  goldLight: '#ECD6B4',
+  goldDark: '#A8804F',
+  ivory: '#F6EFE6',
 }
 
 // read the pieces out of the TS module without a TS toolchain

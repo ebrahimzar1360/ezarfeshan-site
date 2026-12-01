@@ -9,9 +9,9 @@ import { site } from '@/lib/site'
 // public/ so it is never served to visitors.
 export const runtime = 'nodejs'
 
-const INK = '#1F2937'
-const PAPER = '#F8F4EC'
-const GOLD = '#D4AF6B'
+const INK = '#2B1A20'
+const PAPER = '#F6EFE6'
+const GOLD = '#D8B385'
 
 /** Cover art is 3:2; the Open Graph card stays at its required 1200x630. */
 const COVER = { width: 1200, height: 800 }
@@ -86,9 +86,9 @@ function RtlText({
  * list of covers alternates instead of reading as a wall of one colour.
  */
 const GROUNDS = [
-  { bg: '#0A3229', grid: 'rgba(248,244,236,0.06)', text: PAPER, sub: 'rgba(248,244,236,0.62)', accent: '#E9D3A0', slab: ['#155C4B', '#0c3f33', '#12493C'], edge: 'rgba(248,244,236,0.22)' },
-  { bg: '#0F4D3F', grid: 'rgba(248,244,236,0.07)', text: PAPER, sub: 'rgba(248,244,236,0.62)', accent: '#E9D3A0', slab: ['#2A8069', '#155C4B', '#1C6B58'], edge: 'rgba(248,244,236,0.25)' },
-  { bg: '#EFE7D7', grid: 'rgba(31,41,55,0.06)', text: INK, sub: 'rgba(31,41,55,0.6)', accent: '#0F4D3F', slab: ['#1C6B58', '#0F4D3F', '#155C4B'], edge: 'rgba(248,244,236,0.3)' },
+  { bg: '#2A0611', grid: 'rgba(246,239,230,0.06)', text: PAPER, sub: 'rgba(246,239,230,0.62)', accent: '#ECD6B4', slab: ['#7E1433', '#4A0A1F', '#5E0F27'], edge: 'rgba(246,239,230,0.22)' },
+  { bg: '#6A0D2B', grid: 'rgba(246,239,230,0.07)', text: PAPER, sub: 'rgba(246,239,230,0.62)', accent: '#ECD6B4', slab: ['#A3264B', '#7E1433', '#8E1A3C'], edge: 'rgba(246,239,230,0.25)' },
+  { bg: '#EFE3D6', grid: 'rgba(43,26,32,0.06)', text: INK, sub: 'rgba(43,26,32,0.6)', accent: '#6A0D2B', slab: ['#8E1A3C', '#6A0D2B', '#7E1433'], edge: 'rgba(246,239,230,0.3)' },
 ] as const
 
 /**
@@ -120,7 +120,7 @@ function stackSvg(seed: string, ground: (typeof GROUNDS)[number], w: number, h: 
   for (let i = 0; i < count; i++) {
     const cy = baseY - b - i * (t + gap) - t
     const gold = i === goldAt
-    const [top, left, right] = gold ? ['#E9D3A0', '#A8823F', '#D4AF6B'] : ground.slab
+    const [top, left, right] = gold ? ['#ECD6B4', '#A8804F', '#D8B385'] : ground.slab
     const edge = gold ? 'rgba(243,226,173,0.7)' : ground.edge
     slabs +=
       `<path d="M${cx - a} ${cy} L${cx} ${cy + b} L${cx} ${cy + b + t} L${cx - a} ${cy + t}Z" fill="${left}" stroke="${edge}"/>` +
@@ -236,7 +236,7 @@ export async function GET(request: NextRequest) {
               flex: 1,
             }}
           >
-            <RtlText text={rawKicker} style={{ fontSize: 26, color: 'rgba(31,41,55,0.55)', marginBottom: 22 }} />
+            <RtlText text={rawKicker} style={{ fontSize: 26, color: 'rgba(43,26,32,0.55)', marginBottom: 22 }} />
             <RtlText text={rawTitle} style={{ fontSize: 62, color: INK, lineHeight: 1.4 }} />
           </div>
           {/* the gold marker, on the inline-start edge — which for this
@@ -249,12 +249,12 @@ export async function GET(request: NextRequest) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '1px solid rgba(31,41,55,0.14)',
+            borderTop: '1px solid rgba(43,26,32,0.14)',
             paddingTop: 30,
           }}
         >
           {/* Latin, so it must NOT go through RtlText */}
-          <div style={{ fontSize: 24, color: 'rgba(31,41,55,0.45)' }}>{site.nameLatin}</div>
+          <div style={{ fontSize: 24, color: 'rgba(43,26,32,0.45)' }}>{site.nameLatin}</div>
           <RtlText text={site.name} style={{ fontSize: 30, color: INK }} />
         </div>
       </div>

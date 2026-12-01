@@ -21,21 +21,22 @@
    matching Tailwind utilities (bg-ink, text-gold, p-6, text-700 ...).
    ============================================================ */
 @theme {
-  /* palette — the brand sheet v4 (1405/07/28): Deep Emerald, Warm Gold, Warm
-     Ivory, Charcoal. The other tones are derived from those four and measured
-     (docs/DESIGN-PLAN.md §14); nothing else is invented. */
-  --color-ink: #1f2937;      /* Charcoal */
-  --color-paper: #f8f4ec;    /* Warm Ivory */
-  --color-gold: #d4af6b;     /* Warm Gold */
-  --color-forest: #0f4d3f;   /* Deep Emerald */
+  /* palette — the burgundy brand sheet (1405/09): زرشکی عمیق #6A0D2B,
+     شامپاینی #D8B385, کرم روشن #F6EFE6, زرشکی تیره #2A0611. Token names
+     (forest, emerald) are kept from the green v4 sheet so no component changes;
+     they now carry the burgundy roles. */
+  --color-ink: #2B1A20;      /* warm near-black */
+  --color-paper: #F6EFE6;    /* Cream */
+  --color-gold: #D8B385;     /* Champagne */
+  --color-forest: #6A0D2B;   /* Deep Burgundy */
   /* lighter emerald for links and hovers on light grounds: 5.81:1 on ivory,
      5.19:1 on sand */
-  --color-emerald: #1c6b58;
+  --color-emerald: #8E1A3C;
 
   /* emerald tints for dark grounds, where the brand emerald is too dark to read:
      300 is 6.93:1 on the dark-mode ground */
-  --color-emerald-300: #5fb39b;
-  --color-emerald-200: #86c9b4;
+  --color-emerald-300: #E88A9F;
+  --color-emerald-200: #F2B3C1;
 
   /* forest-deep: the night ground and the darkest stop of the emerald gradient.
        ivory on it 12.75:1, gold 6.76:1.
@@ -43,10 +44,10 @@
        6.64:1 on forest. Never text on a light ground (gold on ivory 1.89:1).
      gold-dark: the shadow stop of the metallic gradient, never text.
      sand: the warm light band. charcoal 11.94:1, emerald 5.19:1. */
-  --color-forest-deep: #0a3229;
-  --color-gold-light: #e9d3a0;
-  --color-gold-dark: #a8823f;
-  --color-sand: #efe7d7;
+  --color-forest-deep: #2A0611;
+  --color-gold-light: #ECD6B4;
+  --color-gold-dark: #A8804F;
+  --color-sand: #EFE3D6;
 
   --font-sans: 'Estedad', 'Segoe UI', system-ui, sans-serif;
   --font-latin: 'Inter', 'Estedad', system-ui, sans-serif;
@@ -148,19 +149,19 @@
   :root:not([data-theme='light']) {
     color-scheme: dark;
 
-    --ink-90: color-mix(in oklab, #f3eee4 90%, transparent);
-    --ink-70: color-mix(in oklab, #f3eee4 72%, transparent);
-    --ink-55: color-mix(in oklab, #f3eee4 55%, transparent);
-    --ink-30: color-mix(in oklab, #f3eee4 28%, transparent);
-    --ink-12: color-mix(in oklab, #f3eee4 14%, transparent);
-    --ink-06: color-mix(in oklab, #f3eee4 8%, transparent);
+    --ink-90: color-mix(in oklab, #F6EFE6 90%, transparent);
+    --ink-70: color-mix(in oklab, #F6EFE6 72%, transparent);
+    --ink-55: color-mix(in oklab, #F6EFE6 55%, transparent);
+    --ink-30: color-mix(in oklab, #F6EFE6 28%, transparent);
+    --ink-12: color-mix(in oklab, #F6EFE6 14%, transparent);
+    --ink-06: color-mix(in oklab, #F6EFE6 8%, transparent);
 
-    --bg: #121821;
-    --bg-raised: #1b2330;
-    --bg-sunken: #0e131a;
-    --bg-band: #161d28;
+    --bg: #1A0A0F;
+    --bg-raised: #27111A;
+    --bg-sunken: #12060A;
+    --bg-band: #200C14;
     --bg-inverse: var(--color-forest);
-    --text: #f3eee4;
+    --text: #F6EFE6;
     --text-muted: var(--ink-70);
     --text-subtle: var(--ink-55);
     --border: var(--ink-12);
@@ -168,8 +169,8 @@
     --link: var(--color-emerald-300);
     --link-hover: var(--color-emerald-200);
     --focus: var(--color-emerald-300);
-    --solid-bg: #f3eee4;
-    --solid-text: #121821;
+    --solid-bg: #F6EFE6;
+    --solid-text: #1A0A0F;
     --solid-bg-hover: var(--color-emerald-200);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.3);
   }
@@ -179,18 +180,18 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --ink-90: color-mix(in oklab, #f3eee4 90%, transparent);
-  --ink-70: color-mix(in oklab, #f3eee4 72%, transparent);
-  --ink-55: color-mix(in oklab, #f3eee4 55%, transparent);
-  --ink-30: color-mix(in oklab, #f3eee4 28%, transparent);
-  --ink-12: color-mix(in oklab, #f3eee4 14%, transparent);
-  --ink-06: color-mix(in oklab, #f3eee4 8%, transparent);
+  --ink-90: color-mix(in oklab, #F6EFE6 90%, transparent);
+  --ink-70: color-mix(in oklab, #F6EFE6 72%, transparent);
+  --ink-55: color-mix(in oklab, #F6EFE6 55%, transparent);
+  --ink-30: color-mix(in oklab, #F6EFE6 28%, transparent);
+  --ink-12: color-mix(in oklab, #F6EFE6 14%, transparent);
+  --ink-06: color-mix(in oklab, #F6EFE6 8%, transparent);
 
-  --bg: #121821;
-  --bg-raised: #1b2330;
-  --bg-sunken: #0e131a;
-  --bg-band: #161d28;
-  --text: #f3eee4;
+  --bg: #1A0A0F;
+  --bg-raised: #27111A;
+  --bg-sunken: #12060A;
+  --bg-band: #200C14;
+  --text: #F6EFE6;
   --text-muted: var(--ink-70);
   --text-subtle: var(--ink-55);
   --border: var(--ink-12);
