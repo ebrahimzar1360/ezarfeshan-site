@@ -274,9 +274,9 @@ export const SECTIONS = {
             name: 'kind',
             label: 'تصویر',
             options: [
-              { value: 'processes', label: 'فرایند (چرخ‌دنده‌ها)' },
+              { value: 'processes', label: 'فرایند (چرخ‌دنده و ذره‌بین)' },
               { value: 'systems', label: 'سیستم (پایگاه داده و سپر)' },
-              { value: 'ai', label: 'هوش مصنوعی (لامپ و چرخ‌دنده)' },
+              { value: 'ai', label: 'هوش مصنوعی (تراشه با AI)' },
             ],
           },
           { type: 'text', name: 'title', label: 'عنوان', required: true, max: 60 },

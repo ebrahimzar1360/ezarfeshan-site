@@ -1,4 +1,5 @@
 import {
+  BoxGeometry,
   Color,
   DoubleSide,
   ExtrudeGeometry,
@@ -36,10 +37,10 @@ import { makeResolver, quality, shadowTexture } from '../three/kit'
  * lacquered object per pillar in the brand's burgundy and gold, after the
  * owner's reference images:
  *
- *   processes  three meshed gears, turning
+ *   processes  steel and brass gears turning, a magnifying glass reading
+ *              them (realistic finishes, not the palette — owner's call)
  *   systems    a database stack of three discs, a gold shield with a check
- *   ai         a glass bulb on a gold screw base, a glowing gear turning
- *              inside it, a ring of nodes orbiting
+ *   ai         a processor chip with gold pins and the word AI glowing on it
  *
  * The card in view decides the object: the old one sinks and shrinks away, the
  * new one rises and turns into place. Between changes it sways and floats, and
@@ -114,25 +115,63 @@ function gearGeometry(teeth: number, rOut: number, rIn: number, hole: number, de
   return geo
 }
 
-function processes(M: Mats) {
+/**
+ * Realistic finishes for the processes and AI objects. The owner asked for a
+ * true-to-life look over the brand palette here (1405/09), so these are fixed
+ * colours, not tokens; the systems object still reads the theme.
+ */
+const REAL = {
+  steel: () => new MeshPhysicalMaterial({ color: 0xc9ced6, metalness: 1, roughness: 0.32 }),
+  darkSteel: () => new MeshPhysicalMaterial({ color: 0x5c6470, metalness: 1, roughness: 0.38 }),
+  brass: () => new MeshPhysicalMaterial({ color: 0xd8a84e, metalness: 1, roughness: 0.28 }),
+  chrome: () => new MeshPhysicalMaterial({ color: 0xf2f4f7, metalness: 1, roughness: 0.08 }),
+  handle: () => new MeshPhysicalMaterial({ color: 0x17181c, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.15 }),
+  lens: () =>
+    new MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transmission: 1, thickness: 0.6, ior: 1.52, transparent: true, side: DoubleSide }),
+  chip: () => new MeshPhysicalMaterial({ color: 0x1b1f27, roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
+  chipTop: () => new MeshPhysicalMaterial({ color: 0x272d38, roughness: 0.3, metalness: 0.4 }),
+  pin: () => new MeshPhysicalMaterial({ color: 0xe2b85c, metalness: 1, roughness: 0.22 }),
+  trace: () => new MeshPhysicalMaterial({ color: 0x3a8dde, emissive: 0x1d6fd0, emissiveIntensity: 0.8, roughness: 0.4 }),
+  glow: () => new MeshPhysicalMaterial({ color: 0xd9f1ff, emissive: 0x2f9bff, emissiveIntensity: 2.2, roughness: 0.25, clearcoat: 1 }),
+}
+
+function processes(_M: Mats) {
   const g = new Group()
   // three meshed gears; speeds in inverse ratio to their teeth, turning in turn
   const specs: { teeth: number; r: number; mat: Material; pos: [number, number, number]; dir: number }[] = [
-    { teeth: 14, r: 1.05, mat: M.forest, pos: [-0.35, -0.15, 0], dir: 1 },
-    { teeth: 10, r: 0.75, mat: M.gold, pos: [1.16, 0.62, 0.05], dir: -1 },
-    { teeth: 8, r: 0.6, mat: M.emerald, pos: [0.45, -1.32, 0.1], dir: -1 },
+    { teeth: 14, r: 1.0, mat: REAL.steel(), pos: [-0.55, 0.05, -0.2], dir: 1 },
+    { teeth: 10, r: 0.72, mat: REAL.brass(), pos: [0.9, 0.78, -0.25], dir: -1 },
+    { teeth: 8, r: 0.56, mat: REAL.darkSteel(), pos: [0.2, -1.12, -0.1], dir: -1 },
   ]
+  const hubMat = REAL.chrome()
   const gears = specs.map((sp) => {
     const m = mesh(gearGeometry(sp.teeth, sp.r, sp.r * 0.8, sp.r * 0.28, 0.32), sp.mat, g, sp.pos)
-    // a gold hub in each
-    const hub = mesh(new CylinderGeometry(sp.r * 0.3, sp.r * 0.3, 0.46, 32), M.gold, g, sp.pos)
+    const hub = mesh(new CylinderGeometry(sp.r * 0.3, sp.r * 0.3, 0.44, 32), hubMat, g, sp.pos)
     hub.rotation.x = Math.PI / 2
-    return { m, speed: (sp.dir * 0.5 * 14) / sp.teeth }
+    return { m, speed: (sp.dir * 0.45 * 14) / sp.teeth }
   })
   gears[1]!.m.rotation.z = 0.16
   gears[2]!.m.rotation.z = 0.2
-  g.rotation.set(-0.25, 0.35, 0)
-  g.userData.tick = ((dt) => gears.forEach((x) => (x.m.rotation.z += x.speed * dt))) as Tick
+  // the magnifying glass, held in front of the gears
+  const glass = new Group()
+  glass.position.set(0.55, -0.05, 0.95)
+  glass.rotation.set(0.15, -0.35, -0.6)
+  mesh(new TorusGeometry(0.62, 0.075, 32, 96), REAL.chrome(), glass)
+  const lens = mesh(new SphereGeometry(1, 48, 24), REAL.lens(), glass)
+  lens.scale.set(0.6, 0.6, 0.1)
+  mesh(new CylinderGeometry(0.07, 0.07, 0.28, 24), REAL.chrome(), glass, [0, -0.8, 0])
+  mesh(new CylinderGeometry(0.11, 0.13, 1.05, 32), REAL.handle(), glass, [0, -1.45, 0])
+  mesh(new SphereGeometry(0.13, 24, 16), REAL.handle(), glass, [0, -1.98, 0])
+  g.add(glass)
+  g.rotation.set(-0.2, 0.3, 0)
+  let t = 0
+  g.userData.tick = ((dt) => {
+    t += dt
+    gears.forEach((x) => (x.m.rotation.z += x.speed * dt))
+    // the glass drifts slowly across the gears, as if reading them
+    glass.position.x = 0.55 + Math.sin(t * 0.6) * 0.25
+    glass.position.y = -0.05 + Math.cos(t * 0.45) * 0.15
+  }) as Tick
   return g
 }
 
@@ -224,48 +263,102 @@ function systems(M: Mats) {
   return g
 }
 
-function ai(M: Mats) {
+/** the letters A and I as flat shapes, bold and geometric, on a shared baseline */
+function letterShapes(h: number) {
+  const w = h * 0.86
+  const st = h * 0.24 // stroke
+  const A = new Shape()
+  A.moveTo(-w / 2, 0)
+  A.lineTo(-w / 2 + st, 0)
+  A.lineTo(-w * 0.18, h * 0.28)
+  A.lineTo(w * 0.18, h * 0.28)
+  A.lineTo(w / 2 - st, 0)
+  A.lineTo(w / 2, 0)
+  A.lineTo(st * 0.62, h)
+  A.lineTo(-st * 0.62, h)
+  A.closePath()
+  const hole = new Path()
+  hole.moveTo(-w * 0.1, h * 0.46)
+  hole.lineTo(w * 0.1, h * 0.46)
+  hole.lineTo(0, h * 0.72)
+  hole.closePath()
+  A.holes.push(hole)
+  const I = new Shape()
+  I.moveTo(-st / 2, 0)
+  I.lineTo(st / 2, 0)
+  I.lineTo(st / 2, h)
+  I.lineTo(-st / 2, h)
+  I.closePath()
+  return { A, I, w, st }
+}
+
+function ai(_M: Mats) {
   const g = new Group()
-  // the bulb: a glass lathe, a gold screw base in rings, a burgundy tip
-  const profile = [
-    [0.36, -0.55],
-    [0.42, -0.35],
-    [0.62, -0.05],
-    [0.86, 0.35],
-    [0.92, 0.7],
-    [0.84, 1.05],
-    [0.62, 1.3],
-    [0.32, 1.44],
-    [0.0, 1.48],
-  ].map(([x, y]) => new Vector2(x, y))
-  mesh(new LatheGeometry(profile, 64), M.glass, g)
-  for (let i = 0; i < 4; i++) {
-    const ring = mesh(new TorusGeometry(0.37, 0.06, 16, 64), M.gold, g, [0, -0.62 - i * 0.13, 0])
-    ring.rotation.x = Math.PI / 2
+  const chip = new Group()
+  g.add(chip)
+  // the package: a dark chip with gold pins on four sides and a raised die
+  const body = mesh(new ExtrudeGeometry(roundedRect(2.4, 2.4, 0.22), { depth: 0.22, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 }), REAL.chip(), chip)
+  body.geometry.center()
+  const die = mesh(new ExtrudeGeometry(roundedRect(1.8, 1.8, 0.14), { depth: 0.06, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }), REAL.chipTop(), chip)
+  die.geometry.center()
+  die.position.z = 0.15
+  const pin = REAL.pin()
+  for (let side = 0; side < 4; side++) {
+    for (let k = 0; k < 7; k++) {
+      const off = -0.9 + k * 0.3
+      const p = mesh(new BoxGeometry(0.11, 0.34, 0.05), pin, chip)
+      const a = (side * Math.PI) / 2
+      p.position.set(Math.cos(a) * 1.36 - Math.sin(a) * off, Math.sin(a) * 1.36 + Math.cos(a) * off, -0.08)
+      p.rotation.z = a + Math.PI / 2
+    }
   }
-  mesh(new CylinderGeometry(0.36, 0.36, 0.5, 48), M.gold, g, [0, -0.81, 0])
-  mesh(new SphereGeometry(0.2, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M.forest, g, [0, -1.06, 0])
-  // the gear that thinks, glowing inside
-  const core = mesh(gearGeometry(10, 0.42, 0.33, 0.12, 0.12), M.glow, g, [0, 0.62, 0])
-  const glow = new PointLight(0xffd9a0, 2.2, 3.2, 1.6)
-  glow.position.set(0, 0.62, 0.2)
-  g.add(glow)
-  // a ring of burgundy nodes orbiting the bulb
-  const orbit = new Group()
-  orbit.position.y = 0.45
-  orbit.rotation.set(0.5, 0, 0.25)
-  const ring = mesh(new TorusGeometry(1.45, 0.014, 12, 128), M.gold, orbit)
-  ring.rotation.x = Math.PI / 2
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2
-    mesh(new SphereGeometry(i % 2 ? 0.1 : 0.13, 24, 16), i % 2 ? M.gold : M.forest, orbit, [Math.cos(a) * 1.45, 0, Math.sin(a) * 1.45])
-  }
-  g.add(orbit)
+  // glowing traces running out from the die
+  const traceMat = REAL.trace()
+  ;[
+    [-0.7, 0.86],
+    [0.7, 0.86],
+    [-0.7, -0.86],
+    [0.7, -0.86],
+  ].forEach(([x, y]) => mesh(new BoxGeometry(0.05, 0.3, 0.02), traceMat, chip, [x!, y!, 0.13]))
+  // the word: AI, extruded and lit from within
+  const { A, I, w, st } = letterShapes(0.95)
+  const opts = { depth: 0.22, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.03, bevelSegments: 3 }
+  const glow = REAL.glow()
+  const word = new Group()
+  const a = mesh(new ExtrudeGeometry(A, opts), glow, word, [-st * 0.9, 0, 0])
+  const i = mesh(new ExtrudeGeometry(I, opts), glow, word, [w / 2 + st * 0.35, 0, 0])
+  a.castShadow = i.castShadow = false
+  word.position.set(-0.1, -0.47, 0.2)
+  chip.add(word)
+  const light = new PointLight(0x5fb4ff, 3, 3.5, 1.6)
+  light.position.set(0, 0, 0.9)
+  chip.add(light)
+  chip.rotation.set(-0.95, 0, 0.12)
+  g.position.y = -0.15
+  let t = 0
   g.userData.tick = ((dt) => {
-    core.rotation.y += dt * 0.9
-    orbit.rotation.y += dt * 0.35
+    t += dt
+    glow.emissiveIntensity = 2 + Math.sin(t * 2.2) * 0.45
+    light.intensity = 2.6 + Math.sin(t * 2.2) * 0.6
   }) as Tick
   return g
+}
+
+/** a rounded rectangle shape centred on the origin */
+function roundedRect(w: number, h: number, r: number) {
+  const s = new Shape()
+  const x = -w / 2
+  const y = -h / 2
+  s.moveTo(x + r, y)
+  s.lineTo(x + w - r, y)
+  s.quadraticCurveTo(x + w, y, x + w, y + r)
+  s.lineTo(x + w, y + h - r)
+  s.quadraticCurveTo(x + w, y + h, x + w - r, y + h)
+  s.lineTo(x + r, y + h)
+  s.quadraticCurveTo(x, y + h, x, y + h - r)
+  s.lineTo(x, y + r)
+  s.quadraticCurveTo(x, y, x + r, y)
+  return s
 }
 
 const BUILDERS: Record<string, (m: Mats) => Group> = { processes, systems, ai }

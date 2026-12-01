@@ -191,10 +191,12 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   - *Pillars* ("از شفافیت تا هوشمندی", reworked 1405/09) are scroll beats
     beside a sticky stage standing straight on the page (no card behind it —
     owner's call), a stepper under it. The stage is `pillars-scene.ts`: one
-    lacquered burgundy/gold object per CMS `kind`, after the owner's reference
-    images — meshed turning gears (processes), a database stack with a shield
-    and check (systems), a glass bulb with a glowing gear inside and orbiting
-    nodes (ai). The object for the step in view rises in, sways, leans to the
+    object per CMS `kind`, after the owner's reference images — steel and brass
+    gears turning under a chrome magnifying glass (processes), a burgundy
+    database stack with a gold shield and check (systems), a dark processor
+    chip with gold pins and the word "AI" glowing on it (ai). Processes and AI
+    use fixed true-to-life colours, not tokens — the owner asked for a realistic
+    look there over the palette. The object for the step in view rises in, sways, leans to the
     pointer. `PillarIllustration` draws the same symbols as poster/fallback.
   - *Projects* on the homepage are a roadmap grouped by the CMS status
     (`ProjectsRoadmap` + `projects-scene.ts`), like RCA's "از ایده تا محصول".

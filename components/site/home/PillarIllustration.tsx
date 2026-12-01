@@ -1,9 +1,11 @@
 /**
  * The drawn picture of a pillar (process, system, AI): the poster of the
  * pillars' 3D stage and the whole picture where WebGL is not available. Same
- * symbols as the 3D objects (pillars-scene.ts): meshed gears; a database stack
- * under a shield with a check; a bulb with a gear inside. Decorative SVG;
- * colours from tokens.
+ * symbols as the 3D objects (pillars-scene.ts): steel gears under a
+ * magnifying glass; a database stack under a shield with a check; a chip with
+ * "AI" on it. Decorative SVG. The processes and AI pictures use the same fixed,
+ * true-to-life colours as their 3D objects (owner's call, 1405/09); the systems
+ * one keeps the tokens.
  */
 export type Kind = 'processes' | 'systems' | 'ai'
 
@@ -32,12 +34,14 @@ export function PillarIllustration({ kind, className = 'size-32' }: { kind: Kind
       <ellipse cx="48" cy="88" rx="26" ry="4" className="fill-forest-deep/10" />
       {kind === 'processes' && (
         <g>
-          <path d={gear(40, 50, 14, 22, 17.5)} className="fill-forest" />
-          <circle cx="40" cy="50" r="7" className="fill-gold" />
-          <path d={gear(66, 30, 10, 15, 12)} className="fill-gold" />
-          <circle cx="66" cy="30" r="4.5" className="fill-forest" />
-          <path d={gear(62, 72, 8, 12, 9.5)} className="fill-emerald" />
-          <circle cx="62" cy="72" r="3.6" className="fill-gold" />
+          <path d={gear(36, 44, 14, 21, 16.5)} className="fill-[#c9ced6]" />
+          <circle cx="36" cy="44" r="6.5" className="fill-[#eef0f3]" />
+          <path d={gear(62, 26, 10, 14, 11)} className="fill-[#d8a84e]" />
+          <circle cx="62" cy="26" r="4.2" className="fill-[#eef0f3]" />
+          <path d={gear(52, 68, 8, 11, 8.8)} className="fill-[#5c6470]" />
+          <circle cx="52" cy="68" r="3.4" className="fill-[#eef0f3]" />
+          <circle cx="60" cy="50" r="15" className="fill-white/45 stroke-[#e4e7eb]" strokeWidth="4" />
+          <path d="M70 61l13 13" className="stroke-[#17181c]" strokeWidth="6" strokeLinecap="round" />
         </g>
       )}
       {kind === 'systems' && (
@@ -59,16 +63,19 @@ export function PillarIllustration({ kind, className = 'size-32' }: { kind: Kind
       )}
       {kind === 'ai' && (
         <g>
-          <ellipse cx="48" cy="46" rx="34" ry="11" className="fill-none stroke-gold/70" strokeWidth="1.2" transform="rotate(-14 48 46)" />
-          <path d="M48 12c-13 0-22 9-22 21 0 8 4 13 8 17 2 2 3 5 3 8h22c0-3 1-6 3-8 4-4 8-9 8-17 0-12-9-21-22-21z" className="fill-white stroke-gold" strokeWidth="1.6" />
-          <path d={gear(48, 33, 10, 9, 7)} className="fill-gold" />
-          <circle cx="48" cy="33" r="2.6" className="fill-white" />
-          {[60, 65, 70].map((y) => (
-            <rect key={y} x="37" y={y} width="22" height="4" rx="2" className="fill-gold" />
+          {[0, 1, 2, 3, 4].map((k) => (
+            <g key={k} className="fill-[#e2b85c]">
+              <rect x={28 + k * 9} y="13" width="3.5" height="8" rx="1" />
+              <rect x={28 + k * 9} y="75" width="3.5" height="8" rx="1" />
+              <rect x="13" y={28 + k * 9} width="8" height="3.5" rx="1" />
+              <rect x="75" y={28 + k * 9} width="8" height="3.5" rx="1" />
+            </g>
           ))}
-          <path d="M42 75h12l-3 5h-6z" className="fill-forest" />
-          <circle cx="15" cy="52" r="3.4" className="fill-forest" />
-          <circle cx="81" cy="40" r="2.8" className="fill-gold" />
+          <rect x="20" y="20" width="56" height="56" rx="7" className="fill-[#1b1f27]" />
+          <rect x="27" y="27" width="42" height="42" rx="4" className="fill-[#272d38]" />
+          <text x="48" y="57" textAnchor="middle" className="fill-[#9fd3ff] font-latin" fontSize="26" fontWeight="900">
+            AI
+          </text>
         </g>
       )}
     </svg>
