@@ -308,7 +308,7 @@ export const SECTIONS = {
       title: 'تجربه‌ای از دل کسب‌وکار واقعی',
       text: 'ترکیبی از تجربه عملی، نگاه سیستمی و استفاده کاربردی از هوش مصنوعی برای رشد کسب‌وکارها.',
       button: link('درباره من', '/about'),
-      image: img('/photos/portrait-office.jpg', 'ابراهیم زرفشان پشت میز کار', 1080, 1350),
+      image: img('/photos/portrait-studio.jpg', 'ابراهیم زرفشان', 997, 1330),
     },
   }),
   'home.projects': section({
