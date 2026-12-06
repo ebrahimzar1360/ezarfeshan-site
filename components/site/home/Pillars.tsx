@@ -4,9 +4,9 @@ import { PillarsJourney } from './PillarsJourney'
 
 /**
  * "از شفافیت تا هوشمندی" — one scroll beat per card: the step's text on the
- * reading side, a framed 3D stage on the other that shows a solid object for
- * the step in view (pillars-scene.ts). Copy, order and each step's object
- * (`kind`) come from the CMS (home.pillars); the stage is decorative.
+ * reading side, a sticky stage on the other with the owner's render for the
+ * step in view (PILLAR_PHOTOS). Copy, order and each step's picture (`kind`)
+ * come from the CMS (home.pillars); the pictures are decorative.
  */
 export async function Pillars() {
   const { title, cards } = await getSection('home.pillars')

@@ -276,7 +276,7 @@ export const SECTIONS = {
             options: [
               { value: 'processes', label: 'فرایند (چرخ‌دنده و ذره‌بین)' },
               { value: 'systems', label: 'سیستم (پایگاه داده و سپر)' },
-              { value: 'ai', label: 'هوش مصنوعی (تراشه با AI)' },
+              { value: 'ai', label: 'هوش مصنوعی (ربات AI)' },
             ],
           },
           { type: 'text', name: 'title', label: 'عنوان', required: true, max: 60 },

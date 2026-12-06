@@ -1071,8 +1071,61 @@ samp {
   }
 
   /* ---- pillars journey (PillarsJourney), pb- = pillars board ----
-     The stage (3D scene over its drawn poster: .pj-poster/.pj-canvas below),
-     standing straight on the page, the stepper under it, and the steps' text. */
+     The stage (the owner's renders, .pi-*), standing straight on the page,
+     the stepper under it, and the steps' text. */
+  .pi-stage { perspective: 1400px; }
+  /* one picture per step, stacked; the one in view rises in as the last sinks */
+  .pi-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(2.5rem) scale(0.9);
+    transition: opacity 450ms var(--ease-brand), transform 800ms var(--ease-brand);
+    pointer-events: none;
+  }
+  .pi-item.is-on {
+    opacity: 1;
+    transform: none;
+    transition-delay: 120ms;
+  }
+  /* absolute boxes all the way down, so the picture is sized by the stage and
+     never by its own pixels (a tall render would otherwise overflow it) */
+  .pi-float { position: absolute; inset: 0; animation: pi-float 7s ease-in-out infinite; }
+  .pi-tilt {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotateY(calc(var(--px, 0) * 9deg)) rotateX(calc(var(--py, 0) * -7deg));
+    transition: transform 700ms var(--ease-brand);
+  }
+  .pi-img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 22px 26px var(--ink-12));
+  }
+  /* the soft floor shadow under whichever picture is up */
+  .pi-shadow {
+    position: absolute;
+    inset-inline: 22%;
+    inset-block-end: 2%;
+    height: 9%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--ink-12), transparent);
+    animation: pi-shadow 7s ease-in-out infinite;
+  }
+  @keyframes pi-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.6rem); }
+  }
+  @keyframes pi-shadow {
+    0%, 100% { transform: scaleX(1); opacity: 1; }
+    50% { transform: scaleX(0.9); opacity: 0.75; }
+  }
   /* the stepper under the board */
   .pb-step {
     display: flex;
@@ -1215,7 +1268,8 @@ samp {
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
   .pj-poster, .pj-canvas { transition: none; }
-  .pb-step, .pb-step-bar::after, .pb-text { transition: none; }
+  .pb-step, .pb-step-bar::after, .pb-text, .pi-item, .pi-tilt { transition: none; }
+  .pi-float, .pi-shadow { animation: none; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }
 }

@@ -189,15 +189,15 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   three.js and is the only part client islands may import, `kit.ts` is for the
   scene modules):
   - *Pillars* ("از شفافیت تا هوشمندی", reworked 1405/09) are scroll beats
-    beside a sticky stage standing straight on the page (no card behind it —
-    owner's call), a stepper under it. The stage is `pillars-scene.ts`: one
-    object per CMS `kind`, after the owner's reference images — steel and brass
-    gears turning under a chrome magnifying glass (processes), a burgundy
-    database stack with a gold shield and check (systems), a dark processor
-    chip with gold pins and the word "AI" glowing on it (ai). Processes and AI
-    use fixed true-to-life colours, not tokens — the owner asked for a realistic
-    look there over the palette. The object for the step in view rises in, sways, leans to the
-    pointer. `PillarIllustration` draws the same symbols as poster/fallback.
+    beside a sticky stage standing straight on the page (no card behind it),
+    a stepper under it. The stage shows the **owner's own 3D renders**, one per
+    CMS `kind` (`PILLAR_PHOTOS` in `lib/content/photos.ts`; transparent WebP in
+    `public/site-images/pillar-*.webp`, originals in `brand-source/pillars/`):
+    gears under a magnifying glass, a database under a shield, a robot with
+    AI. Plain images + CSS (`.pi-*`): the one in view rises in, floats, tilts
+    toward the pointer — no three.js. Several drawn and WebGL versions before
+    these were rejected; replace a picture by swapping its file, not by
+    building a figure.
   - *Projects* on the homepage are a roadmap grouped by the CMS status
     (`ProjectsRoadmap` + `projects-scene.ts`), like RCA's "از ایده تا محصول".
   - *Articles* on the homepage get 3D topic renders and a mouse tilt (`Tilt`).

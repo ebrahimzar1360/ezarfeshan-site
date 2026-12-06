@@ -43,6 +43,11 @@ export const PHOTOS = {
   leadership: photo('leadership-strategy', 'دست مدیر بر مهره شطرنج و مفهوم تصمیم راهبردی', 551, 310),
   growth: photo('growth-journey', 'پله‌های پیوسته در مسیر پیشرفت شغلی', 504, 284),
   newsletter: photo('newsletter-focus', 'فضای آرام کاری و لامپ روشن نماد ایده', 551, 310),
+  // the pillars' pictures (1405/09): the owner's own 3D renders, transparent
+  // background, from brand-source/pillars/, trimmed and resized
+  pillarProcesses: photo('pillar-processes', 'چرخ‌دنده‌های فلزی زیر ذره‌بین، نماد تحلیل فرایند', 949, 1000),
+  pillarSystems: photo('pillar-systems', 'پایگاه داده با سپر و تیک، نماد سیستم مطمئن', 901, 902),
+  pillarAi: photo('pillar-ai', 'ربات با نشان AI و نمادهای داده، نماد هوش مصنوعی کاربردی', 731, 1000),
 } as const
 
 /** inner pages that carry a picture in their masthead or body */
@@ -67,6 +72,13 @@ const PROJECT_PHOTOS: Record<string, SitePhoto> = {
   tama: PHOTOS.tama,
   'organizational-intelligence': PHOTOS.intelligence,
 }
+
+/** the picture of each pillar kind in "از شفافیت تا هوشمندی" (home.pillars) */
+export const PILLAR_PHOTOS = {
+  processes: PHOTOS.pillarProcesses,
+  systems: PHOTOS.pillarSystems,
+  ai: PHOTOS.pillarAi,
+} as const
 
 /** the masthead picture of a topic page, if its topic has one */
 export function topicPhoto(slug: string): SitePhoto | null {
