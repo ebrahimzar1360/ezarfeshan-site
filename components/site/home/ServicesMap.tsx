@@ -19,14 +19,16 @@ export type MapService = {
 type Assistant = { title: string; text: string; questions: string[]; askLabel: string }
 
 // screen positions (0…1 of the picture) written by tools/render/services-map.mjs
-const points = rendered as { dest: [number, number][]; centre: [number, number]; navigator: [number, number] }
-// the flag's base sits at this point of its own picture (900×1100 render)
-const FLAG_ANCHOR = { x: 0.375, y: 0.885 }
+const points = rendered as { version: string; dest: [number, number][]; centre: [number, number]; navigator: [number, number] }
+const file = (name: string) => `/site-images/services-map-${points.version}-${name}.webp`
+// the flag's base sits at this point of its own picture (800×1100 render)
+const FLAG_ANCHOR = { x: 0.386, y: 0.91 }
 
 /**
  * The homepage services as a map (1405/09): a rendered map slab with the logo
  * at its centre and four gold routes out to four destinations — one per
- * service, in no order (tools/render/services-map.js). It stays put while the
+ * service, in no order (tools/render/services-map.js: a dark lacquered dial
+ * with gold-engraved topography, inlaid routes, the logo in a medallion). It stays put while the
  * services pass beside it; the one crossing the middle of the screen lights its
  * route (a cross-fade between pre-rendered pictures) and a flag drops onto its
  * destination. Flags stay planted where the visitor has been.
@@ -67,15 +69,15 @@ export function ServicesMap({ services, assistant }: { services: MapService[]; a
   const nav = points.navigator
 
   return (
-    <div ref={rootRef} className="relative lg:grid lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+    <div ref={rootRef} className="relative lg:grid lg:grid-cols-[1fr_1.45fr] lg:gap-10">
       {/* the map: first in the DOM so it sticks above the list on a phone */}
       <div className="sticky top-0 z-10 -mx-[clamp(1.25rem,5vw,4rem)] bg-bg px-[clamp(1.25rem,5vw,4rem)] pt-24 pb-2 lg:order-last lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:px-0 lg:pt-0 lg:pb-0">
-        <div className="sm-stage relative mx-auto aspect-[16/14] w-full max-w-[calc(40svh*16/14)] lg:max-w-[min(100%,calc((100svh-8rem)*16/14))]">
-          <Image src="/site-images/services-map-base.webp" alt="" fill sizes="(min-width: 1024px) 40rem, 90vw" className="sm-img" priority={false} />
+        <div className="sm-stage relative mx-auto aspect-[16/13] w-full max-w-[calc(40svh*16/13)] lg:max-w-[min(100%,calc((100svh-8rem)*16/13))]">
+          <Image src={file('base')} alt="" fill sizes="(min-width: 1024px) 40rem, 90vw" className="sm-img" priority={false} />
           {mapped.map((_, i) => (
             <Image
               key={i}
-              src={`/site-images/services-map-route-${i}.webp`}
+              src={file(`route-${i}`)}
               alt=""
               fill
               sizes="(min-width: 1024px) 40rem, 90vw"
@@ -93,14 +95,15 @@ export function ServicesMap({ services, assistant }: { services: MapService[]; a
                 className={`sm-flag ${shown ? 'is-in' : ''} ${i === active ? 'is-active' : ''}`}
                 style={
                   {
-                    insetInlineStart: `${(1 - x) * 100}%`,
+                    // physical, not logical: the render's x runs left to right in any direction
+                    left: `${x * 100}%`,
                     top: `${y * 100}%`,
-                    '--ax': `${(1 - FLAG_ANCHOR.x) * 100}%`,
+                    '--ax': `${-FLAG_ANCHOR.x * 100}%`,
                     '--ay': `${-FLAG_ANCHOR.y * 100}%`,
                   } as CSSProperties
                 }
               >
-                <Image src="/site-images/services-map-flag.webp" alt="" width={900} height={1100} sizes="5rem" />
+                <Image src={file('flag')} alt="" width={800} height={1100} sizes="5rem" />
               </span>
             )
           })}
@@ -109,7 +112,7 @@ export function ServicesMap({ services, assistant }: { services: MapService[]; a
             type="button"
             onClick={() => askAssistant()}
             className="sm-nav"
-            style={{ insetInlineStart: `${(1 - nav[0]) * 100}%`, top: `${nav[1] * 100}%` }}
+            style={{ left: `${nav[0] * 100}%`, top: `${nav[1] * 100}%` }}
             aria-label={assistant.title || 'پرسیدن از دستیار هوشمند'}
           >
             <span className="sm-nav-tip">{assistant.title}</span>

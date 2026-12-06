@@ -227,10 +227,14 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
 - **Contact** has four channels and a four-field form → `/api/contact`, stored as a
   `Lead`. No phone, no address anywhere (removed on purpose).
 - **Homepage services** (1405/09) are a map, not cards: `ServicesMap` — a
-  rendered map slab (`tools/render/services-map.js`, run by
+  rendered map (`tools/render/services-map.js`, a dark lacquered dial with
+  gold-engraved topography and inlaid routes — the first, cream version read
+  as a toy; run by
   `node tools/render/services-map.mjs`) with the logo at its centre, four gold
   routes to four destinations (services in *no order* — the owner was explicit,
-  so no numbers), and an AI puck. Pre-rendered `services-map-route-N.webp` cross-fade
+  so no numbers), and an AI puck. Pre-rendered `services-map-<v>-route-N.webp`
+  (bump `VERSION` in the .mjs with any visual change: next/image caches by
+  name) cross-fade
   to light the route of the service in view; a flag drops onto its destination
   at the point stored in `lib/content/services-map.json` (written by the render).
   The puck and the ready questions (CMS `home.services.questions`) call

@@ -1,5 +1,5 @@
 /**
- * Renders tools/render/services-map.js to public/site-images/services-map-*.webp
+ * Renders tools/render/services-map.js to public/site-images/services-map-<VERSION>-*.webp
  * and writes the destinations' screen positions to lib/content/services-map.json.
  *
  *   node tools/render/services-map.mjs
@@ -15,6 +15,8 @@ import sharp from 'sharp'
 import { chromium } from 'playwright'
 
 const ROOT = process.cwd()
+// bump with every visual change: next/image and CDNs cache by file name
+const VERSION = 'v4'
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2' }
 
 const server = createServer(async (req, res) => {
@@ -51,8 +53,8 @@ for (const name of names) {
   await sharp(png)
     .resize(Math.round(meta.width / 2), Math.round(meta.height / 2), { kernel: 'lanczos3' })
     .webp({ quality: 88, alphaQuality: 95, effort: 6 })
-    .toFile(join(ROOT, 'public', 'site-images', `services-map-${name}.webp`))
-  if (points) await writeFile(join(ROOT, 'lib', 'content', 'services-map.json'), JSON.stringify(points, null, 2) + '\n')
+    .toFile(join(ROOT, 'public', 'site-images', `services-map-${VERSION}-${name}.webp`))
+  if (points) await writeFile(join(ROOT, 'lib', 'content', 'services-map.json'), JSON.stringify({ version: VERSION, ...points }, null, 2) + '\n')
   console.log(`${name}  ${Date.now() - t}ms`)
 }
 await browser.close()
