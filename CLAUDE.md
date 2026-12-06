@@ -234,8 +234,12 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   gold pads — one per service, in *no order* (the owner was explicit, so no
   numbers). An SVG in the photo's own pixels (`ROUTES` in the component,
   measured from the traces) dims the traces not in view and runs a pulse along
-  the one in view; a flag drops onto its pad. Two earlier self-rendered maps
-  were rejected as toy-like — keep the photograph. The AI button and the ready
+  the one in view and a halo breathes on its pad. **No flags** (owner, 1405/09).
+  Two earlier self-rendered maps were rejected as toy-like — keep the
+  photograph. The AI button is gold «AI» printed on the lid of a small chip
+  left of the processor (`AI_CHIP`, same pixel space), its label only on
+  hover. Each service shows kind, title, a two-line problem and its button —
+  no outputs list (owner: too much text). The AI button and the ready
   questions (CMS `home.services.questions`) call `askAssistant()`
   (`components/site/chat/events.ts`), which opens the chat widget and asks;
   the chat's knowledge lists the services so it can recommend one.

@@ -41,7 +41,6 @@ export async function ServicesPreview() {
             title: v.title,
             kind: v.kind,
             problem: v.problem,
-            outputs: [...v.outputs],
             button: v.button,
           }))}
           assistant={{

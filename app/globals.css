@@ -1139,7 +1139,7 @@ samp {
   /* ---- services map (ServicesMap), sm- ------------------------------------
      The chip photograph with an SVG drawn in its own pixels: the trace of the
      service in view glows brighter and carries a running pulse; a halo
-     breathes on its pad; flags drop onto pads; the AI button sits at the foot. */
+     breathes on its pad; the AI button is printed on a small chip's lid. */
   .sm-stage { filter: drop-shadow(0 28px 40px var(--ink-30)); }
   .sm-trace-glow {
     fill: none;
@@ -1189,60 +1189,73 @@ samp {
     from { transform: scale(0.8); opacity: 0.9; }
     to { transform: scale(2.2); opacity: 0; }
   }
-  .sm-flag {
+  /* the AI button: printed on the lid of a small chip on the board, gold
+     type that glows, a ring breathing round the chip; its label shows on
+     hover/focus. The hit area is grown past the small lid. */
+  .sm-stage { container-type: inline-size; }
+  .sm-chip-ai {
     position: absolute;
-    width: 8.5%;
-    translate: var(--ax) var(--ay);
-    opacity: 0;
-    transform-origin: 38.6% 91%;
+    display: grid;
+    place-items: center;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .sm-chip-ai::before {
+    content: '';
+    position: absolute;
+    inset: max(-0.6rem, -40%);
+  }
+  .sm-chip-ai::after {
+    content: '';
+    position: absolute;
+    inset: -8%;
+    border-radius: 0.35rem;
+    border: 2px solid #ffd48a; /* the photograph's trace light */
+    animation: sm-chip-ring 2.4s ease-out infinite;
     pointer-events: none;
-    z-index: 2;
   }
-  .sm-flag.is-in { opacity: 1; animation: sm-drop 700ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-  .sm-flag.is-active img { filter: drop-shadow(0 0 12px rgb(255 200 120 / 0.85)); }
-  @keyframes sm-drop {
-    0% { opacity: 0; transform: translateY(-120%) scale(0.85); }
-    55% { opacity: 1; transform: translateY(0) scale(1.05, 0.92); }
-    75% { transform: translateY(-6%) scale(0.98, 1.03); }
-    100% { opacity: 1; transform: none; }
+  .sm-chip-ai > span[aria-hidden] {
+    font-family: var(--font-latin);
+    font-weight: 900;
+    font-size: max(0.6rem, 2.6cqi);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    background-image: var(--metal-gold);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 4px rgb(255 200 120 / 0.75));
+    transition: filter 200ms;
   }
-  .sm-nav {
+  .sm-chip-ai:hover > span[aria-hidden],
+  .sm-chip-ai:focus-visible > span[aria-hidden] { filter: drop-shadow(0 0 9px rgb(255 214 150 / 1)); }
+  .sm-chip-ai:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+  @keyframes sm-chip-ring {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.7); opacity: 0; }
+  }
+  .sm-chip-tip {
     position: absolute;
-    left: 50%;
-    bottom: 4%;
-    translate: -50% 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
+    left: calc(100% + 0.7rem);
+    top: 50%;
     white-space: nowrap;
-    padding: 0.4rem 0.5rem 0.4rem 1rem;
+    padding: 0.35rem 0.8rem;
     border-radius: 999px;
-    background: color-mix(in oklab, black 55%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgb(255 214 150 / 0.35);
+    background: color-mix(in oklab, black 62%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgb(255 214 150 / 0.4);
     color: #fff3dc;
     font-size: var(--text-200);
     font-weight: 700;
-    cursor: pointer;
-    z-index: 3;
-    transition: border-color 200ms, background-color 200ms;
+    opacity: 0;
+    translate: -0.4rem -50%;
+    transition: opacity 200ms, translate 200ms;
+    pointer-events: none;
   }
-  .sm-nav:hover { border-color: rgb(255 214 150 / 0.8); background: color-mix(in oklab, black 70%, transparent); }
-  .sm-nav:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-  .sm-nav-ai {
-    display: inline-grid;
-    place-items: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    border-radius: 50%;
-    font-family: var(--font-latin);
-    font-weight: 900;
-    font-size: 0.72rem;
-    color: var(--color-forest-deep);
-    background-image: var(--metal-gold);
-    box-shadow: 0 0 14px rgb(255 200 120 / 0.7);
-  }
+  .sm-chip-ai:hover .sm-chip-tip,
+  .sm-chip-ai:focus-visible .sm-chip-tip { opacity: 1; translate: 0 -50%; }
   .sm-text { opacity: 0.32; transition: opacity 500ms var(--ease-brand); }
   .sm-text.is-on { opacity: 1; }
   .sm-ai {
@@ -1383,7 +1396,7 @@ samp {
   .glass-bar { transition: none; }
   .pj-poster, .pj-canvas { transition: none; }
   .pb-text, .pi-item, .pi-tilt, .sm-route, .sm-text { transition: none; }
-  .sm-flag.is-in, .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo { animation: none; }
+  .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-chip-ai::after { animation: none; }
   .pi-float, .pi-shadow { animation: none; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }
