@@ -1,5 +1,6 @@
 import { db } from '@/lib/db'
 import { getSection } from '@/lib/cms/content'
+import { getServices } from '@/lib/content/services'
 import { getChannels, getIdentity } from '@/lib/cms/site'
 import { plainInline } from '@/lib/cms/tokens'
 import { fa, yearsSince } from '@/lib/content/bio'
@@ -22,7 +23,7 @@ import { fa, yearsSince } from '@/lib/content/bio'
  */
 
 async function staticFacts(): Promise<string> {
-  const [site, channels, path, rolesS, credsS, metrics, fieldExample] = await Promise.all([
+  const [site, channels, path, rolesS, credsS, metrics, fieldExample, services] = await Promise.all([
     getIdentity(),
     getChannels(),
     getSection('about.path'),
@@ -30,6 +31,7 @@ async function staticFacts(): Promise<string> {
     getSection('about.credentials'),
     getSection('home.metrics'),
     getSection('about.example'),
+    getServices(),
   ])
   const roles = rolesS.items.map((r) => `- ${r.title}${r.detail ? ` (${r.detail})` : ''}`).join('\n')
   const creds = credsS.items.map((c) => `- ${c.title}${c.note ? ` — ${c.note}` : ''}`).join('\n')
@@ -37,6 +39,14 @@ async function staticFacts(): Promise<string> {
     .map((m) => `- ${fa(m.year)}: ${m.title} — ${m.body}`)
     .join('\n')
   const figures = metrics.items.map((m) => `- ${fa(yearsSince(m.startYear))} سال ${m.label}`).join('\n')
+  // the services, so the assistant can point a visitor at the right one (the
+  // homepage services map asks it exactly that)
+  const serviceLines = services
+    .map(
+      (v) =>
+        `- ${v.title}${v.kind ? ` (${v.kind})` : ''} — مخاطب: ${v.audience} — مسئله‌ای که حل می‌کند: ${v.problem} — مدت: ${v.duration} — درخواست: /services?service=${v.slug}`,
+    )
+    .join('\n')
   const contactLines = channels.map((c) => `- ${c.label}: ${c.value} (${c.href})`).join('\n')
 
   return `
@@ -58,6 +68,9 @@ ${creds}
 مسیر حرفه‌ای:
 ${milestones}
 - ${path.todayTitle}: ${path.todayBody}
+
+خدمات (صفحهٔ /services). وقتی کاربر مشکل کسب‌وکارش را توصیف کرد، یک یا حداکثر دو خدمتِ همین فهرست را که با مسئله‌اش جور است پیشنهاد کن، در یک جمله بگو چرا، و نشانی درخواست همان خدمت را بده. خدمتی بیرون از این فهرست نساز:
+${serviceLines}
 
 یک مثال میدانی (${fieldExample.title}):
 مسئله: ${fieldExample.problem}

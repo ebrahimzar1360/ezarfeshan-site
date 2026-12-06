@@ -10,6 +10,7 @@ import { ChatLeadForm } from './ChatLeadForm'
 import { ChatMessages } from './ChatMessages'
 import { ChatPanel } from './ChatPanel'
 import type { Lead, Message } from './types'
+import { CHAT_EVENT } from './events'
 
 const GREETING: Message = {
   role: 'assistant',
@@ -70,6 +71,24 @@ export function ChatWidget() {
    */
   const [hydrated, setHydrated] = useState(false)
   useEffect(() => setHydrated(true), [])
+
+  /**
+   * Other parts of the page can open the assistant, optionally with a
+   * question already asked: `window.dispatchEvent(new CustomEvent(CHAT_EVENT,
+   * { detail: { text } }))` (the homepage services map does). A ref keeps the
+   * listener on the latest `send`, which closes over the current messages.
+   */
+  const sendRef = useRef(send)
+  sendRef.current = send
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const text = (e as CustomEvent<{ text?: string }>).detail?.text
+      setOpen(true)
+      if (text) void sendRef.current(text)
+    }
+    window.addEventListener(CHAT_EVENT, onAsk)
+    return () => window.removeEventListener(CHAT_EVENT, onAsk)
+  }, [])
 
   useEffect(() => {
     if (!listRef.current) return

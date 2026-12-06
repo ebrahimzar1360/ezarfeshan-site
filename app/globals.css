@@ -1136,6 +1136,98 @@ samp {
     color: var(--link);
   }
 
+  /* ---- services map (ServicesMap), sm- ------------------------------------
+     Pre-rendered map pictures stacked; the lit route of the service in view
+     fades in over the base. Flags drop onto their destination; the AI puck is
+     a button with a tip. */
+  .sm-stage { filter: drop-shadow(0 30px 40px var(--ink-12)); }
+  .sm-img { object-fit: contain; }
+  .sm-route { opacity: 0; transition: opacity 600ms var(--ease-brand); }
+  .sm-route.is-on { opacity: 1; }
+  .sm-flag {
+    position: absolute;
+    width: 11%;
+    translate: var(--ax) var(--ay);
+    opacity: 0;
+    transform: translateY(-70%) scale(0.8);
+    transform-origin: 37.5% 88.5%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .sm-flag.is-in { opacity: 1; transform: none; animation: sm-drop 700ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .sm-flag.is-active img { filter: drop-shadow(0 0 14px color-mix(in oklab, var(--color-gold) 70%, transparent)); }
+  @keyframes sm-drop {
+    0% { opacity: 0; transform: translateY(-120%) scale(0.85); }
+    55% { opacity: 1; transform: translateY(0) scale(1.05, 0.92); }
+    75% { transform: translateY(-6%) scale(0.98, 1.03); }
+    100% { opacity: 1; transform: none; }
+  }
+  .sm-nav {
+    position: absolute;
+    width: 9%;
+    aspect-ratio: 1;
+    translate: 50% -50%;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .sm-nav::before {
+    content: '';
+    position: absolute;
+    inset: -6%;
+    border-radius: 50%;
+    border: 2px solid color-mix(in oklab, var(--color-gold) 70%, transparent);
+    animation: sm-pulse 2.6s ease-out infinite;
+  }
+  .sm-nav:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+  @keyframes sm-pulse {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.7); opacity: 0; }
+  }
+  .sm-nav-tip {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    inset-inline-start: 50%;
+    translate: 50% 0;
+    white-space: nowrap;
+    background: var(--color-forest-deep);
+    color: var(--color-paper);
+    font-size: var(--text-200);
+    font-weight: 700;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px -10px var(--ink-30);
+  }
+  .sm-text { opacity: 0.32; transition: opacity 500ms var(--ease-brand); }
+  .sm-text.is-on { opacity: 1; }
+  .sm-ai {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font-family: var(--font-latin);
+    font-weight: 900;
+    color: var(--color-forest-deep);
+    background-image: var(--metal-gold);
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-gold) 18%, transparent);
+  }
+  .sm-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    text-align: start;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    padding: 0.8rem 1rem;
+    font-size: var(--text-300);
+    color: var(--text);
+    transition: background-color 200ms, border-color 200ms;
+  }
+  .sm-q:hover { background: color-mix(in oklab, var(--color-paper) 10%, transparent); border-color: var(--color-gold); }
+  .sm-own { font-size: var(--text-300); font-weight: 700; color: var(--color-gold-light); text-decoration: underline; text-underline-offset: 6px; }
+
   /* poster / canvas cross-fade, used by the projects roadmap's 3D stage: the
      drawn poster shows until the scene has drawn, then the canvas takes over */
   .pj-poster {
@@ -1245,7 +1337,8 @@ samp {
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
   .pj-poster, .pj-canvas { transition: none; }
-  .pb-text, .pi-item, .pi-tilt { transition: none; }
+  .pb-text, .pi-item, .pi-tilt, .sm-route, .sm-text { transition: none; }
+  .sm-flag.is-in, .sm-nav::before { animation: none; }
   .pi-float, .pi-shadow { animation: none; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }

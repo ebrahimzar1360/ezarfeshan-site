@@ -1,17 +1,16 @@
-import type { CSSProperties } from 'react'
 import { Inline } from '@/components/cms/Inline'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { Icon } from '@/components/ui/Icon'
 import { getSection } from '@/lib/cms/content'
-import { fa } from '@/lib/content/bio'
 import { getServices } from '@/lib/content/services'
+import { ServicesMap } from './ServicesMap'
 
 /**
- * The homepage's short introduction to /services: heading, one sentence, and a
- * compact card per service whose button opens that service's request form
- * (/services?service=slug — ServicesBoard opens it on arrival). Copy:
- * home.services; the services themselves: services.items.
+ * The homepage's services (1405/09): the services as destinations on a map,
+ * with the AI assistant to help choose (ServicesMap). Each service's button
+ * opens its request form (/services?service=slug — ServicesBoard opens it on
+ * arrival). Copy: home.services; the services themselves: services.items.
  */
 export async function ServicesPreview() {
   const [s, services] = await Promise.all([getSection('home.services'), getServices()])
@@ -20,7 +19,7 @@ export async function ServicesPreview() {
   return (
     <section className="py-16 md:py-24">
       <Container>
-        <header className="mb-10 flex flex-wrap items-end justify-between gap-5 md:mb-14" data-reveal>
+        <header className="mb-4 flex flex-wrap items-end justify-between gap-5 md:mb-8" data-reveal>
           <div>
             <h2 className="text-700 font-extrabold md:text-800">
               <Inline text={s.title} />
@@ -36,29 +35,25 @@ export async function ServicesPreview() {
           )}
         </header>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((v, i) => (
-            <li
-              key={v.slug}
-              data-reveal
-              style={{ '--d': i } as CSSProperties}
-              className="card-v3 card-v3-hover flex flex-col p-6"
-            >
-              <span className="text-600 font-black leading-none text-forest dark:text-emerald-300">
-                {fa(i + 1).padStart(2, '۰')}
-              </span>
-              {v.kind && <p className="mt-4 text-200 font-bold text-text-subtle">{v.kind}</p>}
-              <h3 className="mt-2 text-400 font-extrabold leading-snug">{v.title}</h3>
-              {v.audience && <p className="mt-3 text-200 leading-normal text-text-muted">{v.audience}</p>}
-              <div className="mt-auto pt-6">
-                <Button href={`/services?service=${v.slug}`} variant="brand" className="w-full whitespace-nowrap px-3">
-                  {v.button}
-                  <Icon name="arrow" />
-                </Button>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ServicesMap
+          services={services.map((v) => ({
+            slug: v.slug,
+            title: v.title,
+            kind: v.kind,
+            problem: v.problem,
+            outputs: [...v.outputs],
+            button: v.button,
+          }))}
+          assistant={{
+            title: s.assistantTitle,
+            text: s.assistantText,
+            questions: s.questions
+              .split('\n')
+              .map((q) => q.trim())
+              .filter(Boolean),
+            askLabel: s.askLabel,
+          }}
+        />
       </Container>
     </section>
   )
