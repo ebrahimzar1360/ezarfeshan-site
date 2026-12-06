@@ -1072,7 +1072,7 @@ samp {
 
   /* ---- pillars journey (PillarsJourney), pb- = pillars board ----
      The stage (the owner's renders, .pi-*), standing straight on the page,
-     the stepper under it, and the steps' text. */
+     and the steps' text. */
   .pi-stage { perspective: 1400px; }
   /* one picture per step, stacked; the one in view rises in as the last sinks */
   .pi-item {
@@ -1126,29 +1126,6 @@ samp {
     0%, 100% { transform: scaleX(1); opacity: 1; }
     50% { transform: scaleX(0.9); opacity: 0.75; }
   }
-  /* the stepper under the board */
-  .pb-step {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(1.5);
-    font-size: var(--text-200);
-    font-weight: 700;
-    color: var(--text-subtle);
-    transition: color 300ms var(--ease-brand);
-  }
-  .pb-step-bar { height: 3px; border-radius: 2px; background: var(--border); position: relative; overflow: hidden; }
-  .pb-step-bar::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--metal-gold);
-    transform: scaleX(0);
-    transform-origin: 100% 50%;
-    transition: transform 600ms var(--ease-brand);
-  }
-  .pb-step.is-done .pb-step-bar::after,
-  .pb-step.is-on .pb-step-bar::after { transform: none; }
-  .pb-step.is-on { color: var(--text); }
   /* the text of the step not in view steps back */
   .pb-text { opacity: 0.35; transition: opacity 500ms var(--ease-brand); }
   .pb-text.is-on { opacity: 1; }
@@ -1268,7 +1245,7 @@ samp {
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
   .pj-poster, .pj-canvas { transition: none; }
-  .pb-step, .pb-step-bar::after, .pb-text, .pi-item, .pi-tilt { transition: none; }
+  .pb-text, .pi-item, .pi-tilt { transition: none; }
   .pi-float, .pi-shadow { animation: none; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }

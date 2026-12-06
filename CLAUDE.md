@@ -189,8 +189,8 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   three.js and is the only part client islands may import, `kit.ts` is for the
   scene modules):
   - *Pillars* ("از شفافیت تا هوشمندی", reworked 1405/09) are scroll beats
-    beside a sticky stage standing straight on the page (no card behind it),
-    a stepper under it. The stage shows the **owner's own 3D renders**, one per
+    beside a sticky stage standing straight on the page (no card behind it,
+    no stepper under it — owner's call). The stage shows the **owner's own 3D renders**, one per
     CMS `kind` (`PILLAR_PHOTOS` in `lib/content/photos.ts`; transparent WebP in
     `public/site-images/pillar-*.webp`, originals in `brand-source/pillars/`):
     gears under a magnifying glass, a database under a shield, a robot with
@@ -204,9 +204,9 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   - Renders live in `public/renders/`, made by `npm run renders`
     (`tools/render/`); `lib/content/renders.ts` picks them. Homepage only —
     article pages keep their generated covers.
-- **Sound**: `lib/sound.ts` (Web Audio, no files), off by default, toggled by
-  `SoundToggle` in the header and remembered. Turning it on replays the logo's
-  assembly with its sound. Keep sounds short, quiet and throttled.
+- **Sound**: the header's sound toggle was removed at the owner's request
+  (1405/09). `lib/sound.ts` stays, but nothing calls `restoreSound`/`setSound`
+  any more, so it is never enabled and the scenes' `play*` calls are silent.
 - Keep three.js out of the first-load bundle — import it only from the
   `*-scene.ts` modules and `three/kit.ts`.
 - **Inner pages** open with `PageBand` (forest, grid, one line of lead); closing

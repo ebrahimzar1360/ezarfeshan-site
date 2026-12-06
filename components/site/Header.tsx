@@ -5,7 +5,6 @@ import { getIdentity, getMainNav } from '@/lib/cms/site'
 import { HeaderTone } from './HeaderTone'
 import { MobileNav } from './MobileNav'
 import { NavLinks } from './NavLinks'
-import { SoundToggle } from './SoundToggle'
 
 /**
  * Glass header (1405/09): a floating, rounded bar of frosted glass. On a page
@@ -35,7 +34,6 @@ export async function Header() {
         <NavLinks items={nav.items} />
 
         <div className="flex items-center gap-2">
-          <SoundToggle />
           {cta && (
             <Link
               href={cta.href}

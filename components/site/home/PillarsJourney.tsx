@@ -16,8 +16,8 @@ const kindOf = (k: string): Kind => (k in PILLAR_PHOTOS ? (k as Kind) : 'process
  * the screen decides its picture: the owner's own 3D renders (gears under a
  * magnifying glass, a database under a shield, a robot with AI), placed via
  * PILLAR_PHOTOS. The picture for the step in view rises in, then floats; on a
- * desktop it tilts a few degrees toward the pointer. A stepper under the stage
- * names the steps and marks the current one.
+ * desktop it tilts a few degrees toward the pointer. No stepper under it: the
+ * steps' own text beside it already names them (owner, 1405/09).
  *
  * Plain images and CSS (.pi-* in globals.css): no three.js here. They replaced
  * a series of drawn and WebGL figures the owner did not like. Everything
@@ -94,14 +94,6 @@ export function PillarsJourney({ cards }: { cards: Card[] }) {
               )
             })}
           </div>
-          <ol aria-hidden className="mt-3 grid grid-cols-3 gap-2 lg:mt-5">
-            {cards.map((c, i) => (
-              <li key={i} className={`pb-step ${i === active ? 'is-on' : ''} ${i < active ? 'is-done' : ''}`}>
-                <span className="pb-step-bar" />
-                <span className="truncate">{c.title}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
 
