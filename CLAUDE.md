@@ -226,21 +226,19 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   `lib/content/projects.ts`. A project without an image shows a drawn mock.
 - **Contact** has four channels and a four-field form → `/api/contact`, stored as a
   `Lead`. No phone, no address anywhere (removed on purpose).
-- **Homepage services** (1405/09) are a map, not cards: `ServicesMap` — a
-  rendered map (`tools/render/services-map.js`, a dark lacquered dial with
-  gold-engraved topography and inlaid routes — the first, cream version read
-  as a toy; run by
-  `node tools/render/services-map.mjs`) with the logo at its centre, four gold
-  routes to four destinations (services in *no order* — the owner was explicit,
-  so no numbers), and an AI puck. Pre-rendered `services-map-<v>-route-N.webp`
-  (bump `VERSION` in the .mjs with any visual change: next/image caches by
-  name) cross-fade
-  to light the route of the service in view; a flag drops onto its destination
-  at the point stored in `lib/content/services-map.json` (written by the render).
-  The puck and the ready questions (CMS `home.services.questions`) call
-  `askAssistant()` (`components/site/chat/events.ts`), which opens the chat
-  widget and asks; the chat's knowledge lists the services so it can recommend
-  one. Only the first four services get a destination.
+- **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`
+  shows the owner's photograph of a processor on a circuit board
+  (`brand-source/services/chip.webp`, generated to his prompt with a blank
+  lid), with the real logo printed on the lid by `tools/photos/chip-logo.mjs`
+  → `public/site-images/services-chip.webp`. Four glowing traces run to four
+  gold pads — one per service, in *no order* (the owner was explicit, so no
+  numbers). An SVG in the photo's own pixels (`ROUTES` in the component,
+  measured from the traces) dims the traces not in view and runs a pulse along
+  the one in view; a flag drops onto its pad. Two earlier self-rendered maps
+  were rejected as toy-like — keep the photograph. The AI button and the ready
+  questions (CMS `home.services.questions`) call `askAssistant()`
+  (`components/site/chat/events.ts`), which opens the chat widget and asks;
+  the chat's knowledge lists the services so it can recommend one.
 - **Services** (`/services`, in the nav): four cards from the CMS
   (`services.*`, `getServices()` in `lib/content/services.ts`), one request
   dialog (`ServicesBoard` → `ServiceRequestForm`), deep-linkable with

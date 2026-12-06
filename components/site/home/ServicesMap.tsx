@@ -2,10 +2,9 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { askAssistant } from '@/components/site/chat/events'
 import { Icon } from '@/components/ui/Icon'
-import rendered from '@/lib/content/services-map.json'
 
 export type MapService = {
   slug: string
@@ -18,27 +17,36 @@ export type MapService = {
 
 type Assistant = { title: string; text: string; questions: string[]; askLabel: string }
 
-// screen positions (0…1 of the picture) written by tools/render/services-map.mjs
-const points = rendered as { version: string; dest: [number, number][]; centre: [number, number]; navigator: [number, number] }
-const file = (name: string) => `/site-images/services-map-${points.version}-${name}.webp`
-// the flag's base sits at this point of its own picture (800×1100 render)
+/**
+ * The services picture's own pixel space (services-chip.webp, 1586×992): each
+ * route traced from the chip's edge out to its gold pad, measured from the
+ * photograph's glowing traces. Corners in reading order for RTL — top-right,
+ * top-left, bottom-right, bottom-left — but the services have no order; this
+ * only decides which pad is whose.
+ */
+const VB = { w: 1586, h: 992 }
+const ROUTES: { pad: [number, number]; path: string }[] = [
+  { pad: [1505, 68], path: 'M1088 276 L1130 243 L1275 240 L1505 68' },
+  { pad: [84, 70], path: 'M492 276 L445 242 L305 238 L84 70' },
+  { pad: [1503, 902], path: 'M1084 670 L1140 716 L1250 718 L1503 902' },
+  { pad: [85, 902], path: 'M495 668 L440 718 L318 722 L85 902' },
+]
+// the flag's base sits at this point of its own picture (800×1100)
 const FLAG_ANCHOR = { x: 0.386, y: 0.91 }
 
 /**
- * The homepage services as a map (1405/09): a rendered map slab with the logo
- * at its centre and four gold routes out to four destinations — one per
- * service, in no order (tools/render/services-map.js: a dark lacquered dial
- * with gold-engraved topography, inlaid routes, the logo in a medallion). It stays put while the
- * services pass beside it; the one crossing the middle of the screen lights its
- * route (a cross-fade between pre-rendered pictures) and a flag drops onto its
- * destination. Flags stay planted where the visitor has been.
+ * The homepage services (1405/09): the owner's photograph of a processor on a
+ * circuit board with the logo on its lid (tools/photos/chip-logo.mjs), four
+ * glowing traces out to four gold pads — one per service, in no order. The
+ * picture stays put while the services pass beside it; for the one crossing
+ * the middle of the screen a bright pulse runs along its trace (SVG over the
+ * photograph, drawn in the picture's own pixels) and a flag drops onto its pad.
+ * Flags stay planted where the visitor has been.
  *
- * The AI puck on the map is the assistant: it, and the ready questions under
- * the list, open the site's chat widget with the question already asked
- * (askAssistant). The chat knows the services and recommends one.
- *
- * Only the first four services have a destination; a fifth would list without
- * one. Everything readable is in the text; the map is decorative.
+ * The AI button on the picture and the ready questions under the list open the
+ * site's chat widget with the question asked (askAssistant); the chat knows
+ * the services and recommends one. Only the first four services get a pad.
+ * Everything readable is in the text; the picture is decorative.
  */
 export function ServicesMap({ services, assistant }: { services: MapService[]; assistant: Assistant }) {
   const [active, setActive] = useState(0)
@@ -65,57 +73,69 @@ export function ServicesMap({ services, assistant }: { services: MapService[]; a
     return () => io.disconnect()
   }, [])
 
-  const mapped = services.slice(0, points.dest.length)
-  const nav = points.navigator
+  const mapped = services.slice(0, ROUTES.length)
+  const glowId = useId()
 
   return (
     <div ref={rootRef} className="relative lg:grid lg:grid-cols-[1fr_1.45fr] lg:gap-10">
       {/* the map: first in the DOM so it sticks above the list on a phone */}
       <div className="sticky top-0 z-10 -mx-[clamp(1.25rem,5vw,4rem)] bg-bg px-[clamp(1.25rem,5vw,4rem)] pt-24 pb-2 lg:order-last lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:px-0 lg:pt-0 lg:pb-0">
-        <div className="sm-stage relative mx-auto aspect-[16/13] w-full max-w-[calc(40svh*16/13)] lg:max-w-[min(100%,calc((100svh-8rem)*16/13))]">
-          <Image src={file('base')} alt="" fill sizes="(min-width: 1024px) 40rem, 90vw" className="sm-img" priority={false} />
-          {mapped.map((_, i) => (
-            <Image
-              key={i}
-              src={file(`route-${i}`)}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 40rem, 90vw"
-              className={`sm-img sm-route ${i === active ? 'is-on' : ''}`}
-            />
-          ))}
+        <div className="sm-stage relative mx-auto mt-[5%] aspect-[1586/992] w-full max-w-[calc(36svh*1586/992)] lg:max-w-none">
+          <Image
+            src="/site-images/services-chip.webp"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 44rem, 92vw"
+            className="rounded-[1.4rem] object-cover"
+          />
+          <svg viewBox={`0 0 ${VB.w} ${VB.h}`} aria-hidden className="absolute inset-0 size-full overflow-visible">
+            <defs>
+              <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="7" />
+              </filter>
+            </defs>
+            {mapped.map((s, i) => {
+              const on = i === active
+              const [px, py] = ROUTES[i]!.pad
+              return (
+                <g key={s.slug} className={`sm-trace ${on ? 'is-on' : ''}`}>
+                  {/* the photograph lights every trace; the ones not in view are dimmed */}
+                  <path d={ROUTES[i]!.path} className="sm-trace-dim" filter={`url(#${glowId})`} />
+                  <path d={ROUTES[i]!.path} className="sm-trace-glow" filter={`url(#${glowId})`} />
+                  <path d={ROUTES[i]!.path} pathLength={1} className="sm-trace-pulse" />
+                  <circle cx={px} cy={py} r="34" className="sm-pad-halo" />
+                </g>
+              )
+            })}
+          </svg>
 
           {mapped.map((s, i) => {
-            const [x, y] = points.dest[i]!
-            const shown = visited.has(i)
+            const [px, py] = ROUTES[i]!.pad
             return (
               <span
                 key={s.slug}
                 aria-hidden
-                className={`sm-flag ${shown ? 'is-in' : ''} ${i === active ? 'is-active' : ''}`}
+                className={`sm-flag ${visited.has(i) ? 'is-in' : ''} ${i === active ? 'is-active' : ''}`}
                 style={
                   {
-                    // physical, not logical: the render's x runs left to right in any direction
-                    left: `${x * 100}%`,
-                    top: `${y * 100}%`,
+                    // physical, not logical: the picture's x runs left to right in any direction
+                    left: `${(px / VB.w) * 100}%`,
+                    top: `${(py / VB.h) * 100}%`,
                     '--ax': `${-FLAG_ANCHOR.x * 100}%`,
                     '--ay': `${-FLAG_ANCHOR.y * 100}%`,
                   } as CSSProperties
                 }
               >
-                <Image src={file('flag')} alt="" width={800} height={1100} sizes="5rem" />
+                <Image src="/site-images/services-chip-flag.webp" alt="" width={800} height={1100} sizes="4rem" />
               </span>
             )
           })}
 
-          <button
-            type="button"
-            onClick={() => askAssistant()}
-            className="sm-nav"
-            style={{ left: `${nav[0] * 100}%`, top: `${nav[1] * 100}%` }}
-            aria-label={assistant.title || 'پرسیدن از دستیار هوشمند'}
-          >
-            <span className="sm-nav-tip">{assistant.title}</span>
+          <button type="button" onClick={() => askAssistant()} className="sm-nav">
+            <span className="sm-nav-ai" aria-hidden>
+              AI
+            </span>
+            {assistant.title || 'از دستیار هوشمند بپرسید'}
           </button>
         </div>
       </div>

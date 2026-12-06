@@ -1137,25 +1137,69 @@ samp {
   }
 
   /* ---- services map (ServicesMap), sm- ------------------------------------
-     Pre-rendered map pictures stacked; the lit route of the service in view
-     fades in over the base. Flags drop onto their destination; the AI puck is
-     a button with a tip. */
-  .sm-stage { filter: drop-shadow(0 30px 40px var(--ink-12)); }
-  .sm-img { object-fit: contain; }
-  .sm-route { opacity: 0; transition: opacity 600ms var(--ease-brand); }
-  .sm-route.is-on { opacity: 1; }
+     The chip photograph with an SVG drawn in its own pixels: the trace of the
+     service in view glows brighter and carries a running pulse; a halo
+     breathes on its pad; flags drop onto pads; the AI button sits at the foot. */
+  .sm-stage { filter: drop-shadow(0 28px 40px var(--ink-30)); }
+  .sm-trace-glow {
+    fill: none;
+    stroke: #ffd48a; /* the photograph's own trace light, not a brand token */
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity 500ms var(--ease-brand);
+  }
+  .sm-trace-dim {
+    fill: none;
+    stroke: #07110a;
+    stroke-width: 26;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.6;
+    transition: opacity 500ms var(--ease-brand);
+  }
+  .sm-trace.is-on .sm-trace-dim { opacity: 0; }
+  .sm-trace-pulse {
+    fill: none;
+    stroke: #fff6e0;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 0.14 0.86;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .sm-pad-halo {
+    fill: none;
+    stroke: #ffd48a;
+    stroke-width: 4;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .sm-trace.is-on .sm-trace-glow { opacity: 0.85; }
+  .sm-trace.is-on .sm-trace-pulse { opacity: 1; animation: sm-run 1.8s linear infinite; }
+  .sm-trace.is-on .sm-pad-halo { animation: sm-halo 1.8s ease-out infinite; }
+  @keyframes sm-run {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes sm-halo {
+    from { transform: scale(0.8); opacity: 0.9; }
+    to { transform: scale(2.2); opacity: 0; }
+  }
   .sm-flag {
     position: absolute;
-    width: 9%;
+    width: 8.5%;
     translate: var(--ax) var(--ay);
     opacity: 0;
-    transform: translateY(-70%) scale(0.8);
     transform-origin: 38.6% 91%;
     pointer-events: none;
     z-index: 2;
   }
-  .sm-flag.is-in { opacity: 1; transform: none; animation: sm-drop 700ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-  .sm-flag.is-active img { filter: drop-shadow(0 0 14px color-mix(in oklab, var(--color-gold) 70%, transparent)); }
+  .sm-flag.is-in { opacity: 1; animation: sm-drop 700ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .sm-flag.is-active img { filter: drop-shadow(0 0 12px rgb(255 200 120 / 0.85)); }
   @keyframes sm-drop {
     0% { opacity: 0; transform: translateY(-120%) scale(0.85); }
     55% { opacity: 1; transform: translateY(0) scale(1.05, 0.92); }
@@ -1164,39 +1208,40 @@ samp {
   }
   .sm-nav {
     position: absolute;
-    width: 7.5%;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 3;
-  }
-  .sm-nav::before {
-    content: '';
-    position: absolute;
-    inset: -6%;
-    border-radius: 50%;
-    border: 2px solid color-mix(in oklab, var(--color-gold) 70%, transparent);
-    animation: sm-pulse 2.6s ease-out infinite;
-  }
-  .sm-nav:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
-  @keyframes sm-pulse {
-    from { transform: scale(1); opacity: 0.9; }
-    to { transform: scale(1.7); opacity: 0; }
-  }
-  .sm-nav-tip {
-    position: absolute;
-    top: calc(100% + 1.1rem);
     left: 50%;
+    bottom: 4%;
     translate: -50% 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     white-space: nowrap;
-    background: var(--color-forest-deep);
-    color: var(--color-paper);
+    padding: 0.4rem 0.5rem 0.4rem 1rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, black 55%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgb(255 214 150 / 0.35);
+    color: #fff3dc;
     font-size: var(--text-200);
     font-weight: 700;
-    padding: 0.4rem 0.8rem;
-    border-radius: 999px;
-    box-shadow: 0 10px 24px -10px var(--ink-30);
+    cursor: pointer;
+    z-index: 3;
+    transition: border-color 200ms, background-color 200ms;
+  }
+  .sm-nav:hover { border-color: rgb(255 214 150 / 0.8); background: color-mix(in oklab, black 70%, transparent); }
+  .sm-nav:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .sm-nav-ai {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    font-family: var(--font-latin);
+    font-weight: 900;
+    font-size: 0.72rem;
+    color: var(--color-forest-deep);
+    background-image: var(--metal-gold);
+    box-shadow: 0 0 14px rgb(255 200 120 / 0.7);
   }
   .sm-text { opacity: 0.32; transition: opacity 500ms var(--ease-brand); }
   .sm-text.is-on { opacity: 1; }
@@ -1338,7 +1383,7 @@ samp {
   .glass-bar { transition: none; }
   .pj-poster, .pj-canvas { transition: none; }
   .pb-text, .pi-item, .pi-tilt, .sm-route, .sm-text { transition: none; }
-  .sm-flag.is-in, .sm-nav::before { animation: none; }
+  .sm-flag.is-in, .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo { animation: none; }
   .pi-float, .pi-shadow { animation: none; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }
