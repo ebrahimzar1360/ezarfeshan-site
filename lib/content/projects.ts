@@ -39,6 +39,8 @@ export type Project = {
   /** real screenshots (lib/content/project-shots.ts); when present they are what is shown */
   readonly shots: readonly Shot[]
   readonly link?: { readonly label: string; readonly href: string }
+  /** the parts being built, numbered in this order (CMS projects.modules); progress 0 = not stated */
+  readonly modules: readonly { readonly label: string; readonly progress: number }[]
 }
 
 /**
@@ -47,7 +49,10 @@ export type Project = {
  * already draw, and drops hidden ones.
  */
 export async function getProjects(): Promise<Project[]> {
-  const { items, illustrativeNote } = await getSection('projects.items')
+  const [{ items, illustrativeNote }, { items: modules }] = await Promise.all([
+    getSection('projects.items'),
+    getSection('projects.modules'),
+  ])
   return items
     .filter((p) => !p.hidden)
     .map((p) => {
@@ -61,6 +66,9 @@ export async function getProjects(): Promise<Project[]> {
         status: p.status,
         mock: p.mock as Project['mock'],
         shots: projectShots(p.slug),
+        modules: modules
+          .filter((m) => m.slug === p.slug)
+          .map((m) => ({ label: m.label, progress: Math.max(0, Math.min(100, Math.round(m.progress))) })),
         link: p.link.label && p.link.href ? p.link : undefined,
         image: hasImage
           ? {

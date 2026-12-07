@@ -99,21 +99,3 @@ export function ShotStrip({ shots, label }: { shots: readonly Shot[]; label: str
     </div>
   )
 }
-
-/**
- * The homepage stage on a phone: a project's phone screens side by side when
- * it has any (they read at this size), else its main desktop screen.
- */
-export function ShotCompact({ shots }: { shots: readonly Shot[] }) {
-  const phones = shots.filter((s) => s.device === 'phone').slice(0, 2)
-  if (phones.length > 0)
-    return (
-      <div className="flex justify-center gap-[5%]">
-        {phones.map((s) => (
-          <PhoneFrame key={s.src} shot={s} sizes="44vw" className="w-[44%]" />
-        ))}
-      </div>
-    )
-  const desk = shots.find((s) => s.device === 'desktop')
-  return desk ? <BrowserFrame shot={desk} sizes="92vw" /> : null
-}

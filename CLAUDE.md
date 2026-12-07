@@ -198,9 +198,14 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
     toward the pointer — no three.js. Several drawn and WebGL versions before
     these were rejected; replace a picture by swapping its file, not by
     building a figure.
-  - *Projects* on the homepage are a roadmap grouped by the CMS status
-    (`ProjectsRoadmap`) beside the chosen project's **real screens** — no 3D
-    any more (see Projects below).
+  - *Projects* on the homepage are a **build plan** (`ProjectsBlueprint`,
+    1405/09, owner's pick): a tab per project, the chosen one's real screen
+    with numbered pins beside its parts (CMS `projects.modules`; pins measured
+    in `PROJECT_PINS`, `project-shots.ts`). Each tab paints the section in the
+    product's own palette (`[data-product]`, § BLUEPRINT in globals.css — the
+    only place those product colours live). Progress bars show only where the
+    CMS states a number (0 = none): no invented percentages. Phones get the
+    picture, title, one overall bar and the link — nothing else.
   - *Articles* on the homepage get 3D topic renders and a mouse tilt (`Tilt`).
   - Renders live in `public/renders/`, made by `npm run renders`
     (`tools/render/`); `lib/content/renders.ts` picks them. Homepage only —

@@ -53,3 +53,29 @@ export const PROJECT_SHOTS: Readonly<Record<string, readonly Shot[]>> = {
 export function projectShots(slug: string): readonly Shot[] {
   return PROJECT_SHOTS[slug] ?? []
 }
+
+/**
+ * Numbered marks on a project's first desktop shot, one per CMS module
+ * (projects.modules) in the same order: mark ۱ sits on the part the first
+ * module is about. Physical percentages of the picture (x from its left edge,
+ * y from its top) — the screenshot is not mirrored in RTL, so these are not
+ * logical. Measured on the files; move them if a picture is replaced.
+ */
+export const PROJECT_PINS: Readonly<Record<string, readonly (readonly [x: number, y: number])[]>> = {
+  tama: [
+    [2.5, 27], // the bays' timeline
+    [42.5, 15.5], // today's figures
+    [55.5, 71], // one car's file
+    [84.5, 87], // customer app and SMS
+  ],
+  budgetyar: [
+    [2.5, 10.5], // financial position at a glance
+    [2.5, 50.5], // income and cost figures
+    [29, 69], // budget against actual
+    [2.5, 69], // variance alerts
+  ],
+}
+
+export function projectPins(slug: string) {
+  return PROJECT_PINS[slug] ?? []
+}

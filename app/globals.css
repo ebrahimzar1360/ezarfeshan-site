@@ -45,6 +45,7 @@
      gold-dark: the shadow stop of the metallic gradient, never text.
      sand: the warm light band. charcoal 11.94:1, emerald 5.19:1. */
   --color-forest-deep: #2A0611;
+  --color-live: #3FD08F;       /* the "in progress" dot on dark grounds */
   --color-gold-light: #ECD6B4;
   --color-gold-dark: #A8804F;
   --color-sand: #EFE3D6;
@@ -1439,63 +1440,135 @@ samp {
   .sf-thumb.is-on { opacity: 1; border-color: var(--accent); }
   .sf-thumb:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
-  /* ---- projects roadmap (ProjectsRoadmap), rm- = roadmap -------------------------- */
-  .rm-roadmap {
-    position: relative;
-    display: grid;
-    gap: --spacing(5);
-    padding-inline-start: --spacing(6);
+  /* ---- BLUEPRINT: homepage projects (ProjectsBlueprint), pb- -----------------
+     Each project paints the section in its own product's colours, sampled
+     from the product's screens: TAMA navy + sky, the finance/HR suite
+     (بودجه‌یار, ارزیابی, هوش سازمانی) navy + orange, گام teal + amber. These
+     are the products' palettes, not the site's — they live only here. A slug
+     without a palette keeps the brand's burgundy and champagne. */
+  .pb {
+    --pb-bg1: var(--color-forest);
+    --pb-bg2: var(--color-forest-deep);
+    --pb-accent: var(--color-gold);
+    --pb-on: var(--color-forest-deep);
+    background: var(--color-forest-deep);
   }
-  .rm-roadmap::before {
-    content: '';
+  [data-product='tama'] { --pb-bg1: #0b3150; --pb-bg2: #03111f; --pb-accent: #38b6f0; --pb-on: #03111f; }
+  [data-product='budgetyar'] { --pb-bg1: #1a2b5c; --pb-bg2: #0a1230; --pb-accent: #f27a12; --pb-on: #0a1230; }
+  [data-product='performance-evaluation'] { --pb-bg1: #182a55; --pb-bg2: #0a1230; --pb-accent: #f27a12; --pb-on: #0a1230; }
+  [data-product='organizational-intelligence'] { --pb-bg1: #1d2a52; --pb-bg2: #0b1129; --pb-accent: #f27a12; --pb-on: #0b1129; }
+  /* teal darkened from the app's #00a3a7 so amber text keeps AA on it */
+  [data-product='gam'] { --pb-bg1: #045a5e; --pb-bg2: #012a35; --pb-accent: #ffbd03; --pb-on: #012a35; }
+
+  /* one ground per project, cross-faded: a gradient cannot transition */
+  .pb-ground {
     position: absolute;
-    top: --spacing(2);
-    bottom: --spacing(2);
-    inset-inline-start: 5px;
-    width: 2px;
-    border-radius: 2px;
-    background: var(--color-emerald);
-    opacity: 0.35;
+    inset: 0;
+    background: radial-gradient(90% 80% at 75% 0%, var(--pb-bg1), var(--pb-bg2));
+    opacity: 0;
+    transition: opacity 600ms var(--ease-brand);
   }
-  .rm-status {
-    position: relative;
+  .pb-ground.is-on { opacity: 1; }
+  .pb-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--color-paper) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-paper) 5%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(#000, #000 60%, transparent);
+  }
+  .pb-accent { color: var(--pb-accent); transition: color 400ms var(--ease-brand); }
+  .pb-tabs {
     display: flex;
+    gap: --spacing(1.5);
+    margin-top: --spacing(6);
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pb-tabs::-webkit-scrollbar { display: none; }
+  @media (min-width: 48rem) { .pb-tabs { flex-wrap: wrap; margin-top: --spacing(8); margin-inline: 0; padding-inline: 0; } }
+  .pb-tab {
+    flex: none;
+    padding: --spacing(2) --spacing(4);
+    border-radius: 999px;
+    font-size: var(--text-300);
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 300ms var(--ease-brand), color 300ms var(--ease-brand);
+  }
+  .pb-tab:hover { color: var(--text); }
+  .pb-tab[aria-selected='true'] { background: var(--pb-accent); color: var(--pb-on); }
+  .pb-tab:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; }
+  .pb-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.6);
+  }
+  .pb-phone {
+    height: auto;
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 55px -22px rgb(0 0 0 / 0.65);
+  }
+  .pb-pin {
+    position: absolute;
+    width: 1.875rem;
+    height: 1.875rem;
+    translate: -50% -50%;
+    place-items: center;
+    border-radius: 50%;
+    font-size: var(--text-200);
+    font-weight: 800;
+    background: var(--pb-accent);
+    color: var(--pb-on);
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--pb-accent) 28%, transparent);
+  }
+  .pb-status {
+    display: inline-flex;
     align-items: center;
     gap: --spacing(2);
-    font-size: var(--text-300);
-    font-weight: 800;
-    color: var(--link);
+    font-size: var(--text-200);
+    font-weight: 700;
+    color: var(--text-muted);
   }
-  .rm-status i {
-    position: absolute;
-    inset-inline-start: calc(--spacing(6) * -1);
-    width: 12px;
-    height: 12px;
+  .pb-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: var(--color-emerald);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-emerald) 22%, transparent);
+    background: var(--color-live);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-live) 22%, transparent);
   }
-  .rm-item {
+  .pb-mod {
     display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    align-items: start;
-    gap: --spacing(4);
-    padding: --spacing(3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    cursor: pointer;
-    transition: border-color 250ms var(--ease-brand), background-color 250ms var(--ease-brand), transform 350ms var(--ease-brand);
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: --spacing(1) --spacing(3);
+    padding-block: --spacing(3.5);
+    border-top: 1px solid var(--border);
+    font-size: var(--text-300);
   }
-  .rm-item.is-on {
-    border-color: var(--accent);
-    background: color-mix(in oklab, var(--accent) 7%, var(--bg-raised));
-  }
-  .rm-thumb {
+  .pb-mod:last-child { border-bottom: 1px solid var(--border); }
+  .pb-mod i { font-style: normal; font-weight: 800; color: var(--pb-accent); }
+  .pb-mod b { font-size: var(--text-200); color: var(--text-muted); }
+  .pb-mod .pb-bar { grid-column: 2 / 4; }
+  .pb-bar {
     display: block;
-    aspect-ratio: 8 / 5;
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    background: var(--bg-band);
+    height: 4px;
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--color-paper) 10%, transparent);
+  }
+  .pb-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--pb-accent);
   }
 
   /* ---- tilt (components/ui/Tilt) ---------------------------------- */
@@ -1535,7 +1608,7 @@ samp {
   .ha-in, .ha-float, .ha-spin, .ha-pulse, .ha-glow, .hero-rise { animation: none; }
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
-  .pj-poster, .sf-thumb { transition: none; }
+  .pj-poster, .sf-thumb, .pb-ground, .pb-tab, .pb-accent { transition: none; }
   .pb-text, .pi-item, .pi-tilt { transition: none; }
   .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-sheen::before { animation: none; }
   .sm-card { animation: none; }
