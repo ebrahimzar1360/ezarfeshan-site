@@ -234,9 +234,13 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   gold pads — one per service, in *no order* (the owner was explicit, so no
   numbers). An SVG in the photo's own pixels (`ROUTES` in the component,
   measured from the traces) dims the traces not in view and runs a pulse along
-  the one in view; a flag drops onto its pad. Two earlier self-rendered maps
-  were rejected as toy-like — keep the photograph. The AI button and the ready
-  questions (CMS `home.services.questions`) call `askAssistant()`
+  the one in view. No flags (owner removed them); each service shows only its
+  title, two lines of its problem and its button. The picture moves in CSS 3D,
+  `mode` prop: `lift` (default — tilted board, the lid rises on a glowing core)
+  or `camera` (the view flies from the logo to each service); the owner is
+  choosing between them. Two earlier self-rendered maps were rejected as
+  toy-like — keep the photograph. "AI" is printed on a small black chip of the
+  board (`AI_CHIP`); it calls `askAssistant()`
   (`components/site/chat/events.ts`), which opens the chat widget and asks;
   the chat's knowledge lists the services so it can recommend one.
 - **Services** (`/services`, in the nav): four cards from the CMS

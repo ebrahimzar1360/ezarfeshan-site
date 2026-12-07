@@ -4,7 +4,7 @@ import { Container } from '@/components/ui/Container'
 import { Icon } from '@/components/ui/Icon'
 import { getSection } from '@/lib/cms/content'
 import { getServices } from '@/lib/content/services'
-import { ServicesMap } from './ServicesMap'
+import { ServicesMap, type MapMode } from './ServicesMap'
 
 /**
  * The homepage's services (1405/09): the services as destinations on a map,
@@ -12,7 +12,7 @@ import { ServicesMap } from './ServicesMap'
  * opens its request form (/services?service=slug — ServicesBoard opens it on
  * arrival). Copy: home.services; the services themselves: services.items.
  */
-export async function ServicesPreview() {
+export async function ServicesPreview({ mode = 'lift' }: { mode?: MapMode } = {}) {
   const [s, services] = await Promise.all([getSection('home.services'), getServices()])
   if (s.hidden || services.length === 0) return null
 
@@ -36,23 +36,8 @@ export async function ServicesPreview() {
         </header>
 
         <ServicesMap
-          services={services.map((v) => ({
-            slug: v.slug,
-            title: v.title,
-            kind: v.kind,
-            problem: v.problem,
-            outputs: [...v.outputs],
-            button: v.button,
-          }))}
-          assistant={{
-            title: s.assistantTitle,
-            text: s.assistantText,
-            questions: s.questions
-              .split('\n')
-              .map((q) => q.trim())
-              .filter(Boolean),
-            askLabel: s.askLabel,
-          }}
+          mode={mode}
+          services={services.map((v) => ({ slug: v.slug, title: v.title, problem: v.problem, button: v.button }))}
         />
       </Container>
     </section>
