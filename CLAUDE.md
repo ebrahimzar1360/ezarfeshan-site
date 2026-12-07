@@ -229,12 +229,13 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
 - **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`
   shows the owner's photograph of a processor on a circuit board
   (`brand-source/services/chip.webp`, generated to his prompt with a blank
-  lid), with the real logo printed on the lid by `tools/photos/chip-logo.mjs`
-  → `public/site-images/services-chip.webp`. Four glowing traces run to four
+  lid), with the real logo **engraved** in the lid by `tools/photos/chip-logo.mjs`
+  → `public/site-images/services-chip-v2.webp` (bump the version on change).
+  The picture fills the section's width right under its heading. Four glowing traces run to four
   gold pads — one per service, in *no order* (the owner was explicit, so no
-  numbers). **No text beside it** (owner's call): the board lies tilted in
-  CSS 3D, follows the pointer, and its lid (with the logo) rises off a glowing
-  core when the section arrives. An SVG in the photo's own pixels (`ROUTES`,
+  numbers). **No text beside it** (owner's call). The chip stays seated (a
+  rising lid was rejected); a band of gold light crosses the lid every few
+  seconds (`.sm-sheen`) and the board leans a few degrees to the pointer. An SVG in the photo's own pixels (`ROUTES`,
   measured from the traces) lights one trace at a time — the traces take turns
   until the visitor picks one. Pads are real buttons inside the board; hover
   shows the service's name, a press (or a press on its trace) opens a small

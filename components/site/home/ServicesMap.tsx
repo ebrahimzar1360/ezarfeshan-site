@@ -39,9 +39,11 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`
 type Spot = { x: number; y: number; w: number; h: number }
 
 /**
- * The homepage services (1405/09): only the owner's chip photograph, no text
- * beside it. The board lies tilted in CSS 3D and follows the pointer; when the
- * section arrives the lid (with the logo) rises off a glowing core. Four
+ * The homepage services (1405/09): only the owner's chip photograph, across
+ * the whole section, no text beside it. The logo is engraved in the lid
+ * (tools/photos/chip-logo.mjs) and the chip stays seated; now and then a band
+ * of gold light passes over the lid, and the board leans a little toward the
+ * pointer. Four
  * glowing traces run out to four gold pads — one per service, in no order.
  *
  * Until the visitor picks one, the traces take turns: a pulse runs along one,
@@ -179,10 +181,10 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
       <div
         ref={stageRef}
         data-arrived={arrived || undefined}
-        className="sm-stage relative mx-auto aspect-[1586/992] w-full max-w-[min(100%,calc(64svh*1586/992))]"
+        className="sm-stage relative aspect-[1586/992] w-full"
       >
         <div className="sm-board">
-          <Image src="/site-images/services-chip.webp" alt="" fill sizes="(min-width: 1024px) 70rem, 96vw" className="object-cover" />
+          <Image src="/site-images/services-chip-v2.webp" alt="" fill sizes="(min-width: 1280px) 76rem, 96vw" priority={false} className="object-cover" />
 
           <svg viewBox={`0 0 ${VB.w} ${VB.h}`} aria-hidden className="absolute inset-0 size-full">
             <defs>
@@ -213,22 +215,11 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
             })}
           </svg>
 
+          {/* now and then a band of gold light passes over the lid */}
           <span
             aria-hidden
-            className="sm-core"
+            className="sm-sheen"
             style={{ left: pct(LID.x, VB.w), top: pct(LID.y, VB.h), width: pct(LID.w, VB.w), height: pct(LID.h, VB.h) }}
-          />
-          <span
-            aria-hidden
-            className="sm-lid"
-            style={{
-              left: pct(LID.x, VB.w),
-              top: pct(LID.y, VB.h),
-              width: pct(LID.w, VB.w),
-              height: pct(LID.h, VB.h),
-              backgroundSize: `${(VB.w / LID.w) * 100}% ${(VB.h / LID.h) * 100}%`,
-              backgroundPosition: `${(LID.x / (VB.w - LID.w)) * 100}% ${(LID.y / (VB.h - LID.h)) * 100}%`,
-            }}
           />
 
           {mapped.map((s, i) => {
