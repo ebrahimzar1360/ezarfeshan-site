@@ -251,7 +251,7 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
           id={cardId}
           role="dialog"
           aria-label={current.title}
-          className="sm-card"
+          className="sm-card tone-inverse"
           data-side={spot.x > spot.w / 2 ? 'end' : 'start'}
           data-half={spot.y > spot.h / 2 ? 'low' : 'high'}
           style={{ '--cx': `${spot.x}px`, '--cy': `${spot.y}px` } as CSSProperties}
@@ -263,7 +263,7 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
           {current.problem && <p className="mt-2 line-clamp-3 text-300 leading-relaxed text-text-muted">{current.problem}</p>}
           <Link
             href={`/services?service=${current.slug}`}
-            className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-forest px-4 text-200 font-bold text-paper no-underline transition-colors hover:bg-emerald hover:text-paper"
+            className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-gold px-4 text-200 font-bold text-forest-deep no-underline transition-[filter] hover:text-forest-deep hover:brightness-110"
           >
             {current.button}
             <Icon name="arrow" />
