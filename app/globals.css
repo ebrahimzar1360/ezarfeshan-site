@@ -1140,24 +1140,12 @@ samp {
      The chip photograph as a board in CSS 3D, with an SVG drawn in its own
      pixels: the trace of the service in view glows and carries a running
      pulse, its pad breathes, the others dim.
-     The board leans a little toward the pointer, a band of gold light crosses
-     the lid now and then, pads are buttons, and the name tip and the card are
+     Edge to edge and still (no tilt), a band of gold light crosses the lid now
+     and then, pads are buttons, and the name tip and the card are
      drawn over the stage. Colours here are
      the photograph's own light, not brand tokens. */
-  .sm-stage { perspective: 1500px; }
-  .sm-board {
-    position: absolute;
-    inset: 0;
-    border-radius: 1.4rem;
-    transform-style: preserve-3d;
-    transition: transform 1100ms var(--ease-brand);
-  }
-  .sm-board > img { border-radius: 1.4rem; }
-  .sm-stage .sm-board {
-    box-shadow: 0 40px 60px -30px rgb(20 4 10 / 0.55);
-    overflow: hidden;
-    transform: rotateX(calc(var(--py, 0) * -2.5deg)) rotateY(calc(var(--px, 0) * 3.5deg));
-  }
+  .sm-board { position: absolute; inset: 0; overflow: hidden; }
+
   .sm-trace-hit { fill: none; stroke: transparent; stroke-width: 70; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
   .sm-pad {
     position: absolute;
@@ -1468,7 +1456,6 @@ samp {
   .pj-poster, .pj-canvas { transition: none; }
   .pb-text, .pi-item, .pi-tilt { transition: none; }
   .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-sheen::before, .sm-ai-chip { animation: none; }
-  .sm-board { transition: none; }
   .sm-card { animation: none; }
   .pi-float, .pi-shadow { animation: none; }
   .tilt { transform: none !important; }

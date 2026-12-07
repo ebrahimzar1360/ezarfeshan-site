@@ -42,8 +42,8 @@ type Spot = { x: number; y: number; w: number; h: number }
  * The homepage services (1405/09): only the owner's chip photograph, across
  * the whole section, no text beside it. The logo is engraved in the lid
  * (tools/photos/chip-logo.mjs) and the chip stays seated; now and then a band
- * of gold light passes over the lid, and the board leans a little toward the
- * pointer. Four
+ * of gold light passes over the lid. The picture runs edge to edge like the
+ * hero and does not move (owner: no tilt, no lean). Four
  * glowing traces run out to four gold pads — one per service, in no order.
  *
  * Until the visitor picks one, the traces take turns: a pulse runs along one,
@@ -101,28 +101,6 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
     const t = setInterval(() => setCycle((c) => (c + 1) % mapped.length), CYCLE_MS)
     return () => clearInterval(t)
   }, [touched, arrived, mapped.length])
-
-  // pointer lean, desktop only; the CSS eases it
-  useEffect(() => {
-    const stage = stageRef.current
-    if (!stage) return
-    if (matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let frame = 0
-    const onMove = (e: PointerEvent) => {
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        const r = stage.getBoundingClientRect()
-        stage.style.setProperty('--px', Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)).toFixed(3))
-        stage.style.setProperty('--py', Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)).toFixed(3))
-      })
-    }
-    addEventListener('pointermove', onMove, { passive: true })
-    return () => {
-      removeEventListener('pointermove', onMove)
-      cancelAnimationFrame(frame)
-    }
-  }, [])
 
   // keep the card beside its pad while the board eases and the page resizes
   useEffect(() => {
@@ -293,7 +271,7 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
         </div>
       )}
 
-      {labels.hint && <p className="sm-hint mt-4 text-center text-200 text-text-subtle">{labels.hint}</p>}
+      {labels.hint && <p className="sm-hint mt-4 px-5 text-center text-200 text-text-subtle">{labels.hint}</p>}
     </div>
   )
 }
