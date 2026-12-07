@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Project } from '@/lib/content/projects'
 import { ProjectLink } from '../ProjectCard'
 import { ProjectMock } from '../ProjectMock'
-import { ShotStage } from '../ShotFrames'
+import { ShotCompact, ShotStage } from '../ShotFrames'
 import { reducedMotion } from '../three/gate'
 
 export type RoadmapItem = { project: Project; picture: string | null }
@@ -64,7 +64,14 @@ export function ProjectsRoadmap({ items }: { items: RoadmapItem[] }) {
             className={`pj-poster [grid-area:1/1] self-center ${i === active ? 'is-on' : ''}`}
           >
             {it.project.shots.length > 0 ? (
-              <ShotStage shots={it.project.shots} />
+              <>
+                <div className="lg:hidden">
+                  <ShotCompact shots={it.project.shots} />
+                </div>
+                <div className="hidden lg:block">
+                  <ShotStage shots={it.project.shots} />
+                </div>
+              </>
             ) : (
               <div className="card-v3 overflow-hidden">
                 {it.picture && !it.project.image ? (

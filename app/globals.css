@@ -1322,12 +1322,41 @@ samp {
     background: var(--bg-raised);
     border: 1px solid var(--border);
   }
-  .sf-phone {
-    padding: 3.2%;
-    border-radius: 1.8rem;
+  .sf-phone { container-type: inline-size; position: relative; }
+  .sf-phone-body {
+    position: relative;
+    padding: 2.6cqi;
+    border-radius: 14cqi;
     background: var(--color-ink);
-    box-shadow: 0 2px 4px var(--ink-12), 0 26px 50px -22px var(--ink-30);
+    box-shadow:
+      inset 0 0 0 0.5cqi color-mix(in oklab, var(--color-paper) 16%, transparent),
+      0 2px 4px var(--ink-12),
+      0 30px 60px -24px var(--ink-30);
   }
+  .sf-phone-screen { display: block; width: 100%; height: auto; border-radius: 11.5cqi; }
+  .sf-island {
+    position: absolute;
+    inset-block-start: 5.2cqi;
+    inset-inline: 36cqi;
+    height: 7cqi;
+    border-radius: 999px;
+    background: var(--color-ink);
+  }
+  .sf-strip {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    padding: 0.5rem 1.25rem 1.75rem;
+    margin-inline: -1.25rem;
+    scrollbar-width: none;
+  }
+  .sf-strip::-webkit-scrollbar { display: none; }
+  .sf-strip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .sf-slide { flex: none; scroll-snap-align: start; }
   .sf-thumb {
     flex: 1 1 0;
     max-width: 9rem;

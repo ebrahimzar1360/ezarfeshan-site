@@ -61,7 +61,7 @@ export default async function ProjectsPage() {
                     {p.shots.length > 0 ? (
                       <div className="order-first flex items-center bg-bg-band px-5 py-8 md:p-10 lg:order-none">
                         <div className="w-full">
-                          <ProjectGallery shots={p.shots} />
+                          <ProjectGallery shots={p.shots} title={p.title} />
                         </div>
                       </div>
                     ) : (

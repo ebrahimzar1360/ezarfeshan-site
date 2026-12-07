@@ -226,13 +226,16 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
 - **Projects** are the CMS section `projects.items`, mapped by `getProjects()` in
   `lib/content/projects.ts`. Their **real screenshots** (1405/09) are in
   `lib/content/project-shots.ts`, keyed by slug, files in
-  `public/projects/screens/` (desktop 1600×1000, phone 585×996; sizes checked by
+  `public/projects/screens/` (desktop 1600×1000, phone 585×1266 — a full phone screen; sizes checked by
   `project-shots.test.ts`). They were taken from each product's own repo running
   locally on **fictional demo data** — never screenshot real staff, customers or
   figures. `ShotFrames.tsx` draws them in a browser window / phone bezel
-  (`.sf-*`); `/projects` alternates sides with thumbnails to switch screens
-  (`ProjectGallery`). A project without shots falls back to its CMS image or a
-  drawn mock.
+  (`.sf-*`; the phone bezel is sized in `cqi`, so it scales with its width).
+  On large screens `/projects` alternates sides with thumbnails to switch
+  screens (`ProjectGallery` → `ShotStage`, phone overlapping the browser's
+  corner); below `lg` it is a swipe strip, phones first (`ShotStrip`). The
+  homepage roadmap uses `ShotCompact` on phones. A project without shots falls
+  back to its CMS image or a drawn mock.
 - **Contact** has four channels and a four-field form → `/api/contact`, stored as a
   `Lead`. No phone, no address anywhere (removed on purpose).
 - **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`
