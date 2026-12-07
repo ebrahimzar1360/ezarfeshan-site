@@ -238,18 +238,17 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   rising lid was rejected); a band of gold light crosses the lid every few
   seconds (`.sm-sheen`). An SVG in the photo's own pixels (`ROUTES`,
   measured from the traces) lights one trace at a time — the traces take turns
-  until the visitor picks one. Pads are real buttons inside the board; hover
-  shows the service's name, a press (or a press on its trace) opens a small
-  card beside the pad — a sheet from the foot on a phone — with the title, the
-  problem and the request button; outside press / Esc / close shut it. The tip
-  and card are positioned from the pads' measured rects and rendered *outside*
-  the stage: the stage's `perspective` would otherwise become the containing
-  block of the phone's fixed sheet. Copy: `home.services` (`hint`, `aiLabel`,
-  `closeLabel`). No flags. Two earlier self-rendered maps were rejected as
-  toy-like — keep the photograph. "AI" is printed on a small black chip
-  (`AI_CHIP`) and calls `askAssistant()` (`components/site/chat/events.ts`),
-  which opens the chat widget; the chat's knowledge lists the services so it
-  can recommend one.
+  until the visitor picks one. **Each pad carries its service's name, always
+  on show** (`.sm-label`; under the picture as two-column chips on phones) —
+  an unlabelled version hid the services and was reworked on review. Pressing
+  a pad, trace or name opens a small burgundy/gold card beside the pad (a
+  sheet from the foot on a phone) with the title, the problem and the request
+  button; outside press / Esc / close shut it. The card is positioned from the
+  pad's measured rect and rendered outside the stage. Copy: `home.services`
+  (`closeLabel`). No flags, no hint line, no AI chip (the chat launcher does
+  that job). Two earlier self-rendered maps were rejected as toy-like — keep
+  the photograph. `askAssistant()` (`components/site/chat/events.ts`) still
+  opens the chat with a question; the chat's knowledge lists the services.
 - **Services** (`/services`, in the nav): four cards from the CMS
   (`services.*`, `getServices()` in `lib/content/services.ts`), one request
   dialog (`ServicesBoard` → `ServiceRequestForm`), deep-linkable with

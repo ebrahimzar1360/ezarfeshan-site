@@ -3,7 +3,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
-import { askAssistant } from '@/components/site/chat/events'
 import { Icon } from '@/components/ui/Icon'
 
 export type MapService = {
@@ -13,7 +12,7 @@ export type MapService = {
   button: string
 }
 
-type Labels = { hint: string; ai: string; close: string }
+type Labels = { close: string }
 
 /**
  * The services picture's own pixel space (services-chip.webp, 1586×992): each
@@ -29,9 +28,8 @@ const ROUTES: { pad: [number, number]; path: string }[] = [
   { pad: [1503, 902], path: 'M1084 670 L1140 716 L1250 718 L1503 902' },
   { pad: [85, 902], path: 'M495 668 L440 718 L318 722 L85 902' },
 ]
-// the chip's gold lid, and the small black IC that carries "AI"
+// the chip's gold lid
 const LID = { x: 538, y: 222, w: 498, h: 450 }
-const AI_CHIP = { x: 142, y: 338, w: 95, h: 75 }
 const CYCLE_MS = 3200
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`
@@ -39,23 +37,19 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`
 type Spot = { x: number; y: number; w: number; h: number }
 
 /**
- * The homepage services (1405/09): only the owner's chip photograph, across
- * the whole section, no text beside it. The logo is engraved in the lid
- * (tools/photos/chip-logo.mjs) and the chip stays seated; now and then a band
- * of gold light passes over the lid. The picture runs edge to edge like the
- * hero and does not move (owner: no tilt, no lean). Four
- * glowing traces run out to four gold pads — one per service, in no order.
+ * The homepage services (1405/09): the owner's chip photograph edge to edge,
+ * the logo engraved in its lid (tools/photos/chip-logo.mjs), a band of gold
+ * light crossing the lid now and then. Four glowing traces run to four gold
+ * pads — one per service, in no order — and each pad carries the service's
+ * name, always on show (under the picture on a phone, where it would not fit):
+ * a visitor must see what is on offer without guessing where to press.
  *
- * Until the visitor picks one, the traces take turns: a pulse runs along one,
- * its pad breathes, the others dim — so the pads read as something to press.
- * Hovering a pad shows the service's name; pressing a pad or its trace opens a
- * small card beside it (a sheet from the foot on a phone) with the title, two
- * lines and the request button. Outside click, Esc or the close button shut it.
- *
- * Pads are real buttons (with the service's name), positioned inside the 3D
- * board so they tilt with it; the name tip and the card are measured from
- * those buttons and drawn flat over the stage so their text stays straight.
- * "AI" is printed on a small black chip of the board and opens the assistant.
+ * The traces take turns lighting until the visitor picks one. Hovering a pad
+ * or its name lights its trace; pressing a pad, its trace or its name opens a
+ * card beside the pad (a sheet from the foot on a phone) with the title, the
+ * problem and the request button; an outside press, Esc or close shut it. The
+ * card is positioned from the pad's measured rect and rendered outside the
+ * stage. The picture does not move (owner: no tilt).
  */
 export function ServicesMap({ services, labels }: { services: MapService[]; labels: Labels }) {
   const mapped = services.slice(0, ROUTES.length)
@@ -65,7 +59,6 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
   const [touched, setTouched] = useState(false)
   const [arrived, setArrived] = useState(false)
   const [spot, setSpot] = useState<Spot | null>(null)
-  const [tip, setTip] = useState<Spot | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const padRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -145,12 +138,8 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
   const enter = (i: number) => {
     if (matchMedia('(pointer: coarse)').matches) return
     setHover(i)
-    setTip(measure(i))
   }
-  const leave = () => {
-    setHover(null)
-    setTip(null)
-  }
+  const leave = () => setHover(null)
 
   const current = open !== null ? mapped[open] : null
 
@@ -217,32 +206,36 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
                 onClick={() => pick(i)}
                 onPointerEnter={() => enter(i)}
                 onPointerLeave={leave}
-                onFocus={() => setTip(measure(i))}
-                onBlur={() => setTip(null)}
               />
             )
           })}
 
-          <button
-            type="button"
-            onClick={() => askAssistant()}
-            className="sm-ai-chip"
-            style={{ left: pct(AI_CHIP.x, VB.w), top: pct(AI_CHIP.y, VB.h), width: pct(AI_CHIP.w, VB.w), height: pct(AI_CHIP.h, VB.h) }}
-            aria-label={labels.ai}
-            title={labels.ai}
-          >
-            <span aria-hidden>AI</span>
-          </button>
+          {/* the services' names, always on show beside their pads (wide screens) */}
+          {mapped.map((s, i) => {
+            const [px, py] = ROUTES[i]!.pad
+            const right = px > VB.w / 2
+            const low = py > VB.h / 2
+            return (
+              <button
+                key={s.slug}
+                type="button"
+                tabIndex={-1}
+                aria-hidden
+                className={`sm-label ${i === lit ? 'is-on' : ''}`}
+                data-x={right ? 'right' : 'left'}
+                data-y={low ? 'low' : 'high'}
+                style={{ left: pct(px, VB.w), top: pct(py, VB.h) }}
+                onClick={() => pick(i)}
+                onPointerEnter={() => setHover(i)}
+                onPointerLeave={leave}
+              >
+                {s.title}
+              </button>
+            )
+          })}
         </div>
 
       </div>
-
-      {/* the name of the hovered service, flat over the tilted board */}
-      {tip && hover !== null && open === null && (
-        <span aria-hidden className="sm-tip" style={{ left: tip.x, top: tip.y }}>
-          {mapped[hover]?.title}
-        </span>
-      )}
 
       {/* the card of the chosen service */}
       {current && spot && (
@@ -271,7 +264,16 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
         </div>
       )}
 
-      {labels.hint && <p className="sm-hint mt-4 px-5 text-center text-200 text-text-subtle">{labels.hint}</p>}
+      {/* phones: the same names as buttons under the picture */}
+      <ul className="sm-chips mt-4 px-[clamp(1.25rem,5vw,4rem)]">
+        {mapped.map((s, i) => (
+          <li key={s.slug}>
+            <button type="button" className={`sm-chip ${i === lit ? 'is-on' : ''}`} onClick={() => pick(i)}>
+              {s.title}
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

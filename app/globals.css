@@ -1166,20 +1166,53 @@ samp {
   }
   .sm-pad:hover::after, .sm-pad.is-on::after, .sm-pad:focus-visible::after { inset: 24%; border-color: rgb(255 214 150 / 0.9); }
   .sm-pad:focus-visible { outline: none; }
-  .sm-tip {
+  /* the services' names beside their pads: brand burgundy with a gold rule,
+     placed toward the middle of the picture (physical sides: the picture's
+     left and right do not change with the reading direction) */
+  .sm-label {
     position: absolute;
-    translate: -50% calc(-100% - 1.4rem);
-    white-space: nowrap;
-    pointer-events: none;
-    padding: 0.4rem 0.8rem;
-    border-radius: 999px;
-    background: rgb(20 8 12 / 0.82);
-    backdrop-filter: blur(8px);
-    color: #fff3dc;
+    width: max-content;
+    max-width: 21rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.8rem;
+    background-image: var(--metal-emerald-deep);
+    border: 1px solid color-mix(in oklab, var(--color-gold) 55%, transparent);
+    color: var(--color-paper);
     font-size: var(--text-200);
     font-weight: 700;
-    box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
-    z-index: 5;
+    line-height: 1.6;
+    text-align: start;
+    cursor: pointer;
+    box-shadow: 0 14px 30px -14px rgb(10 2 6 / 0.8);
+    z-index: 3;
+    transition: border-color 250ms, box-shadow 250ms, scale 250ms var(--ease-brand);
+  }
+  .sm-label[data-x='right'] { translate: calc(-100% - 2.2rem) 0; }
+  .sm-label[data-x='left'] { translate: 2.2rem 0; }
+  .sm-label[data-y='high'] { margin-block-start: 0.2rem; }
+  .sm-label[data-y='low'] { margin-block-start: -3.2rem; }
+  .sm-label:hover, .sm-label.is-on {
+    border-color: var(--color-gold);
+    box-shadow: 0 14px 30px -14px rgb(10 2 6 / 0.8), 0 0 18px color-mix(in oklab, var(--color-gold) 45%, transparent);
+  }
+  .sm-chips { display: none; }
+  .sm-chip {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-raised);
+    color: var(--text);
+    font-size: var(--text-200);
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: start;
+  }
+  .sm-chip.is-on { background-image: var(--metal-emerald-deep); border-color: var(--color-gold); color: var(--color-paper); }
+  @media (max-width: 47.99rem) {
+    .sm-label { display: none; }
+    .sm-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   }
   .sm-card {
     position: absolute;
@@ -1230,7 +1263,6 @@ samp {
       translate: none;
       animation-name: sm-sheet-in;
     }
-    .sm-tip { display: none; }
   }
   @keyframes sm-sheet-in {
     from { opacity: 0; transform: translateY(40%); }
@@ -1314,45 +1346,6 @@ samp {
     45%, 100% { transform: translateX(70%); }
   }
 
-  /* "AI" printed on a small black chip of the board */
-  .sm-ai-chip {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    border-radius: 6%;
-    cursor: pointer;
-    font-family: var(--font-latin);
-    font-weight: 800;
-    font-size: clamp(0.5rem, 1.4vw, 1.15rem);
-    letter-spacing: 0.06em;
-    color: #ffe2b0;
-    text-shadow: 0 0 6px rgb(255 180 80 / 0.95), 0 0 16px rgb(255 160 60 / 0.7);
-    animation: sm-ai 2.6s ease-in-out infinite;
-  }
-  .sm-ai-chip::after {
-    content: '';
-    position: absolute;
-    inset: -6%;
-    border-radius: 10%;
-    border: 1px solid rgb(255 200 120 / 0.55);
-    box-shadow: 0 0 14px rgb(255 180 80 / 0.5);
-    opacity: 0;
-    transition: opacity 200ms;
-  }
-  .sm-ai-chip:hover::after, .sm-ai-chip:focus-visible::after { opacity: 1; }
-  .sm-ai-chip:focus-visible { outline: none; }
-  @keyframes sm-ai {
-    0%, 100% { opacity: 0.85; }
-    50% { opacity: 1; text-shadow: 0 0 8px rgb(255 190 90 / 1), 0 0 24px rgb(255 160 60 / 0.9); }
-  }
-
-  /* poster / canvas cross-fade, used by the projects roadmap's 3D stage: the
-     drawn poster shows until the scene has drawn, then the canvas takes over */
-  .pj-poster {
-    opacity: 0;
-    transform: scale(0.94);
-    transition: opacity 500ms var(--ease-brand), transform 700ms var(--ease-brand);
-  }
   .pj-poster.is-on { opacity: 1; transform: none; }
   [data-live] .pj-poster { opacity: 0; }
   .pj-canvas { opacity: 0; transition: opacity 800ms var(--ease-brand); }
@@ -1456,7 +1449,7 @@ samp {
   .glass-bar { transition: none; }
   .pj-poster, .pj-canvas { transition: none; }
   .pb-text, .pi-item, .pi-tilt { transition: none; }
-  .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-sheen::before, .sm-ai-chip { animation: none; }
+  .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-sheen::before { animation: none; }
   .sm-card { animation: none; }
   .pi-float, .pi-shadow { animation: none; }
   .tilt { transform: none !important; }
