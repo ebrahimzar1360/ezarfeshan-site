@@ -1144,7 +1144,13 @@ samp {
      and then, pads are buttons, and the name tip and the card are
      drawn over the stage. Colours here are
      the photograph's own light, not brand tokens. */
-  .sm-board { position: absolute; inset: 0; overflow: hidden; }
+  .sm-board {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 60px -30px rgb(20 4 10 / 0.55);
+  }
 
   .sm-trace-hit { fill: none; stroke: transparent; stroke-width: 70; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
   .sm-pad {
@@ -1260,6 +1266,7 @@ samp {
       top: auto;
       bottom: 0.75rem;
       width: auto;
+      z-index: 70; /* over the chat launcher, which would cover its corner */
       translate: none;
       animation-name: sm-sheet-in;
     }
@@ -1321,7 +1328,8 @@ samp {
   /* a band of gold light crossing the lid every few seconds */
   .sm-sheen {
     position: absolute;
-    border-radius: 3.5%;
+    /* the lid's rounded bevel, so the band never shows a square corner */
+    border-radius: 7% / 7.8%;
     overflow: hidden;
     pointer-events: none;
   }

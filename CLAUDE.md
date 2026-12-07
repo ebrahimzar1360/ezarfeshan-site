@@ -231,8 +231,10 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   (`brand-source/services/chip.webp`, generated to his prompt with a blank
   lid), with the real logo **engraved** in the lid by `tools/photos/chip-logo.mjs`
   → `public/site-images/services-chip-v2.webp` (bump the version on change).
-  The picture runs edge to edge (outside the Container) like the hero, right
-  under the heading, and does not move — no tilt, no lean. Four glowing traces run to four
+  The picture sits at the Container's width with rounded corners, right under
+  the heading, and does not move — no tilt, no lean. (Edge to edge was tried:
+  it ran taller than a 1920 screen, hid two of the services below the fold,
+  and upscaled the 1586px photo; the hero stays the only full-bleed block.) Four glowing traces run to four
   gold pads — one per service, in *no order* (the owner was explicit, so no
   numbers). **No text beside it** (owner's call). The chip stays seated (a
   rising lid was rejected); a band of gold light crosses the lid every few

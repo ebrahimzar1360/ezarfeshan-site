@@ -34,13 +34,13 @@ export async function ServicesPreview() {
             </Button>
           )}
         </header>
+
+        <ServicesMap
+          services={services.map((v) => ({ slug: v.slug, title: v.title, problem: v.problem, button: v.button }))}
+          labels={{ close: s.closeLabel }}
+        />
       </Container>
 
-      {/* edge to edge, like the hero */}
-      <ServicesMap
-        services={services.map((v) => ({ slug: v.slug, title: v.title, problem: v.problem, button: v.button }))}
-        labels={{ close: s.closeLabel }}
-      />
     </section>
   )
 }

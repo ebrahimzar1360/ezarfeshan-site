@@ -28,8 +28,8 @@ const ROUTES: { pad: [number, number]; path: string }[] = [
   { pad: [1503, 902], path: 'M1084 670 L1140 716 L1250 718 L1503 902' },
   { pad: [85, 902], path: 'M495 668 L440 718 L318 722 L85 902' },
 ]
-// the chip's gold lid
-const LID = { x: 538, y: 222, w: 498, h: 450 }
+// the chip's gold lid (inside its bevel, so the sheen stays on the metal)
+const LID = { x: 548, y: 230, w: 480, h: 434 }
 const CYCLE_MS = 3200
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`
@@ -37,7 +37,10 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`
 type Spot = { x: number; y: number; w: number; h: number }
 
 /**
- * The homepage services (1405/09): the owner's chip photograph edge to edge,
+ * The homepage services (1405/09): the owner's chip photograph at the page's
+ * container width with rounded corners — like the rest of the page, so the
+ * whole board fits one screen and the 1586px photograph is never upscaled
+ * (an edge-to-edge version was tried and ran taller than large screens),
  * the logo engraved in its lid (tools/photos/chip-logo.mjs), a band of gold
  * light crossing the lid now and then. Four glowing traces run to four gold
  * pads — one per service, in no order — and each pad carries the service's
@@ -265,7 +268,7 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
       )}
 
       {/* phones: the same names as buttons under the picture */}
-      <ul className="sm-chips mt-4 px-[clamp(1.25rem,5vw,4rem)]">
+      <ul className="sm-chips mt-4">
         {mapped.map((s, i) => (
           <li key={s.slug}>
             <button type="button" className={`sm-chip ${i === lit ? 'is-on' : ''}`} onClick={() => pick(i)}>
