@@ -251,6 +251,10 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   that job). Two earlier self-rendered maps were rejected as toy-like — keep
   the photograph. `askAssistant()` (`components/site/chat/events.ts`) still
   opens the chat with a question; the chat's knowledge lists the services.
+- **Experience strip** (1405/09): `Experience` is one slim burgundy band under
+  the services — a small round portrait, one CMS line (`home.experience.line`,
+  `{{years:…}}` keeps the number live), a «درباره من» link. It replaced a full
+  section that repeated the header link and the hero photo (owner: too much).
 - **Services** (`/services`, in the nav): four cards from the CMS
   (`services.*`, `getServices()` in `lib/content/services.ts`), one request
   dialog (`ServicesBoard` → `ServiceRequestForm`), deep-linkable with

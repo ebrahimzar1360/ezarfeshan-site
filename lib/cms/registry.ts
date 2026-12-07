@@ -297,16 +297,15 @@ export const SECTIONS = {
   'home.experience': section({
     key: 'home.experience',
     group: 'home',
-    label: 'تجربه',
+    label: 'نوار تجربه',
+    description: 'یک نوار باریک زیر خدمات: عکس کوچک، یک جمله و یک لینک.',
     fields: [
-      { type: 'text', name: 'title', label: 'عنوان', required: true, max: 120 },
-      { type: 'textarea', name: 'text', label: 'متن', max: 600, rows: 3 },
-      { type: 'link', name: 'button', label: 'دکمه', optional: true },
+      { type: 'text', name: 'line', label: 'جمله', required: true, max: 160, hint: INLINE_HINT },
+      { type: 'link', name: 'button', label: 'لینک', optional: true },
       { type: 'image', name: 'image', label: 'عکس' },
     ],
     defaults: {
-      title: 'تجربه‌ای از دل کسب‌وکار واقعی',
-      text: 'ترکیبی از تجربه عملی، نگاه سیستمی و استفاده کاربردی از هوش مصنوعی برای رشد کسب‌وکارها.',
+      line: '{{years:1380}} سال تجربه در صنعت خودرو؛ مشاوری که هم از *میدان* آمده، هم از *آینده*.',
       button: link('درباره من', '/about'),
       image: img('/photos/portrait-studio.jpg', 'ابراهیم زرفشان', 997, 1330),
     },
