@@ -241,20 +241,33 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
 - **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`
   shows the owner's photograph of a processor on a circuit board
   (`brand-source/services/chip.webp`, generated to his prompt with a blank
-  lid), with the real logo printed on the lid by `tools/photos/chip-logo.mjs`
-  → `public/site-images/services-chip.webp`. Four glowing traces run to four
+  lid), with the real logo **engraved** in the lid by `tools/photos/chip-logo.mjs`
+  → `public/site-images/services-chip-v2.webp` (bump the version on change).
+  The picture sits at the Container's width with rounded corners, right under
+  the heading, and does not move — no tilt, no lean. (Edge to edge was tried:
+  it ran taller than a 1920 screen, hid two of the services below the fold,
+  and upscaled the 1586px photo; the hero stays the only full-bleed block.) Four glowing traces run to four
   gold pads — one per service, in *no order* (the owner was explicit, so no
-  numbers). An SVG in the photo's own pixels (`ROUTES` in the component,
-  measured from the traces) dims the traces not in view and runs a pulse along
-  the one in view and a halo breathes on its pad. **No flags** (owner, 1405/09).
-  Two earlier self-rendered maps were rejected as toy-like — keep the
-  photograph. The AI button is gold «AI» printed on the lid of a small chip
-  left of the processor (`AI_CHIP`, same pixel space), its label only on
-  hover. Each service shows kind, title, a two-line problem and its button —
-  no outputs list (owner: too much text). The AI button and the ready
-  questions (CMS `home.services.questions`) call `askAssistant()`
-  (`components/site/chat/events.ts`), which opens the chat widget and asks;
-  the chat's knowledge lists the services so it can recommend one.
+  numbers). **No text beside it** (owner's call). The chip stays seated (a
+  rising lid was rejected); a band of gold light crosses the lid every few
+  seconds (`.sm-sheen`). An SVG in the photo's own pixels (`ROUTES`,
+  measured from the traces) lights one trace at a time — the traces take turns
+  until the visitor picks one. **Each pad carries its service's name, always
+  on show** (`.sm-label`; under the picture as two-column chips on phones) —
+  an unlabelled version hid the services and was reworked on review. Pressing
+  a pad, trace or name opens a small burgundy/gold card beside the pad (a
+  sheet from the foot on a phone) with the title, the problem and the request
+  button; outside press / Esc / close shut it. The card is positioned from the
+  pad's measured rect and rendered outside the stage. Copy: `home.services`
+  (`closeLabel`). No flags, no hint line, no AI chip (the chat launcher does
+  that job). Two earlier self-rendered maps were rejected as toy-like — keep
+  the photograph. `askAssistant()` (`components/site/chat/events.ts`) still
+  opens the chat with a question; the chat's knowledge lists the services.
+- **Experience strip** (1405/09): `Experience` is one slim burgundy band under
+  the services — a small round portrait, one CMS line (`home.experience.line`,
+  `{{years:…}}` keeps the number live), a «درباره من» link. It replaced a full
+  section that repeated the header link and the hero photo (owner: too much).
+  On a phone the line is hidden: only the portrait and the link.
 - **Services** (`/services`, in the nav): four cards from the CMS
   (`services.*`, `getServices()` in `lib/content/services.ts`), one request
   dialog (`ServicesBoard` → `ServiceRequestForm`), deep-linkable with

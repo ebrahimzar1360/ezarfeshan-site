@@ -1137,29 +1137,164 @@ samp {
   }
 
   /* ---- services map (ServicesMap), sm- ------------------------------------
-     The chip photograph with an SVG drawn in its own pixels: the trace of the
-     service in view glows brighter and carries a running pulse; a halo
-     breathes on its pad; the AI button is printed on a small chip's lid. */
-  .sm-stage { filter: drop-shadow(0 28px 40px var(--ink-30)); }
-  .sm-trace-glow {
-    fill: none;
-    stroke: #ffd48a; /* the photograph's own trace light, not a brand token */
-    stroke-width: 16;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0;
-    transition: opacity 500ms var(--ease-brand);
+     The chip photograph as a board in CSS 3D, with an SVG drawn in its own
+     pixels: the trace of the service in view glows and carries a running
+     pulse, its pad breathes, the others dim.
+     Edge to edge and still (no tilt), a band of gold light crosses the lid now
+     and then, pads are buttons, and the name tip and the card are
+     drawn over the stage. Colours here are
+     the photograph's own light, not brand tokens. */
+  .sm-board {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 60px -30px rgb(20 4 10 / 0.55);
   }
+
+  .sm-trace-hit { fill: none; stroke: transparent; stroke-width: 70; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+  .sm-pad {
+    position: absolute;
+    width: 9%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .sm-pad::after {
+    content: '';
+    position: absolute;
+    inset: 30%;
+    border-radius: 50%;
+    border: 2px solid rgb(255 214 150 / 0);
+    transition: border-color 250ms, inset 250ms;
+  }
+  .sm-pad:hover::after, .sm-pad.is-on::after, .sm-pad:focus-visible::after { inset: 24%; border-color: rgb(255 214 150 / 0.9); }
+  .sm-pad:focus-visible { outline: none; }
+  /* the services' names beside their pads: brand burgundy with a gold rule,
+     placed toward the middle of the picture (physical sides: the picture's
+     left and right do not change with the reading direction) */
+  .sm-label {
+    position: absolute;
+    width: max-content;
+    max-width: 21rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.8rem;
+    background-image: var(--metal-emerald-deep);
+    border: 1px solid color-mix(in oklab, var(--color-gold) 55%, transparent);
+    color: var(--color-paper);
+    font-size: var(--text-200);
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: start;
+    cursor: pointer;
+    box-shadow: 0 14px 30px -14px rgb(10 2 6 / 0.8);
+    z-index: 3;
+    transition: border-color 250ms, box-shadow 250ms, scale 250ms var(--ease-brand);
+  }
+  .sm-label[data-x='right'] { translate: calc(-100% - 2.2rem) 0; }
+  .sm-label[data-x='left'] { translate: 2.2rem 0; }
+  .sm-label[data-y='high'] { margin-block-start: 0.2rem; }
+  .sm-label[data-y='low'] { margin-block-start: -3.2rem; }
+  .sm-label:hover, .sm-label.is-on {
+    border-color: var(--color-gold);
+    box-shadow: 0 14px 30px -14px rgb(10 2 6 / 0.8), 0 0 18px color-mix(in oklab, var(--color-gold) 45%, transparent);
+  }
+  .sm-chips { display: none; }
+  .sm-chip {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-raised);
+    color: var(--text);
+    font-size: var(--text-200);
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: start;
+  }
+  .sm-chip.is-on { background-image: var(--metal-emerald-deep); border-color: var(--color-gold); color: var(--color-paper); }
+  @media (max-width: 47.99rem) {
+    .sm-label { display: none; }
+    .sm-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  }
+  .sm-card {
+    position: absolute;
+    width: min(21rem, 46%);
+    padding: 1.2rem 1.3rem 1.3rem;
+    border-radius: 1.2rem;
+    /* the brand's own dark band: burgundy lacquer, a fine gold rule */
+    background-image: var(--metal-emerald-deep);
+    border: 1px solid color-mix(in oklab, var(--color-gold) 70%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--color-gold) 30%, transparent),
+      0 30px 60px -24px rgb(20 4 10 / 0.7);
+    z-index: 6;
+    animation: sm-card-in 320ms var(--ease-brand) both;
+  }
+  /* beside its pad, toward the middle of the picture (physical sides: the
+     picture's left and right do not change with the reading direction) */
+  .sm-card[data-side='end'] { left: calc(var(--cx) - 1.2rem); translate: -100% 0; }
+  .sm-card[data-side='start'] { left: calc(var(--cx) + 1.2rem); }
+  .sm-card[data-half='high'] { top: calc(var(--cy) + 0.4rem); }
+  .sm-card[data-half='low'] { top: calc(var(--cy) - 0.4rem); translate: var(--tx, 0) -100%; }
+  .sm-card[data-side='end'][data-half='low'] { translate: -100% -100%; }
+  .sm-card-close {
+    position: absolute;
+    top: 0.7rem;
+    inset-inline-end: 0.7rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    color: var(--text-muted);
+  }
+  .sm-card-close:hover { background: color-mix(in oklab, var(--color-paper) 12%, transparent); color: var(--text); }
+  @keyframes sm-card-in {
+    from { opacity: 0; scale: 0.94; }
+    to { opacity: 1; scale: 1; }
+  }
+  /* a phone has no room beside the pad: the card rises from the foot */
+  @media (max-width: 40rem) {
+    .sm-card.sm-card[data-side][data-half] {
+      position: fixed;
+      left: 0.75rem;
+      right: 0.75rem;
+      top: auto;
+      bottom: 0.75rem;
+      width: auto;
+      z-index: 70; /* over the chat launcher, which would cover its corner */
+      translate: none;
+      animation-name: sm-sheet-in;
+    }
+  }
+  @keyframes sm-sheet-in {
+    from { opacity: 0; transform: translateY(40%); }
+    to { opacity: 1; transform: none; }
+  }
+
   .sm-trace-dim {
     fill: none;
     stroke: #07110a;
     stroke-width: 26;
     stroke-linecap: round;
     stroke-linejoin: round;
-    opacity: 0.6;
+    opacity: 0;
     transition: opacity 500ms var(--ease-brand);
   }
-  .sm-trace.is-on .sm-trace-dim { opacity: 0; }
+  .sm-trace.is-off .sm-trace-dim { opacity: 0.6; }
+  .sm-trace-glow {
+    fill: none;
+    stroke: #ffd48a;
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity 500ms var(--ease-brand);
+  }
   .sm-trace-pulse {
     fill: none;
     stroke: #fff6e0;
@@ -1189,102 +1324,35 @@ samp {
     from { transform: scale(0.8); opacity: 0.9; }
     to { transform: scale(2.2); opacity: 0; }
   }
-  /* the AI button: printed on the lid of a small chip on the board, gold
-     type that glows, a ring breathing round the chip; its label shows on
-     hover/focus. The hit area is grown past the small lid. */
-  .sm-stage { container-type: inline-size; }
-  .sm-chip-ai {
+
+  /* a band of gold light crossing the lid every few seconds */
+  .sm-sheen {
     position: absolute;
-    display: grid;
-    place-items: center;
-    border-radius: 0.2rem;
-    cursor: pointer;
-    z-index: 3;
-  }
-  .sm-chip-ai::before {
-    content: '';
-    position: absolute;
-    inset: max(-0.6rem, -40%);
-  }
-  .sm-chip-ai::after {
-    content: '';
-    position: absolute;
-    inset: -8%;
-    border-radius: 0.35rem;
-    border: 2px solid #ffd48a; /* the photograph's trace light */
-    animation: sm-chip-ring 2.4s ease-out infinite;
+    /* the lid's rounded bevel, so the band never shows a square corner */
+    border-radius: 7% / 7.8%;
+    overflow: hidden;
     pointer-events: none;
   }
-  .sm-chip-ai > span[aria-hidden] {
-    font-family: var(--font-latin);
-    font-weight: 900;
-    font-size: max(0.6rem, 2.6cqi);
-    letter-spacing: 0.04em;
-    line-height: 1;
-    background-image: var(--metal-gold);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 4px rgb(255 200 120 / 0.75));
-    transition: filter 200ms;
-  }
-  .sm-chip-ai:hover > span[aria-hidden],
-  .sm-chip-ai:focus-visible > span[aria-hidden] { filter: drop-shadow(0 0 9px rgb(255 214 150 / 1)); }
-  .sm-chip-ai:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
-  @keyframes sm-chip-ring {
-    from { transform: scale(1); opacity: 0.9; }
-    to { transform: scale(1.7); opacity: 0; }
-  }
-  .sm-chip-tip {
+  .sm-sheen::before {
+    content: '';
     position: absolute;
-    left: calc(100% + 0.7rem);
-    top: 50%;
-    white-space: nowrap;
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    background: color-mix(in oklab, black 62%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgb(255 214 150 / 0.4);
-    color: #fff3dc;
-    font-size: var(--text-200);
-    font-weight: 700;
-    opacity: 0;
-    translate: -0.4rem -50%;
-    transition: opacity 200ms, translate 200ms;
-    pointer-events: none;
+    inset: -20% -60%;
+    background: linear-gradient(
+      105deg,
+      transparent 36%,
+      rgb(255 228 170 / 0.25) 43%,
+      rgb(255 250 232 / 0.95) 50%,
+      rgb(255 214 140 / 0.35) 57%,
+      transparent 64%
+    );
+    mix-blend-mode: screen;
+    transform: translateX(-70%);
+    animation: sm-sheen 7s cubic-bezier(0.45, 0, 0.3, 1) 1s infinite;
   }
-  .sm-chip-ai:hover .sm-chip-tip,
-  .sm-chip-ai:focus-visible .sm-chip-tip { opacity: 1; translate: 0 -50%; }
-  .sm-text { opacity: 0.32; transition: opacity 500ms var(--ease-brand); }
-  .sm-text.is-on { opacity: 1; }
-  .sm-ai {
-    display: inline-grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    font-family: var(--font-latin);
-    font-weight: 900;
-    color: var(--color-forest-deep);
-    background-image: var(--metal-gold);
-    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-gold) 18%, transparent);
+  @keyframes sm-sheen {
+    0% { transform: translateX(-70%); }
+    45%, 100% { transform: translateX(70%); }
   }
-  .sm-q {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    text-align: start;
-    border: 1px solid var(--border);
-    border-radius: 0.9rem;
-    padding: 0.8rem 1rem;
-    font-size: var(--text-300);
-    color: var(--text);
-    transition: background-color 200ms, border-color 200ms;
-  }
-  .sm-q:hover { background: color-mix(in oklab, var(--color-paper) 10%, transparent); border-color: var(--color-gold); }
-  .sm-own { font-size: var(--text-300); font-weight: 700; color: var(--color-gold-light); text-decoration: underline; text-underline-offset: 6px; }
 
   /* cross-fade between the projects roadmap's stages (ProjectsRoadmap) */
   .pj-poster {
@@ -1468,8 +1536,9 @@ samp {
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
   .pj-poster, .sf-thumb { transition: none; }
-  .pb-text, .pi-item, .pi-tilt, .sm-route, .sm-text { transition: none; }
-  .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-chip-ai::after { animation: none; }
+  .pb-text, .pi-item, .pi-tilt { transition: none; }
+  .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-sheen::before { animation: none; }
+  .sm-card { animation: none; }
   .pi-float, .pi-shadow { animation: none; }
   .tilt { transform: none !important; }
   .ha-draw { animation: none; stroke-dashoffset: 0; }

@@ -37,7 +37,7 @@ export async function Header() {
           {cta && (
             <Link
               href={cta.href}
-              className="header-cta hidden h-11 items-center gap-2 rounded-lg bg-forest px-5 text-300 font-bold text-paper no-underline transition-colors duration-150 hover:bg-emerald hover:text-paper md:inline-flex"
+              className="header-cta hidden h-11 items-center gap-2 rounded-lg bg-forest px-5 text-300 font-bold text-paper no-underline transition-colors duration-150 hover:bg-emerald hover:text-paper lg:inline-flex"
             >
               {cta.label}
               <Icon name="arrow" className="text-400" />

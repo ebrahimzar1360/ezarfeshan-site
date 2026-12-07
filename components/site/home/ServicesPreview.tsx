@@ -7,8 +7,8 @@ import { getServices } from '@/lib/content/services'
 import { ServicesMap } from './ServicesMap'
 
 /**
- * The homepage's services (1405/09): the services as destinations on a map,
- * with the AI assistant to help choose (ServicesMap). Each service's button
+ * The homepage's services (1405/09): the chip picture alone; each service
+ * opens from its pad (ServicesMap). Each service's button
  * opens its request form (/services?service=slug — ServicesBoard opens it on
  * arrival). Copy: home.services; the services themselves: services.items.
  */
@@ -36,24 +36,11 @@ export async function ServicesPreview() {
         </header>
 
         <ServicesMap
-          services={services.map((v) => ({
-            slug: v.slug,
-            title: v.title,
-            kind: v.kind,
-            problem: v.problem,
-            button: v.button,
-          }))}
-          assistant={{
-            title: s.assistantTitle,
-            text: s.assistantText,
-            questions: s.questions
-              .split('\n')
-              .map((q) => q.trim())
-              .filter(Boolean),
-            askLabel: s.askLabel,
-          }}
+          services={services.map((v) => ({ slug: v.slug, title: v.title, problem: v.problem, button: v.button }))}
+          labels={{ close: s.closeLabel }}
         />
       </Container>
+
     </section>
   )
 }
