@@ -232,17 +232,22 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   lid), with the real logo printed on the lid by `tools/photos/chip-logo.mjs`
   → `public/site-images/services-chip.webp`. Four glowing traces run to four
   gold pads — one per service, in *no order* (the owner was explicit, so no
-  numbers). An SVG in the photo's own pixels (`ROUTES` in the component,
-  measured from the traces) dims the traces not in view and runs a pulse along
-  the one in view. No flags (owner removed them); each service shows only its
-  title, two lines of its problem and its button. The picture moves in CSS 3D,
-  `mode` prop: `lift` (default — tilted board, the lid rises on a glowing core)
-  or `camera` (the view flies from the logo to each service); the owner is
-  choosing between them. Two earlier self-rendered maps were rejected as
-  toy-like — keep the photograph. "AI" is printed on a small black chip of the
-  board (`AI_CHIP`); it calls `askAssistant()`
-  (`components/site/chat/events.ts`), which opens the chat widget and asks;
-  the chat's knowledge lists the services so it can recommend one.
+  numbers). **No text beside it** (owner's call): the board lies tilted in
+  CSS 3D, follows the pointer, and its lid (with the logo) rises off a glowing
+  core when the section arrives. An SVG in the photo's own pixels (`ROUTES`,
+  measured from the traces) lights one trace at a time — the traces take turns
+  until the visitor picks one. Pads are real buttons inside the board; hover
+  shows the service's name, a press (or a press on its trace) opens a small
+  card beside the pad — a sheet from the foot on a phone — with the title, the
+  problem and the request button; outside press / Esc / close shut it. The tip
+  and card are positioned from the pads' measured rects and rendered *outside*
+  the stage: the stage's `perspective` would otherwise become the containing
+  block of the phone's fixed sheet. Copy: `home.services` (`hint`, `aiLabel`,
+  `closeLabel`). No flags. Two earlier self-rendered maps were rejected as
+  toy-like — keep the photograph. "AI" is printed on a small black chip
+  (`AI_CHIP`) and calls `askAssistant()` (`components/site/chat/events.ts`),
+  which opens the chat widget; the chat's knowledge lists the services so it
+  can recommend one.
 - **Services** (`/services`, in the nav): four cards from the CMS
   (`services.*`, `getServices()` in `lib/content/services.ts`), one request
   dialog (`ServicesBoard` → `ServiceRequestForm`), deep-linkable with

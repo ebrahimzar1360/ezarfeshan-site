@@ -4,15 +4,15 @@ import { Container } from '@/components/ui/Container'
 import { Icon } from '@/components/ui/Icon'
 import { getSection } from '@/lib/cms/content'
 import { getServices } from '@/lib/content/services'
-import { ServicesMap, type MapMode } from './ServicesMap'
+import { ServicesMap } from './ServicesMap'
 
 /**
- * The homepage's services (1405/09): the services as destinations on a map,
- * with the AI assistant to help choose (ServicesMap). Each service's button
+ * The homepage's services (1405/09): the chip picture alone; each service
+ * opens from its pad (ServicesMap). Each service's button
  * opens its request form (/services?service=slug — ServicesBoard opens it on
  * arrival). Copy: home.services; the services themselves: services.items.
  */
-export async function ServicesPreview({ mode = 'lift' }: { mode?: MapMode } = {}) {
+export async function ServicesPreview() {
   const [s, services] = await Promise.all([getSection('home.services'), getServices()])
   if (s.hidden || services.length === 0) return null
 
@@ -36,8 +36,8 @@ export async function ServicesPreview({ mode = 'lift' }: { mode?: MapMode } = {}
         </header>
 
         <ServicesMap
-          mode={mode}
           services={services.map((v) => ({ slug: v.slug, title: v.title, problem: v.problem, button: v.button }))}
+          labels={{ hint: s.hint, ai: s.aiLabel, close: s.closeLabel }}
         />
       </Container>
     </section>
