@@ -5,33 +5,30 @@ import { useEffect, useRef, useState } from 'react'
 import type { Project } from '@/lib/content/projects'
 import { ProjectLink } from '../ProjectCard'
 import { ProjectMock } from '../ProjectMock'
-import { reducedMotion, shouldSkip3d, webglAvailable, whenNear } from '../three/gate'
+import { ShotStage } from '../ShotFrames'
+import { reducedMotion } from '../three/gate'
 
 export type RoadmapItem = { project: Project; picture: string | null }
 
 /**
- * "پروژه‌های در حال توسعه" as the RCA site lays out "از ایده تا محصول": the
- * projects as a timeline grouped by their status (today all «در حال توسعه»,
- * exactly as the CMS says), and beside it a path of light with a station per
- * project carrying its picture (projects-scene.ts).
+ * "پروژه‌های در حال توسعه": the projects as a timeline grouped by their status
+ * (exactly as the CMS says), and beside it the chosen project's real screens —
+ * a browser window, a phone in front of it, or a row of phones (ShotStage,
+ * screenshots in lib/content/project-shots.ts). The 3D path of pictures that
+ * stood here before was replaced by the real screens (owner, 1405/09).
  *
- * Hovering, focusing or tapping a project brings its station forward; when
- * nobody is choosing, the stage walks through them on its own. Before the
- * scene loads, and wherever WebGL is missing, the stage shows the chosen
- * project's picture instead.
+ * Hovering, focusing or tapping a project shows its screens; when nobody is
+ * choosing, the stage walks through them on its own. All the stages sit in one
+ * grid cell, so the box keeps the tallest one's height and nothing jumps.
  */
 export function ProjectsRoadmap({ items }: { items: RoadmapItem[] }) {
   const [active, setActive] = useState(0)
-  const [live, setLive] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const sceneRef = useRef<{ setActive: (i: number, byUser?: boolean) => void; dispose: () => void } | null>(null)
   const touched = useRef(0)
 
   const choose = (i: number) => {
     touched.current = performance.now()
     setActive(i)
-    sceneRef.current?.setActive(i, true)
   }
 
   // walk through the projects while the visitor is not choosing
@@ -43,49 +40,10 @@ export function ProjectsRoadmap({ items }: { items: RoadmapItem[] }) {
       if (!root) return
       const r = root.getBoundingClientRect()
       if (r.bottom < 0 || r.top > window.innerHeight) return
-      setActive((a) => {
-        const next = (a + 1) % items.length
-        sceneRef.current?.setActive(next)
-        return next
-      })
-    }, 4500)
+      setActive((a) => (a + 1) % items.length)
+    }, 5000)
     return () => window.clearInterval(id)
   }, [items.length])
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    const root = rootRef.current
-    if (!canvas || !root || shouldSkip3d() || !webglAvailable()) return
-    let cancelled = false
-    const cancelNear = whenNear(root, () => {
-      import('./projects-scene')
-        .then(({ mountProjectsScene }) => {
-          if (cancelled) return
-          sceneRef.current = mountProjectsScene({
-            canvas,
-            host: root,
-            pictures: items.map((it) => it.picture),
-            still: reducedMotion(),
-            onReady: () => setLive(true),
-            onLost: () => {
-              sceneRef.current = null
-              setLive(false)
-            },
-            onPick: (i) => choose(i),
-          })
-        })
-        .catch(() => {
-          // the pictures stay as the stage
-        })
-    })
-    return () => {
-      cancelled = true
-      cancelNear()
-      sceneRef.current?.dispose()
-      sceneRef.current = null
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items])
 
   // group by status, keeping the CMS order
   const groups: { status: string; rows: { it: RoadmapItem; i: number }[] }[] = []
@@ -97,20 +55,27 @@ export function ProjectsRoadmap({ items }: { items: RoadmapItem[] }) {
   })
 
   return (
-    <div ref={rootRef} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12" data-live={live || undefined}>
-      <div className="relative h-[46svh] max-h-[26rem] min-h-[18rem] lg:order-last lg:h-[34rem] lg:max-h-none">
+    <div ref={rootRef} className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.2fr)] lg:gap-12">
+      <div className="grid lg:order-last">
         {items.map((it, i) => (
-          <div key={it.project.slug} aria-hidden className={`pj-poster absolute inset-0 grid place-items-center ${i === active ? 'is-on' : ''}`}>
-            <div className="card-v3 w-4/5 overflow-hidden">
-              {it.picture && !it.project.image ? (
-                <Image src={it.picture} alt="" width={1280} height={800} sizes="(min-width: 1024px) 28rem, 80vw" className="aspect-[8/5] w-full object-cover" />
-              ) : (
-                <ProjectMock project={it.project} />
-              )}
-            </div>
+          <div
+            key={it.project.slug}
+            aria-hidden={i !== active}
+            className={`pj-poster [grid-area:1/1] self-center ${i === active ? 'is-on' : ''}`}
+          >
+            {it.project.shots.length > 0 ? (
+              <ShotStage shots={it.project.shots} />
+            ) : (
+              <div className="card-v3 overflow-hidden">
+                {it.picture && !it.project.image ? (
+                  <Image src={it.picture} alt="" width={1280} height={800} sizes="(min-width: 1024px) 34rem, 92vw" className="aspect-[8/5] w-full object-cover" />
+                ) : (
+                  <ProjectMock project={it.project} />
+                )}
+              </div>
+            )}
           </div>
         ))}
-        <canvas ref={canvasRef} aria-hidden className="pj-canvas absolute inset-0 size-full cursor-pointer" />
       </div>
 
       <div className="card-v3 p-6 md:p-9" data-reveal>

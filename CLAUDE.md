@@ -199,7 +199,8 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
     these were rejected; replace a picture by swapping its file, not by
     building a figure.
   - *Projects* on the homepage are a roadmap grouped by the CMS status
-    (`ProjectsRoadmap` + `projects-scene.ts`), like RCA's "از ایده تا محصول".
+    (`ProjectsRoadmap`) beside the chosen project's **real screens** — no 3D
+    any more (see Projects below).
   - *Articles* on the homepage get 3D topic renders and a mouse tilt (`Tilt`).
   - Renders live in `public/renders/`, made by `npm run renders`
     (`tools/render/`); `lib/content/renders.ts` picks them. Homepage only —
@@ -223,7 +224,15 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   PageBand in that spot pads its top by 6rem. A new page that opens with a dark
   section gets this for free; one that opens light keeps a normal strip.
 - **Projects** are the CMS section `projects.items`, mapped by `getProjects()` in
-  `lib/content/projects.ts`. A project without an image shows a drawn mock.
+  `lib/content/projects.ts`. Their **real screenshots** (1405/09) are in
+  `lib/content/project-shots.ts`, keyed by slug, files in
+  `public/projects/screens/` (desktop 1600×1000, phone 585×996; sizes checked by
+  `project-shots.test.ts`). They were taken from each product's own repo running
+  locally on **fictional demo data** — never screenshot real staff, customers or
+  figures. `ShotFrames.tsx` draws them in a browser window / phone bezel
+  (`.sf-*`); `/projects` alternates sides with thumbnails to switch screens
+  (`ProjectGallery`). A project without shots falls back to its CMS image or a
+  drawn mock.
 - **Contact** has four channels and a four-field form → `/api/contact`, stored as a
   `Lead`. No phone, no address anywhere (removed on purpose).
 - **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`

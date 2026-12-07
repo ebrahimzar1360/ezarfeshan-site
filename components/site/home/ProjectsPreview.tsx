@@ -8,8 +8,8 @@ import { ProjectsRoadmap } from './ProjectsRoadmap'
 
 /**
  * The homepage's projects: heading and button from the CMS (home.projects),
- * the first `count` projects as a roadmap beside a 3D path of their pictures.
- * Projects without a screenshot show their 3D render (lib/content/renders.ts).
+ * the first `count` projects as a roadmap beside the chosen one's real screens.
+ * Projects without screenshots show their 3D render (lib/content/renders.ts).
  */
 export async function ProjectsPreview() {
   const [s, projects] = await Promise.all([getSection('home.projects'), getProjects()])
@@ -33,7 +33,7 @@ export async function ProjectsPreview() {
         </header>
 
         <ProjectsRoadmap
-          items={shown.map((p) => ({ project: p, picture: p.image?.src ?? (p.mock ? projectRender(p.mock) : null) }))}
+          items={shown.map((p) => ({ project: p, picture: p.shots[0]?.src ?? p.image?.src ?? (p.mock ? projectRender(p.mock) : null) }))}
         />
       </Container>
     </section>

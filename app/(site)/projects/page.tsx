@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { CmsCta } from '@/components/cms/CmsCta'
 import { Inline } from '@/components/cms/Inline'
 import { PageBand } from '@/components/site/PageBand'
+import { ProjectGallery } from '@/components/site/ProjectGallery'
 import { ProjectMock } from '@/components/site/ProjectMock'
 import { ProjectLink, StatusBadge } from '@/components/site/ProjectCard'
 import { Container } from '@/components/ui/Container'
@@ -19,9 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The products, each one card: what it is, one sentence, and its status. A
- * project without a picture shows a placeholder drawn in the brand colours;
- * it claims nothing. List and order: CMS projects.items.
+ * The products, each one card: what it is, one sentence, its status, and its
+ * real screens (lib/content/project-shots.ts) in browser and phone frames,
+ * with thumbnails to switch. The cards alternate sides. A project without
+ * screenshots shows its CMS picture or a drawn placeholder; it claims nothing.
+ * List and order: CMS projects.items.
  */
 export default async function ProjectsPage() {
   const [band, projects] = await Promise.all([getSection('projects.band'), getProjects()])
@@ -40,10 +43,12 @@ export default async function ProjectsPage() {
             <EmptyState title="پروژه‌ای برای نمایش نیست" body="به‌زودی پروژه‌های تازه اینجا معرفی می‌شوند." />
           ) : (
             <ul className="space-y-6 md:space-y-8">
-              {projects.map((p) => (
+              {projects.map((p, i) => (
                 <li key={p.slug} id={p.slug} data-reveal style={{ '--d': 0 } as CSSProperties}>
-                  <article className="card-v3 grid overflow-hidden md:grid-cols-[1.05fr_1fr]">
-                    <div className="flex flex-col justify-center p-7 md:p-12">
+                  <article
+                    className={`card-v3 grid overflow-hidden ${i % 2 ? 'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)]' : 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.3fr)]'}`}
+                  >
+                    <div className={`flex flex-col justify-center p-7 md:p-12 ${i % 2 ? 'lg:order-last' : ''}`}>
                       {p.status && (
                         <div>
                           <StatusBadge>{p.status}</StatusBadge>
@@ -53,9 +58,17 @@ export default async function ProjectsPage() {
                       <p className="mt-4 max-w-[28rem] text-400 leading-prose text-text-muted">{p.text}</p>
                       {p.link && <ProjectLink link={p.link} className="mt-6" />}
                     </div>
-                    <div className="order-first md:order-none">
-                      <ProjectMock project={p} />
-                    </div>
+                    {p.shots.length > 0 ? (
+                      <div className="order-first flex items-center bg-bg-band px-5 py-8 md:p-10 lg:order-none">
+                        <div className="w-full">
+                          <ProjectGallery shots={p.shots} />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="order-first lg:order-none">
+                        <ProjectMock project={p} />
+                      </div>
+                    )}
                   </article>
                 </li>
               ))}

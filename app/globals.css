@@ -1286,17 +1286,61 @@ samp {
   .sm-q:hover { background: color-mix(in oklab, var(--color-paper) 10%, transparent); border-color: var(--color-gold); }
   .sm-own { font-size: var(--text-300); font-weight: 700; color: var(--color-gold-light); text-decoration: underline; text-underline-offset: 6px; }
 
-  /* poster / canvas cross-fade, used by the projects roadmap's 3D stage: the
-     drawn poster shows until the scene has drawn, then the canvas takes over */
+  /* cross-fade between the projects roadmap's stages (ProjectsRoadmap) */
   .pj-poster {
     opacity: 0;
     transform: scale(0.94);
     transition: opacity 500ms var(--ease-brand), transform 700ms var(--ease-brand);
   }
   .pj-poster.is-on { opacity: 1; transform: none; }
-  [data-live] .pj-poster { opacity: 0; }
-  .pj-canvas { opacity: 0; transition: opacity 800ms var(--ease-brand); }
-  [data-live] .pj-canvas { opacity: 1; }
+
+  /* ---- screenshot frames (ShotFrames, ProjectGallery), sf- ----------------
+     A light browser window and a dark phone bezel around the products' real
+     screens. Colours from tokens only. */
+  .sf-browser {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background: var(--bg-raised);
+    box-shadow: 0 2px 4px var(--ink-06), 0 28px 60px -28px var(--ink-30);
+  }
+  .sf-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 1.7rem;
+    padding-inline: 0.75rem;
+    border-block-end: 1px solid var(--border);
+    background: var(--bg-sunken);
+  }
+  .sf-bar i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--border-strong); }
+  .sf-bar span {
+    flex: 0 1 38%;
+    height: 0.75rem;
+    margin-inline: auto;
+    border-radius: 999px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+  }
+  .sf-phone {
+    padding: 3.2%;
+    border-radius: 1.8rem;
+    background: var(--color-ink);
+    box-shadow: 0 2px 4px var(--ink-12), 0 26px 50px -22px var(--ink-30);
+  }
+  .sf-thumb {
+    flex: 1 1 0;
+    max-width: 9rem;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 0.6rem;
+    opacity: 0.6;
+    box-shadow: 0 1px 3px var(--ink-12);
+    transition: opacity 200ms, border-color 200ms;
+  }
+  .sf-thumb:hover { opacity: 0.9; }
+  .sf-thumb.is-on { opacity: 1; border-color: var(--accent); }
+  .sf-thumb:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
   /* ---- projects roadmap (ProjectsRoadmap), rm- = roadmap -------------------------- */
   .rm-roadmap {
@@ -1394,7 +1438,7 @@ samp {
   .ha-in, .ha-float, .ha-spin, .ha-pulse, .ha-glow, .hero-rise { animation: none; }
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
-  .pj-poster, .pj-canvas { transition: none; }
+  .pj-poster, .sf-thumb { transition: none; }
   .pb-text, .pi-item, .pi-tilt, .sm-route, .sm-text { transition: none; }
   .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-chip-ai::after { animation: none; }
   .pi-float, .pi-shadow { animation: none; }

@@ -1,6 +1,7 @@
 import { getSection } from '@/lib/cms/content'
 import type { ImageValue } from '@/lib/cms/fields'
 import { projectPhoto } from './photos'
+import { projectShots, type Shot } from './project-shots'
 
 /**
  * The products on /projects and the homepage preview.
@@ -35,6 +36,8 @@ export type Project = {
   readonly status: string
   readonly mock?: 'performance' | 'tama' | 'intelligence'
   readonly image?: ProjectImage
+  /** real screenshots (lib/content/project-shots.ts); when present they are what is shown */
+  readonly shots: readonly Shot[]
   readonly link?: { readonly label: string; readonly href: string }
 }
 
@@ -57,6 +60,7 @@ export async function getProjects(): Promise<Project[]> {
         text: p.text,
         status: p.status,
         mock: p.mock as Project['mock'],
+        shots: projectShots(p.slug),
         link: p.link.label && p.link.href ? p.link : undefined,
         image: hasImage
           ? {
