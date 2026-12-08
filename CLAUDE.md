@@ -188,16 +188,18 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   off-screen; shared helpers in `components/site/three/` — `gate.ts` has no
   three.js and is the only part client islands may import, `kit.ts` is for the
   scene modules):
-  - *Pillars* ("از شفافیت تا هوشمندی", reworked 1405/09) are scroll beats
-    beside a sticky stage standing straight on the page (no card behind it,
-    no stepper under it — owner's call). The stage shows the **owner's own 3D renders**, one per
-    CMS `kind` (`PILLAR_PHOTOS` in `lib/content/photos.ts`; transparent WebP in
+  - *Pillars* ("از شفافیت تا هوشمندی", reworked 1405/09/17, owner's pick)
+    are a **growth line** on one screen (`Pillars.tsx`, `.pg-*`): the steps
+    side by side, each picture larger than the one before (60% → 100%),
+    standing on one hairline, number · tag, title and line under it, a dashed
+    gold arc to the next. They arrive in order via `data-reveal` stagger, then
+    float gently; phones stack them, no stagger. The pictures are the
+    **owner's own 3D renders**, one per CMS `kind` (`PILLAR_PHOTOS` in
+    `lib/content/photos.ts`; transparent WebP in
     `public/site-images/pillar-*.webp`, originals in `brand-source/pillars/`):
     gears under a magnifying glass, a database under a shield, a robot with
-    AI. Plain images + CSS (`.pi-*`): the one in view rises in, floats, tilts
-    toward the pointer — no three.js. Several drawn and WebGL versions before
-    these were rejected; replace a picture by swapping its file, not by
-    building a figure.
+    AI. Replace a picture by swapping its file, not by building a figure.
+    The earlier three-screen sticky scroll (PillarsJourney) was rejected.
   - *Projects* on the homepage are a **build plan** (`ProjectsBlueprint`,
     1405/09, owner's pick): a tab per project, the chosen one's real screen
     with numbered pins beside its parts (CMS `projects.modules`; pins measured
