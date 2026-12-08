@@ -396,9 +396,9 @@ export const SECTIONS = {
     ],
     defaults: {
       items: [
-        { icon: 'car', startYear: 1380, label: 'تجربه در صنعت خودرو' },
+        { icon: 'car', startYear: 1380, label: 'در صنعت خودرو' },
         { icon: 'user', startYear: 1390, label: 'مدیریت نمایندگی' },
-        { icon: 'box', startYear: 1391, label: 'فعالیت در قطعات یدکی خودرو' },
+        { icon: 'box', startYear: 1391, label: 'در قطعات یدکی خودرو' },
       ],
     },
   }),

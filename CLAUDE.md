@@ -288,7 +288,10 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   the services — a small round portrait, one CMS line (`home.experience.line`,
   `{{years:…}}` keeps the number live), a «درباره من» link. It replaced a full
   section that repeated the header link and the hero photo (owner: too much).
-  On a phone the line is hidden: only the portrait and the link.
+  On a phone the line is hidden: only the portrait and the link. On wide
+  screens the strip carries the owner's figures (`home.metrics`, computed from
+  start years) instead of the line; the separate figures section was removed
+  (owner, 1405/09/17: it repeated the strip).
 - **Services** (`/services`, in the nav): four cards from the CMS
   (`services.*`, `getServices()` in `lib/content/services.ts`), one request
   dialog (`ServicesBoard` → `ServiceRequestForm`), deep-linkable with
