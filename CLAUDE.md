@@ -216,7 +216,12 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
     test checks one mark per listed part. The parts light in turn; pointing at
     a row lights its mark and the other way round. Product names are Persian
     («تاما», not TAMA — a migration fixed the saved copy).
-  - *Articles* on the homepage get 3D topic renders and a mouse tilt (`Tilt`).
+  - *Articles* on the homepage (reworked 1405/09/17, owner's pick) are a
+    management-magazine front page: the newest piece large — its own cover
+    (uploaded in the article editor) or, without one, a typographic burgundy
+    cover with the title — and the next ones as a plain list beside it.
+    `home.articles.count` is featured + list (default 5). The 3D topic
+    renders are no longer used on the homepage.
   - Renders live in `public/renders/`, made by `npm run renders`
     (`tools/render/`); `lib/content/renders.ts` picks them. Homepage only —
     article pages keep their generated covers.
