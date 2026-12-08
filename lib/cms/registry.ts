@@ -733,7 +733,7 @@ export const SECTIONS = {
         },
         {
           slug: 'organizational-intelligence',
-          title: 'اپلیکیشن هوش سازمانی',
+          title: 'میز کار هوشمند',
           text: 'تبدیل داده‌ها و گزارش‌های پراکنده به بینش مدیریتی برای تصمیم‌گیری',
           status: 'در حال توسعه',
           image: noImage,

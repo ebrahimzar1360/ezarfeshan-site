@@ -1535,6 +1535,31 @@ samp {
     scrollbar-width: none;
   }
   .pb-tabs::-webkit-scrollbar { display: none; }
+  /* phones: every project's tab on show, wrapped onto two rows — no sideways scroll (owner) */
+  @media (max-width: 47.99rem) {
+    .pb-tabs {
+      flex-wrap: wrap;
+      gap: --spacing(1.5);
+      width: 100%;
+      overflow: visible;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    /* chips that fill each row evenly */
+    .pb-tabs > .pb-tab {
+      flex: 1 1 auto;
+      padding: --spacing(2) --spacing(2.5);
+      font-size: var(--text-200);
+      text-align: center;
+      border: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent);
+      background: color-mix(in oklab, var(--color-paper) 6%, transparent);
+    }
+    .pb-tabs > .pb-tab[aria-selected='true'] { border-color: transparent; }
+  }
   .pb-tab {
     flex: none;
     padding: --spacing(2.5) --spacing(5);

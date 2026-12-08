@@ -207,7 +207,8 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
     product's own palette (`[data-product]`, § BLUEPRINT in globals.css — the
     only place those product colours live). Progress bars show only where the
     CMS states a number (0 = none): no invented percentages. Phones get the
-    picture, title, one overall bar and the link — nothing else.
+    picture, title, one overall bar and the link — nothing else; the tabs
+    wrap into chips that fill two rows (no sideways scroll, owner).
     Reworked 1405/09/17: the heading on the page.s paper and the product-
     coloured board a rounded card at the Container.s width, like the services
     picture (not a full-bleed band);

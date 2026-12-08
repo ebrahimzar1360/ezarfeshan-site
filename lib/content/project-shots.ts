@@ -34,7 +34,7 @@ export const PROJECT_SHOTS: Readonly<Record<string, readonly Shot[]>> = {
     p('tama-phone-2', 'اپ مشتری تاما: وضعیت خودرو، مراحل کار و آخرین پیام تعمیرگاه'),
   ],
   'organizational-intelligence': [
-    d('intelligence-1', 'گانت کارهای تیم در اپلیکیشن هوش سازمانی، به تفکیک افراد'),
+    d('intelligence-1', 'گانت کارهای تیم در میز کار هوشمند، به تفکیک افراد'),
     d('intelligence-2', 'پروژه‌های جاری سازمان با پیشرفت و اعضا'),
     d('intelligence-3', 'تقویم ماه با مهلت کارها و رویدادها'),
   ],
