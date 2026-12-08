@@ -206,6 +206,14 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
     only place those product colours live). Progress bars show only where the
     CMS states a number (0 = none): no invented percentages. Phones get the
     picture, title, one overall bar and the link — nothing else.
+    Reworked 1405/09/17: at the Container's width like every other section;
+    the plan (status, name, one line, numbered part rows) on the reading side,
+    the screen in a browser frame over a glow of the product's colour with the
+    app's phone in front. **Every project carries numbered marks** — on the
+    desktop shot, or one per phone for a phone-only app (`PHONE_PINNED`); a
+    test checks one mark per listed part. The parts light in turn; pointing at
+    a row lights its mark and the other way round. Product names are Persian
+    («تاما», not TAMA — a migration fixed the saved copy).
   - *Articles* on the homepage get 3D topic renders and a mouse tilt (`Tilt`).
   - Renders live in `public/renders/`, made by `npm run renders`
     (`tools/render/`); `lib/content/renders.ts` picks them. Homepage only —
