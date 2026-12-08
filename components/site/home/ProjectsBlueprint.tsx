@@ -20,7 +20,15 @@ export type BlueprintItem = {
   href: string
 }
 
-type Copy = { kicker: string; title: string; button: { label: string; href: string }; progressLabel: string; detailsLabel: string }
+type Copy = {
+  kicker: string
+  title: string
+  button: { label: string; href: string }
+  progressLabel: string
+  detailsLabel: string
+  prevLabel: string
+  nextLabel: string
+}
 
 const CYCLE_MS = 2800
 
@@ -56,6 +64,24 @@ export function ProjectsBlueprint({ items, copy }: { items: BlueprintItem[]; cop
     setActive(next)
     document.getElementById(`${id}-tab-${next}`)?.focus()
   }
+  const go = (step: number) => setActive((a) => (a + step + items.length) % items.length)
+
+  // phones: a horizontal swipe on the board turns the page (RTL: a swipe to the right brings the next)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0]
+    touch.current = t ? { x: t.clientX, y: t.clientY } : null
+  }
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current
+    const t = e.changedTouches[0]
+    touch.current = null
+    if (!start || !t) return
+    const dx = t.clientX - start.x
+    const dy = t.clientY - start.y
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    go(dx > 0 ? 1 : -1)
+  }
 
   return (
     <section className="py-16 md:py-24">
@@ -81,8 +107,26 @@ export function ProjectsBlueprint({ items, copy }: { items: BlueprintItem[]; cop
           ))}
           <div aria-hidden className="pb-grid" />
 
-          <div className="relative">
-            <div role="tablist" aria-label={copy.title} className="pb-tabs" onKeyDown={onKey}>
+          <div className="relative" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            {/* phones: the current project's name between previous / next, dots under it */}
+            <div className="pb-pager md:hidden">
+              <button type="button" className="pb-pager-btn" onClick={() => go(-1)} aria-label={copy.prevLabel}>
+                <span aria-hidden>→</span>
+              </button>
+              <div className="min-w-0 text-center" aria-live="polite">
+                <p className="truncate text-500 font-extrabold">{shortName(items[active]!.project.title)}</p>
+                <span aria-hidden className="pb-dots">
+                  {items.map((it, i) => (
+                    <i key={it.project.slug} className={i === active ? 'is-on' : ''} />
+                  ))}
+                </span>
+              </div>
+              <button type="button" className="pb-pager-btn is-next" onClick={() => go(1)} aria-label={copy.nextLabel}>
+                <span aria-hidden>←</span>
+              </button>
+            </div>
+
+            <div role="tablist" aria-label={copy.title} className="pb-tabs max-md:hidden" onKeyDown={onKey}>
               {items.map((it, i) => (
                 <button
                   key={it.project.slug}

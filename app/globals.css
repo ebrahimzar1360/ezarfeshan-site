@@ -1535,31 +1535,42 @@ samp {
     scrollbar-width: none;
   }
   .pb-tabs::-webkit-scrollbar { display: none; }
-  /* phones: every project's tab on show, wrapped onto two rows — no sideways scroll (owner) */
-  @media (max-width: 47.99rem) {
-    .pb-tabs {
-      flex-wrap: wrap;
-      gap: --spacing(1.5);
-      width: 100%;
-      overflow: visible;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    /* chips that fill each row evenly */
-    .pb-tabs > .pb-tab {
-      flex: 1 1 auto;
-      padding: --spacing(2) --spacing(2.5);
-      font-size: var(--text-200);
-      text-align: center;
-      border: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent);
-      background: color-mix(in oklab, var(--color-paper) 6%, transparent);
-    }
-    .pb-tabs > .pb-tab[aria-selected='true'] { border-color: transparent; }
+  /* phones: one name between previous / next, dots under it, swipe to turn (owner) */
+  .pb-pager {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: --spacing(3);
   }
+  .pb-pager-btn {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--color-paper) 22%, transparent);
+    color: var(--text);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background-color 300ms var(--ease-brand);
+  }
+  .pb-pager-btn.is-next {
+    border-color: transparent;
+    background: var(--pb-accent);
+    color: var(--pb-on);
+    box-shadow: 0 8px 22px -8px color-mix(in oklab, var(--pb-accent) 70%, transparent);
+  }
+  .pb-pager-btn:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; }
+  .pb-dots { display: inline-flex; gap: 6px; margin-block-start: --spacing(2.5); }
+  .pb-dots i {
+    display: block;
+    block-size: 6px;
+    inline-size: 6px;
+    border-radius: 9px;
+    background: color-mix(in oklab, var(--color-paper) 30%, transparent);
+    transition: inline-size 300ms var(--ease-brand), background-color 300ms;
+  }
+  .pb-dots i.is-on { inline-size: 22px; background: var(--pb-accent); }
   .pb-tab {
     flex: none;
     padding: --spacing(2.5) --spacing(5);
@@ -1781,7 +1792,7 @@ samp {
   .hp-portrait, .hp-cue::after { animation: none; }
   .glass-bar { transition: none; }
   .pj-poster, .sf-thumb, .pb-ground, .pb-tab, .pb-accent { transition: none; }
-  .pb-pin, .pb-mod, .pb-cta { transition: none; }
+  .pb-pin, .pb-mod, .pb-cta, .pb-pager-btn, .pb-dots i { transition: none; }
   .pb-pin.is-lit::after { animation: none; }
   .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-sheen::before, .sm-ai-chip { animation: none; }
   .sm-card { animation: none; }

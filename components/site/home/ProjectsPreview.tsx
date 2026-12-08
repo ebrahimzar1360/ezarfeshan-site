@@ -15,7 +15,7 @@ export async function ProjectsPreview() {
 
   return (
     <ProjectsBlueprint
-      copy={{ kicker: s.kicker, title: s.title, button: s.button, progressLabel: s.progressLabel, detailsLabel: s.detailsLabel }}
+      copy={{ kicker: s.kicker, title: s.title, button: s.button, progressLabel: s.progressLabel, detailsLabel: s.detailsLabel, prevLabel: s.prevLabel, nextLabel: s.nextLabel }}
       items={shown.map((p) => ({
         project: p,
         pins: projectPins(p.slug),

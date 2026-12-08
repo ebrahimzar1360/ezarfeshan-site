@@ -322,6 +322,8 @@ export const SECTIONS = {
       { type: 'number', name: 'count', label: 'تعداد پروژه‌های نمایش‌داده‌شده', min: 0, max: 9 },
       { type: 'text', name: 'progressLabel', label: 'برچسب نوار پیشرفت (گوشی)', max: 30 },
       { type: 'text', name: 'detailsLabel', label: 'پیوند جزئیات هر پروژه', max: 40, hint: 'به پیوند خود پروژه می‌رود، یا به همان پروژه در صفحهٔ پروژه‌ها.' },
+      { type: 'text', name: 'prevLabel', label: 'دکمهٔ پروژهٔ قبلی (گوشی)', required: true, max: 30 },
+      { type: 'text', name: 'nextLabel', label: 'دکمهٔ پروژهٔ بعدی (گوشی)', required: true, max: 30 },
     ],
     defaults: {
       title: 'پروژه‌های در حال توسعه',
@@ -330,6 +332,8 @@ export const SECTIONS = {
       count: 5,
       progressLabel: 'پیشرفت',
       detailsLabel: 'جزئیات پروژه',
+      prevLabel: 'پروژهٔ قبلی',
+      nextLabel: 'پروژهٔ بعدی',
     },
   }),
   'home.services': section({
