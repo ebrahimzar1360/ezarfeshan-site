@@ -146,7 +146,7 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   on phones it fills the top and fades down to the copy. It replaced a generated
   office scene whose gold light sweep, dust motes, blur-in and drift read as
   AI-made — do not bring those back. No scrim over the face. **No 3D in the
-  hero** — HeroArt closes the homepage, in the `home.cta` band.
+  hero.** HeroArt is no longer mounted anywhere (the closing band went calm).
 - **Brand sheet v5** (`brand-source/logo-sheet-v5.webp`, 1405/09, burgundy and
   champagne) replaced v4's emerald: deep burgundy `#6A0D2B` (token `forest`),
   dark burgundy `#2A0611` (`forest-deep`), champagne `#D8B385` (`gold`), cream
@@ -231,6 +231,11 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   any more, so it is never enabled and the scenes' `play*` calls are silent.
 - Keep three.js out of the first-load bundle — import it only from the
   `*-scene.ts` modules and `three/kit.ts`.
+- **Homepage close** (1405/09/17, owner's pick): `CtaCalm` via
+  `<CmsCta section="home.cta" calm />` — on the paper between two hairlines,
+  a centred gold rule, one large line, one sentence, the burgundy button and a
+  text link to /services. No box, no 3D, no glow. about/projects keep the
+  forest `CtaBand`.
 - **Inner pages** open with `PageBand` (forest, grid, one line of lead); closing
   invitation is `CtaBand`. Gold *type* is allowed only on forest.
 - **Logo**: `public/brand/ez-monogram*.webp` are cut by `tools/logo/cut-v5.mjs`;
@@ -285,7 +290,7 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   the photograph. `askAssistant()` (`components/site/chat/events.ts`) still
   opens the chat with a question; the chat's knowledge lists the services.
 - **Experience strip** (1405/09): `Experience` is one slim burgundy band under
-  the services — a small round portrait, one CMS line (`home.experience.line`,
+  the services — a small round portrait (`portrait-square.jpg`, owner's pick), one CMS line (`home.experience.line`,
   `{{years:…}}` keeps the number live), a «درباره من» link. It replaced a full
   section that repeated the header link and the hero photo (owner: too much).
   On a phone the line is hidden: only the portrait and the link. On wide

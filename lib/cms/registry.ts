@@ -307,7 +307,7 @@ export const SECTIONS = {
     defaults: {
       line: '{{years:1380}} سال تجربه در صنعت خودرو؛ مشاوری که هم از *میدان* آمده، هم از *آینده*.',
       button: link('درباره من', '/about'),
-      image: img('/photos/portrait-studio.jpg', 'ابراهیم زرفشان', 997, 1330),
+      image: img('/photos/portrait-square.jpg', 'ابراهیم زرفشان', 620, 620),
     },
   }),
   'home.projects': section({
@@ -408,10 +408,10 @@ export const SECTIONS = {
     label: 'دعوت پایانی',
     fields: CTA_FIELDS,
     defaults: {
-      title: 'برای گفت‌وگو آماده‌ام',
-      text: 'اگر فکر می‌کنید کسب‌وکار شما به نظم بیشتر، سیستم بهتر یا استفاده کاربردی‌تر از هوش مصنوعی نیاز دارد، می‌توانیم گفت‌وگو را شروع کنیم.',
+      title: 'بیایید دربارهٔ کسب‌وکارتان حرف بزنیم',
+      text: 'اگر کسب‌وکارتان به نظم بیشتر، سیستم بهتر یا استفادهٔ کاربردی از هوش مصنوعی نیاز دارد، اولین گفت‌وگو هزینه‌ای ندارد.',
       primary: link('شروع گفت‌وگو', '/contact'),
-      secondary: noLink,
+      secondary: link('خدمات را ببینید', '/services'),
     },
   }),
 
