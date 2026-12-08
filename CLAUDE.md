@@ -206,7 +206,9 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
     only place those product colours live). Progress bars show only where the
     CMS states a number (0 = none): no invented percentages. Phones get the
     picture, title, one overall bar and the link — nothing else.
-    Reworked 1405/09/17: at the Container's width like every other section;
+    Reworked 1405/09/17: the heading on the page.s paper and the product-
+    coloured board a rounded card at the Container.s width, like the services
+    picture (not a full-bleed band);
     the plan (status, name, one line, numbered part rows) on the reading side,
     the screen in a browser frame over a glow of the product's colour with the
     app's phone in front. **Every project carries numbered marks** — on the

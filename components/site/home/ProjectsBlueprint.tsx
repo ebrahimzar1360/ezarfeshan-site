@@ -3,7 +3,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
+import { Icon } from '@/components/ui/Icon'
 import type { Project } from '@/lib/content/projects'
 import type { Shot } from '@/lib/content/project-shots'
 import { faNum } from '@/lib/format'
@@ -24,7 +26,9 @@ const CYCLE_MS = 2800
 
 /**
  * "پروژه‌های در حال توسعه" as a build plan (owner's pick, 1405/09, reworked
- * 1405/09/17 to sit at the page's width and look its part): one tab per
+ * 1405/09/17 to sit at the page's width and look its part — the heading on the
+ * page's own paper, the product-coloured board a rounded card at the
+ * Container's width like the services picture): one tab per
  * project; the chosen one's plan on the reading side — status, name, one
  * line, its parts numbered — and its real screen beside it, in a browser
  * frame (with the app's phone in front when it has one) over a soft glow of
@@ -54,56 +58,61 @@ export function ProjectsBlueprint({ items, copy }: { items: BlueprintItem[]; cop
   }
 
   return (
-    <section className="pb tone-inverse relative overflow-hidden py-16 md:py-24" data-product={current}>
-      {items.map((it, i) => (
-        <div key={it.project.slug} aria-hidden data-product={it.project.slug} className={`pb-ground ${i === active ? 'is-on' : ''}`} />
-      ))}
-      <div aria-hidden className="pb-grid" />
-
-      <Container className="relative">
-        <header className="flex flex-wrap items-end justify-between gap-5" data-reveal>
+    <section className="py-16 md:py-24">
+      <Container>
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-5 md:mb-10" data-reveal>
           <div>
-            {copy.kicker && <p className="pb-accent text-300 font-bold">{copy.kicker}</p>}
-            <h2 className="mt-2 text-700 font-extrabold md:text-800">{copy.title}</h2>
-            <span aria-hidden className="pb-rule mt-5 block h-1 w-14 rounded-full" />
+            <h2 className="text-700 font-extrabold md:text-800">{copy.title}</h2>
+            <span aria-hidden className="mt-5 block h-1 w-14 rounded-full bg-gold" />
+            {copy.kicker && <p className="mt-6 text-400 text-text-muted">{copy.kicker}</p>}
           </div>
           {copy.button.label && (
-            <Link href={copy.button.href} className="pb-ghost hidden md:inline-flex">
+            <Button href={copy.button.href} variant="outline">
               {copy.button.label}
-              <span aria-hidden>←</span>
-            </Link>
+              <Icon name="arrow" />
+            </Button>
           )}
         </header>
 
-        <div role="tablist" aria-label={copy.title} className="pb-tabs" onKeyDown={onKey}>
+        {/* the product-coloured board, at the page's width like every other section */}
+        <div className="pb tone-inverse relative overflow-hidden rounded-[1.75rem] px-5 py-7 md:px-10 md:py-10" data-product={current}>
           {items.map((it, i) => (
-            <button
-              key={it.project.slug}
-              id={`${id}-tab-${i}`}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-controls={`${id}-panel-${i}`}
-              tabIndex={i === active ? 0 : -1}
-              className="pb-tab"
-              onClick={() => setActive(i)}
-            >
-              {shortName(it.project.title)}
-            </button>
+            <div key={it.project.slug} aria-hidden data-product={it.project.slug} className={`pb-ground ${i === active ? 'is-on' : ''}`} />
           ))}
-        </div>
+          <div aria-hidden className="pb-grid" />
 
-        <div className="grid">
-          {items.map((it, i) => (
-            <Panel
-              key={it.project.slug}
-              item={it}
-              copy={copy}
-              on={i === active}
-              id={`${id}-panel-${i}`}
-              labelledBy={`${id}-tab-${i}`}
-            />
-          ))}
+          <div className="relative">
+            <div role="tablist" aria-label={copy.title} className="pb-tabs" onKeyDown={onKey}>
+              {items.map((it, i) => (
+                <button
+                  key={it.project.slug}
+                  id={`${id}-tab-${i}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === active}
+                  aria-controls={`${id}-panel-${i}`}
+                  tabIndex={i === active ? 0 : -1}
+                  className="pb-tab"
+                  onClick={() => setActive(i)}
+                >
+                  {shortName(it.project.title)}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid">
+              {items.map((it, i) => (
+                <Panel
+                  key={it.project.slug}
+                  item={it}
+                  copy={copy}
+                  on={i === active}
+                  id={`${id}-panel-${i}`}
+                  labelledBy={`${id}-tab-${i}`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </Container>
     </section>
