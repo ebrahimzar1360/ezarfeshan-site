@@ -12,7 +12,8 @@ import { faNum, formatDate } from '@/lib/format'
  * "یادداشت‌ها و تجربه‌ها" on the homepage as a management-magazine front page
  * (owner's pick, 1405/09/17): the newest piece large on the reading side —
  * its cover, topic, title, excerpt and date — and the next ones as a clean
- * list beside it, no pictures. It replaced three equal cards with glossy 3D
+ * list beside it, no pictures (a lone second piece gets a smaller cover
+ * card instead, so the column is not left empty). It replaced three equal cards with glossy 3D
  * topic renders, which read as generated.
  *
  * The featured cover is the article's own cover image (uploaded in the admin's
@@ -53,7 +54,13 @@ export async function ArticlesPreview({ articles }: { articles: ArticleCardData[
                 <Icon name="arrow" />
               </Button>
             )}
-            {rest.length > 0 && (
+            {/* a single next piece would leave a near-empty list: it gets its own cover instead */}
+            {rest.length === 1 && (
+              <div className="max-md:hidden">
+                <Featured article={rest[0]!} compact />
+              </div>
+            )}
+            {rest.length > 1 && (
               <ol className="border-t-[1.5px] border-text max-md:hidden" data-reveal>
                 {rest.map((a) => (
                   <li key={a.slug} className="border-b border-border">
@@ -78,18 +85,18 @@ export async function ArticlesPreview({ articles }: { articles: ArticleCardData[
   )
 }
 
-function Featured({ article: a }: { article: ArticleCardData }) {
+function Featured({ article: a, compact = false }: { article: ArticleCardData; compact?: boolean }) {
   const topic = a.topics[0]
   return (
     <article data-reveal>
       <Link href={`/articles/${a.slug}`} className="group flex flex-col gap-4 no-underline">
-        <div className="relative aspect-[3/2] overflow-hidden rounded-[1.4rem] shadow-[0_24px_48px_-28px_var(--ink-30)]">
+        <div className={`relative ${compact ? 'aspect-[16/10]' : 'aspect-[3/2]'} overflow-hidden rounded-[1.4rem] shadow-[0_24px_48px_-28px_var(--ink-30)]`}>
           {a.coverImage ? (
             <Image
               src={a.coverImage}
               alt={coverAlt(a)}
               fill
-              sizes="(min-width: 1024px) 40rem, 92vw"
+              sizes={compact ? '(min-width: 1024px) 30rem, 92vw' : '(min-width: 1024px) 40rem, 92vw'}
               className="object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.03]"
             />
           ) : (
@@ -106,7 +113,7 @@ function Featured({ article: a }: { article: ArticleCardData }) {
           )}
         </div>
         {topic && <span className="mt-1 hidden text-200 font-extrabold text-link md:block">{topic.name}</span>}
-        <h3 className="text-500 font-extrabold leading-snug text-text transition-colors group-hover:text-link md:text-700">{a.title}</h3>
+        <h3 className={`text-500 font-extrabold leading-snug text-text transition-colors group-hover:text-link ${compact ? 'md:text-600' : 'md:text-700'}`}>{a.title}</h3>
         {a.excerpt && <p className="hidden line-clamp-3 text-400 leading-loose text-text-muted md:block">{a.excerpt}</p>}
         <Meta article={a} className="hidden md:flex" />
       </Link>
