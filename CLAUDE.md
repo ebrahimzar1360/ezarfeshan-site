@@ -314,6 +314,13 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   the CMS list, stored as a `Lead` with `source: 'services'` and the service
   title. Every lead has a `source` (services | consult | contact);
   `/admin/leads` is the one inbox, with a tab per source.
+- **About masthead** (1405/09/17, owner's pick after rejecting 3D pies,
+  orbits and pillars as childish): light, no PageBand — the title, a gold
+  rule, a plain bar chart (one bar per `about.path` milestone, its length
+  `yearsSince(year)` as a share of the longest; `.ab-bar` grows on reveal),
+  and the desk portrait (`about.band.portrait`, the homepage hero photo) in a
+  rounded frame with a burgundy «۲۵+ سال تجربه» badge. The three figure
+  cards (`about.figures`) are no longer rendered: the chart says the same.
 - Biography copy (CMS sections `about.*`) feeds /about, the JSON-LD *and* the
   chatbot — change it once, in the admin.
 

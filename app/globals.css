@@ -900,12 +900,23 @@ samp {
     stroke-dashoffset: 0;
   }
 
+  /* About masthead: the bars grow from the start side to their length once
+     the chart is revealed (--w on the row, --d staggers them). */
+  html.js .ab-bar {
+    inline-size: 0;
+    transition: inline-size 1300ms var(--ease-brand);
+    transition-delay: calc(var(--d, 0) * 140ms + 250ms);
+  }
+  .ab-bar,
+  html.js [data-shown] .ab-bar { inline-size: var(--w, 100%); }
+
 }
 
 /* motion off: everything lands in its finished place at once. */
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal] { opacity: 1; transform: none; }
   html.js .draw path, html.js .draw line, html.js .draw polyline { stroke-dashoffset: 0; }
+  html.js .ab-bar { inline-size: var(--w, 100%); transition: none; }
 }
 
 @layer components {

@@ -433,15 +433,18 @@ export const SECTIONS = {
     key: 'about.band',
     group: 'about',
     label: 'سرصفحه',
+    description: 'نمودار زیر تیتر از ایستگاه‌های «مسیر حرفه‌ای» ساخته می‌شود؛ طول هر نوار از سال شروع تا امروز است.',
     fields: [
       { type: 'text', name: 'title', label: 'تیتر', required: true, max: 160, hint: INLINE_HINT },
-      { type: 'textarea', name: 'lead', label: 'متن زیر تیتر', max: 600, rows: 4, hint: INLINE_HINT },
       { type: 'image', name: 'portrait', label: 'عکس' },
+      { type: 'text', name: 'badgeLabel', label: 'برچسب کنار عدد روی عکس', max: 40 },
+      { type: 'text', name: 'chartNote', label: 'یادداشت زیر نمودار', max: 120 },
     ],
     defaults: {
       title: 'مشاوری که هم از *میدان* آمده، هم از *آینده*',
-      lead: '{{years:1380}} سال تجربه در صنعت خودرو،\n{{years:1390}} سال مدیریت نمایندگی،\nو امروز تمرکز بر سیستم‌سازی و هوش مصنوعی برای کسب‌وکارهای واقعی.',
-      portrait: img('/photos/portrait-studio.jpg', 'ابراهیم زرفشان', 997, 1330),
+      portrait: img('/site-images/home-hero-portrait.webp', 'ابراهیم زرفشان پشت میز کارش', 1100, 1465),
+      badgeLabel: 'سال تجربه',
+      chartNote: 'هر نوار: از سال شروع آن کار تا امروز',
     },
   }),
   'about.figures': section({

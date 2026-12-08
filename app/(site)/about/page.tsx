@@ -4,10 +4,8 @@ import type { CSSProperties } from 'react'
 import { CmsCta } from '@/components/cms/CmsCta'
 import { CmsImage } from '@/components/cms/CmsImage'
 import { Inline } from '@/components/cms/Inline'
-import { PageBand } from '@/components/site/PageBand'
 import { FieldExample } from '@/components/site/home/FieldExample'
 import { Container } from '@/components/ui/Container'
-import { Icon, type IconName } from '@/components/ui/Icon'
 import { getSection } from '@/lib/cms/content'
 import { cmsMetadata } from '@/lib/cms/metadata'
 import { fa, yearsSince } from '@/lib/content/bio'
@@ -42,19 +40,25 @@ function Chess() {
  * start year so it cannot go stale. No outcome claims — no revenue, no client
  * counts, no percentages — because none were supplied.
  *
- * Order, as briefed: masthead with portrait → figures → the turning point →
+ * Order: a light masthead (title, a bar chart of the road, the desk portrait) →
+ * the workplace photo → the turning point →
  * the road → today's roles → learning → one real example → invitation. All
  * copy is the CMS's (about.*); the chatbot reads the same sections.
  */
 export default async function AboutPage() {
-  const [band, figuresS, turning, path, roles, learning] = await Promise.all([
+  const [band, turning, path, roles, learning] = await Promise.all([
     getSection('about.band'),
-    getSection('about.figures'),
     getSection('about.turning'),
     getSection('about.path'),
     getSection('about.roles'),
     getSection('about.learning'),
   ])
+
+  // The masthead chart: one bar per milestone, from its start year to today,
+  // as a share of the longest. Computed, so it grows by itself at Nowruz.
+  const spans = path.milestones.map((m, i) => ({ key: `${m.year}-${i}`, title: m.title, years: yearsSince(m.year) }))
+  const longest = Math.max(0, ...spans.map((b) => b.years))
+  const bars = longest > 0 ? spans.map((b) => ({ ...b, share: Math.max(4, (b.years / longest) * 100) })) : []
 
   const stops = [
     ...path.milestones.map((m, i) => ({ key: `${m.year}-${i}`, when: fa(m.year), title: m.title, body: m.body, now: false })),
@@ -65,52 +69,63 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageBand
-        title={<Inline text={band.title} accentClass="text-gold-light" />}
-        lead={band.lead ? <Inline text={band.lead} accentClass="text-gold-light" /> : undefined}
-        aside={
-          band.portrait.src ? (
-            <div className="relative mx-auto w-full max-w-xs self-end md:max-w-sm">
-              <CmsImage
-                image={band.portrait}
-                sizes="(min-width: 768px) 24rem, 80vw"
-                priority
-                className="aspect-[4/4.6] w-full rounded-t-3xl object-cover object-top"
-              />
-            </div>
-          ) : undefined
-        }
-      />
+      <section className="pb-14 pt-8 md:pb-20 md:pt-14">
+        <Container className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-20">
+          <div>
+            <h1 className="text-700 font-extrabold leading-[1.5] md:text-800">
+              <Inline text={band.title} accentClass="text-forest" />
+            </h1>
+            <span aria-hidden className="mt-6 block h-1 w-14 rounded-full bg-gold" />
 
-      {figuresS.items.length > 0 && (
-        <section className="py-10 md:py-14">
-          <Container>
-            <dl className="grid gap-4 sm:grid-cols-3 sm:gap-6">
-              {figuresS.items.map((f, i) => (
-                <div
-                  key={`${f.label}-${i}`}
-                  data-reveal
-                  style={{ '--d': i } as CSSProperties}
-                  className="card-v3 flex items-center gap-5 px-6 py-6"
-                >
-                  <span aria-hidden className="grid size-14 flex-none place-items-center rounded-xl bg-gold/20 text-700 text-forest">
-                    <Icon name={f.icon as IconName} />
-                  </span>
-                  <div>
-                    <dd className="text-800 font-black leading-none text-forest">
-                      {fa(yearsSince(f.startYear))} <span className="text-400 font-bold">سال</span>
-                    </dd>
-                    <dt className="mt-2 text-300 text-text-muted">{f.label}</dt>
-                  </div>
-                </div>
-              ))}
-            </dl>
-          </Container>
-        </section>
-      )}
+            {bars.length > 0 && (
+              <figure className="mt-9 md:mt-11" data-reveal>
+                <ul className="grid gap-5">
+                  {bars.map((b, i) => (
+                    <li
+                      key={b.key}
+                      style={{ '--d': i, '--w': `${b.share}%` } as CSSProperties}
+                      className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2 md:grid-cols-[13rem_minmax(0,1fr)_4.5rem] md:items-center"
+                    >
+                      <span className="text-300 font-bold md:text-400">{b.title}</span>
+                      <span className="order-last col-span-2 h-2.5 overflow-hidden rounded-full bg-border md:order-none md:col-span-1 md:h-3">
+                        <span className="ab-bar block h-full rounded-full bg-forest" />
+                      </span>
+                      <span className="text-400 font-black text-forest md:text-500">
+                        {fa(b.years)} <span className="text-200 font-bold text-text-muted">سال</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {band.chartNote && (
+                  <figcaption className="mt-5 text-200 text-text-muted">{band.chartNote}</figcaption>
+                )}
+              </figure>
+            )}
+          </div>
+
+          {band.portrait.src && (
+            <div className="relative order-first mx-auto w-full max-w-[18rem] md:order-none md:max-w-none" data-reveal>
+              <div className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_var(--ink-30)]">
+                <CmsImage
+                  image={band.portrait}
+                  sizes="(min-width: 768px) 24rem, 18rem"
+                  priority
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+              </div>
+              {longest > 0 && (
+                <p className="tone-inverse absolute -bottom-5 -start-4 rounded-2xl bg-forest px-5 py-3 shadow-[0_20px_40px_-20px_var(--ink-30)] md:-start-8 md:bottom-10">
+                  <span className="block text-600 font-black leading-none text-gold-light">{fa(longest)}+</span>
+                  {band.badgeLabel && <span className="mt-1 block text-200 text-text-muted">{band.badgeLabel}</span>}
+                </p>
+              )}
+            </div>
+          )}
+        </Container>
+      </section>
 
       {/* the setting of the work, not a picture of the owner: his own portrait stays in the masthead */}
-      <figure className={figuresS.items.length > 0 ? 'pb-14 md:pb-20' : 'py-14 md:py-20'} data-reveal>
+      <figure className="pb-14 md:pb-20" data-reveal>
         <Container>
           <div className="relative overflow-hidden rounded-2xl shadow-[0_24px_48px_-24px_var(--ink-30)]">
             <Image
