@@ -204,7 +204,9 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
             aria-label={labels.ai}
             title={labels.ai}
           >
-            <span aria-hidden>AI</span>
+            {/* the same band of light as the lid's, a beat later */}
+            <span aria-hidden className="sm-sheen sm-sheen-ai" />
+            <span aria-hidden className="relative">AI</span>
           </button>
 
           {mapped.map((s, i) => {

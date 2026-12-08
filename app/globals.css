@@ -1346,6 +1346,8 @@ samp {
     transition: opacity 200ms;
   }
   .sm-ai-chip:hover::after, .sm-ai-chip:focus-visible::after { opacity: 1; }
+  .sm-sheen-ai { inset: 0; border-radius: 6%; }
+  .sm-sheen-ai::before { animation-delay: 3.2s; }
   .sm-ai-chip:focus-visible { outline: none; }
   @keyframes sm-ai {
     0%, 100% { opacity: 0.9; }
