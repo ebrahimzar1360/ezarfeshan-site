@@ -63,7 +63,7 @@ export function projectShots(slug: string): readonly Shot[] {
  */
 export const PROJECT_PINS: Readonly<Record<string, readonly (readonly [x: number, y: number])[]>> = {
   tama: [
-    [2.5, 27], // the bays' timeline
+    [32, 27.5], // the bays' timeline (clear of the phone standing in front)
     [42.5, 15.5], // today's figures
     [55.5, 71], // one car's file
     [84.5, 87], // customer app and SMS
@@ -74,7 +74,23 @@ export const PROJECT_PINS: Readonly<Record<string, readonly (readonly [x: number
     [29, 69], // budget against actual
     [2.5, 69], // variance alerts
   ],
+  'performance-evaluation': [
+    [61, 5.5], // the scorecard
+    [81.5, 25], // the season's results, in the side menu
+    [2.5, 74], // the personal charts
+  ],
+  'organizational-intelligence': [
+    [2.5, 45.5], // the Gantt
+    [28.5, 28.5], // the projects filter
+    [81.5, 42.7], // the calendar, in the side menu
+  ],
 }
+
+/**
+ * A phone-only app has no desktop shot: its marks sit on its phones instead,
+ * one per phone in the order of its shots (mark ۱ on the first phone).
+ */
+export const PHONE_PINNED: ReadonlySet<string> = new Set(['gam'])
 
 export function projectPins(slug: string) {
   return PROJECT_PINS[slug] ?? []

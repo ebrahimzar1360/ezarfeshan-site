@@ -2,7 +2,8 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
-import { PROJECT_SHOTS } from './project-shots'
+import { SECTIONS } from '../cms/registry'
+import { PHONE_PINNED, PROJECT_PINS, PROJECT_SHOTS } from './project-shots'
 
 describe('project screenshots', () => {
   const all = Object.values(PROJECT_SHOTS).flat()
@@ -14,5 +15,24 @@ describe('project screenshots', () => {
     expect(meta.format).toBe('webp')
     expect([meta.width, meta.height]).toEqual([s.width, s.height])
     expect(s.alt.length).toBeGreaterThan(10)
+  })
+})
+
+describe('project guide marks', () => {
+  // every part listed beside a project's picture has its number on the picture
+  const modules = (SECTIONS['projects.modules'].defaults as { items: { slug: string }[] }).items
+  const slugs = [...new Set(modules.map((m) => m.slug))]
+  it.each(slugs)('%s has one mark per listed part', (slug) => {
+    const count = modules.filter((m) => m.slug === slug).length
+    const marks = PHONE_PINNED.has(slug)
+      ? (PROJECT_SHOTS[slug] ?? []).filter((s) => s.device === 'phone').length
+      : (PROJECT_PINS[slug] ?? []).length
+    expect(marks).toBeGreaterThanOrEqual(count)
+    for (const [x, y] of PROJECT_PINS[slug] ?? []) {
+      expect(x).toBeGreaterThanOrEqual(0)
+      expect(x).toBeLessThanOrEqual(100)
+      expect(y).toBeGreaterThanOrEqual(0)
+      expect(y).toBeLessThanOrEqual(100)
+    }
   })
 })

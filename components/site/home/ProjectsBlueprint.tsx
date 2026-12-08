@@ -2,31 +2,41 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useId, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { Container } from '@/components/ui/Container'
 import type { Project } from '@/lib/content/projects'
+import type { Shot } from '@/lib/content/project-shots'
 import { faNum } from '@/lib/format'
 
 export type BlueprintItem = {
   project: Project
   /** numbered marks on the first desktop shot, physical % of the picture */
   pins: readonly (readonly [number, number])[]
+  /** a phone-only app: its marks sit one per phone instead */
+  phonePinned: boolean
   /** where «جزئیات پروژه» goes */
   href: string
 }
 
 type Copy = { kicker: string; title: string; button: { label: string; href: string }; progressLabel: string; detailsLabel: string }
 
+const CYCLE_MS = 2800
+
 /**
- * "پروژه‌های در حال توسعه" as a build plan (owner's pick, 1405/09): one tab
- * per project, and the chosen one's real screen beside the parts being built,
- * numbered on the screen and in the list. Each project paints the section in
- * its own product's colours (`[data-product]` in globals.css § BLUEPRINT); a
- * project without a palette keeps the brand's burgundy.
+ * "پروژه‌های در حال توسعه" as a build plan (owner's pick, 1405/09, reworked
+ * 1405/09/17 to sit at the page's width and look its part): one tab per
+ * project; the chosen one's plan on the reading side — status, name, one
+ * line, its parts numbered — and its real screen beside it, in a browser
+ * frame (with the app's phone in front when it has one) over a soft glow of
+ * the product's own colour. Every project carries the same numbered marks on
+ * its picture: on the desktop shot (project-shots PROJECT_PINS), or one per
+ * phone for a phone-only app.
  *
- * Progress bars show only where the CMS states a number (projects.modules); a
- * module with 0 is listed without one. Phones get the essentials only: the
- * picture (the app's phone screen when there is one), the title and one
- * overall bar.
+ * The parts take turns lighting until the visitor points at one; pointing at
+ * a part lights its mark and the other way round. Each project paints the
+ * section in its product's colours (`[data-product]`, § BLUEPRINT). Progress
+ * bars show only where the CMS states a number (projects.modules). Phones get
+ * the essentials: picture, status, name and one overall bar.
  */
 export function ProjectsBlueprint({ items, copy }: { items: BlueprintItem[]; copy: Copy }) {
   const [active, setActive] = useState(0)
@@ -50,15 +60,17 @@ export function ProjectsBlueprint({ items, copy }: { items: BlueprintItem[]; cop
       ))}
       <div aria-hidden className="pb-grid" />
 
-      <div className="relative mx-auto w-full max-w-[78rem] px-5 md:px-8">
+      <Container className="relative">
         <header className="flex flex-wrap items-end justify-between gap-5" data-reveal>
           <div>
-            {copy.kicker && <p className="pb-accent hidden text-300 font-bold md:block">{copy.kicker}</p>}
-            <h2 className="text-700 font-extrabold md:mt-2 md:text-800">{copy.title}</h2>
+            {copy.kicker && <p className="pb-accent text-300 font-bold">{copy.kicker}</p>}
+            <h2 className="mt-2 text-700 font-extrabold md:text-800">{copy.title}</h2>
+            <span aria-hidden className="pb-rule mt-5 block h-1 w-14 rounded-full" />
           </div>
           {copy.button.label && (
-            <Link href={copy.button.href} className="pb-accent hidden text-300 font-bold md:inline">
-              {copy.button.label} ←
+            <Link href={copy.button.href} className="pb-ghost hidden md:inline-flex">
+              {copy.button.label}
+              <span aria-hidden>←</span>
             </Link>
           )}
         </header>
@@ -93,86 +105,73 @@ export function ProjectsBlueprint({ items, copy }: { items: BlueprintItem[]; cop
             />
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }
 
 function Panel({ item, copy, on, id, labelledBy }: { item: BlueprintItem; copy: Copy; on: boolean; id: string; labelledBy: string }) {
-  const { project: p, pins, href } = item
+  const { project: p, pins, phonePinned, href } = item
   const desktop = p.shots.find((s) => s.device === 'desktop')
   const phones = p.shots.filter((s) => s.device === 'phone')
   const stated = p.modules.filter((m) => m.progress > 0)
   const overall = stated.length ? Math.round(stated.reduce((a, m) => a + m.progress, 0) / stated.length) : 0
+  const marks = phonePinned ? Math.min(phones.length, p.modules.length) : Math.min(pins.length, p.modules.length)
+
+  // the part being pointed at; until the visitor points, the parts take turns
+  const [lit, setLit] = useState(0)
+  const [held, setHeld] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!on || held || marks < 2) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const root = rootRef.current
+    let visible = false
+    const io = new IntersectionObserver(([e]) => (visible = !!e?.isIntersecting), { threshold: 0.3 })
+    if (root) io.observe(root)
+    const t = setInterval(() => visible && !document.hidden && setLit((n) => (n + 1) % marks), CYCLE_MS)
+    return () => {
+      clearInterval(t)
+      io.disconnect()
+    }
+  }, [on, held, marks])
+  useEffect(() => {
+    if (!on) {
+      setLit(0)
+      setHeld(false)
+    }
+  }, [on])
+  const point = (n: number) => {
+    setHeld(true)
+    setLit(n)
+  }
 
   return (
     <div
+      ref={rootRef}
       id={id}
       role="tabpanel"
       aria-labelledby={labelledBy}
       aria-hidden={!on}
       inert={!on}
-      className={`pj-poster [grid-area:1/1] mt-7 grid items-center gap-6 md:mt-11 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16 ${on ? 'is-on' : 'max-md:hidden'}`}
+      className={`pj-poster [grid-area:1/1] mt-8 grid items-center gap-8 md:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-14 ${on ? 'is-on' : 'max-md:hidden'}`}
     >
-      {/* the picture */}
-      <div className="relative">
-        {desktop ? (
-          <>
-            <div className={`relative ${phones[0] ? 'hidden md:block' : ''}`}>
-              <Image
-                src={desktop.src}
-                alt={desktop.alt}
-                width={desktop.width}
-                height={desktop.height}
-                sizes="(min-width: 1024px) 46rem, 92vw"
-                className="pb-shot"
-              />
-              {pins.slice(0, p.modules.length).map(([x, y], n) => (
-                <span key={n} aria-hidden className="pb-pin hidden md:grid" style={{ left: `${x}%`, top: `${y}%` } as CSSProperties}>
-                  {faNum(n + 1)}
-                </span>
-              ))}
-            </div>
-            {phones[0] && (
-              <Image
-                src={phones[0].src}
-                alt={phones[0].alt}
-                width={phones[0].width}
-                height={phones[0].height}
-                sizes="62vw"
-                className="pb-phone mx-auto w-[62%] md:hidden"
-              />
-            )}
-          </>
-        ) : phones.length > 0 ? (
-          <div className="flex items-start justify-center gap-4 md:gap-6">
-            {phones.slice(0, 3).map((s, n) => (
-              <Image
-                key={s.src}
-                src={s.src}
-                alt={s.alt}
-                width={s.width}
-                height={s.height}
-                sizes="(min-width: 1024px) 14rem, 46vw"
-                className={`pb-phone w-[46%] md:w-[30%] ${n === 1 ? 'md:mt-10' : ''} ${n === 2 ? 'hidden md:block' : ''}`}
-              />
-            ))}
-          </div>
-        ) : p.image ? (
-          <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(min-width: 1024px) 46rem, 92vw" className="pb-shot" />
-        ) : null}
-      </div>
-
-      {/* the plan */}
-      <div>
+      {/* the plan, on the reading side */}
+      <div className="order-2 lg:order-1">
         {p.status && <p className="pb-status">{p.status}</p>}
-        <h3 className="mt-2 text-500 font-extrabold leading-snug md:mt-3 md:text-600">{p.title}</h3>
-        {p.text && <p className="mt-2 hidden text-300 leading-loose text-text-muted md:block">{p.text}</p>}
+        <h3 className="mt-4 text-600 font-extrabold leading-snug md:text-700">{p.title}</h3>
+        {p.text && <p className="mt-3 hidden text-400 leading-loose text-text-muted md:block">{p.text}</p>}
 
         {p.modules.length > 0 && (
-          <ol className="mt-6 hidden md:block">
+          <ol className="mt-7 hidden gap-2 md:grid" onPointerLeave={() => setHeld(false)}>
             {p.modules.map((m, n) => (
-              <li key={n} className="pb-mod">
+              <li
+                key={n}
+                className={`pb-mod ${n === lit && n < marks ? 'is-lit' : ''}`}
+                onPointerEnter={() => point(n)}
+                onFocus={() => point(n)}
+                tabIndex={n < marks ? 0 : -1}
+              >
                 <i aria-hidden>{faNum(n + 1)}</i>
                 <span>{m.label}</span>
                 {m.progress > 0 && (
@@ -199,12 +198,78 @@ function Panel({ item, copy, on, id, labelledBy }: { item: BlueprintItem; copy: 
         )}
 
         {copy.detailsLabel && (
-          <Link href={href} className="pb-accent mt-4 inline-block text-300 font-bold md:mt-6">
-            {copy.detailsLabel} ←
+          <Link href={href} className="pb-cta mt-6 md:mt-8">
+            {copy.detailsLabel}
+            <span aria-hidden>←</span>
           </Link>
         )}
       </div>
+
+      {/* the picture */}
+      <div className="pb-stage order-1 lg:order-2">
+        <span aria-hidden className="pb-glow" />
+        {desktop ? (
+          <>
+            {/* wide screens: the browser window, the app's phone in front of its end */}
+            <div className={`relative ${phones[0] ? 'hidden md:block md:pb-[9%]' : ''}`}>
+              <div className={phones[0] ? 'md:w-[86%]' : ''}>
+                <figure className="pb-window">
+                  <div aria-hidden className="pb-window-bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span />
+                  </div>
+                  <div className="relative">
+                    <Image
+                      src={desktop.src}
+                      alt={desktop.alt}
+                      width={desktop.width}
+                      height={desktop.height}
+                      sizes="(min-width: 1024px) 42rem, 92vw"
+                      className="block h-auto w-full"
+                    />
+                    {pins.slice(0, marks).map(([x, y], n) => (
+                      <Pin key={n} n={n} lit={n === lit} onPoint={point} style={{ left: `${x}%`, top: `${y}%` }} />
+                    ))}
+                  </div>
+                </figure>
+              </div>
+              {phones[0] && <Phone shot={phones[0]} className="pb-phone-front hidden md:block" sizes="10rem" />}
+            </div>
+            {/* phones: the app's own phone screen */}
+            {phones[0] && <Phone shot={phones[0]} className="mx-auto w-[46%] md:hidden" sizes="46vw" />}
+          </>
+        ) : phones.length > 0 ? (
+          <div className="relative flex items-start justify-center gap-4 md:gap-6">
+            {phones.slice(0, 3).map((s, n) => (
+              <div key={s.src} className={`relative w-[46%] md:w-[30%] ${n === 1 ? 'md:mt-12' : ''} ${n === 2 ? 'hidden md:block' : ''}`}>
+                <Phone shot={s} sizes="(min-width: 1024px) 13rem, 46vw" />
+                {phonePinned && n < marks && <Pin n={n} lit={n === lit} onPoint={point} style={{ left: '50%', top: '-0.9rem' }} />}
+              </div>
+            ))}
+          </div>
+        ) : p.image ? (
+          <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(min-width: 1024px) 42rem, 92vw" className="pb-window" />
+        ) : null}
+      </div>
     </div>
+  )
+}
+
+function Pin({ n, lit, onPoint, style }: { n: number; lit: boolean; onPoint: (n: number) => void; style: CSSProperties }) {
+  return (
+    <span aria-hidden className={`pb-pin hidden md:grid ${lit ? 'is-lit' : ''}`} style={style} onPointerEnter={() => onPoint(n)}>
+      {faNum(n + 1)}
+    </span>
+  )
+}
+
+function Phone({ shot, className = '', sizes }: { shot: Shot; className?: string; sizes: string }) {
+  return (
+    <figure className={`pb-phone ${className}`}>
+      <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} className="block h-auto w-full" />
+    </figure>
   )
 }
 

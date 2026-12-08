@@ -1,5 +1,5 @@
 import { getSection } from '@/lib/cms/content'
-import { projectPins } from '@/lib/content/project-shots'
+import { PHONE_PINNED, projectPins } from '@/lib/content/project-shots'
 import { getProjects } from '@/lib/content/projects'
 import { ProjectsBlueprint } from './ProjectsBlueprint'
 
@@ -16,7 +16,12 @@ export async function ProjectsPreview() {
   return (
     <ProjectsBlueprint
       copy={{ kicker: s.kicker, title: s.title, button: s.button, progressLabel: s.progressLabel, detailsLabel: s.detailsLabel }}
-      items={shown.map((p) => ({ project: p, pins: projectPins(p.slug), href: p.link?.href ?? `/projects#${p.slug}` }))}
+      items={shown.map((p) => ({
+        project: p,
+        pins: projectPins(p.slug),
+        phonePinned: PHONE_PINNED.has(p.slug),
+        href: p.link?.href ?? `/projects#${p.slug}`,
+      }))}
     />
   )
 }
