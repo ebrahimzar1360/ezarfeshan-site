@@ -18,8 +18,8 @@ import { faNum, formatDate } from '@/lib/format'
  * The featured cover is the article's own cover image (uploaded in the admin's
  * article editor); without one it is a typographic cover — the title in large
  * type on the burgundy band. With nothing published it shows a quiet empty
- * card rather than filler. Phones get the essentials only: the featured
- * picture and title, then two titles (owner: too much text on a phone).
+ * card rather than filler. Phones get the newest piece only — its picture and
+ * title — and one button to the articles page (owner: too much on a phone).
  * Copy: CMS home.articles (`count` = featured + list).
  */
 export async function ArticlesPreview({ articles }: { articles: ArticleCardData[] }) {
@@ -36,7 +36,7 @@ export async function ArticlesPreview({ articles }: { articles: ArticleCardData[
             {s.lead && <p className="mt-5 hidden max-w-[34rem] text-400 leading-normal text-text-muted md:block">{s.lead}</p>}
           </div>
           {s.button.label && (
-            <Button href={s.button.href} variant="outline">
+            <Button href={s.button.href} variant="outline" className="max-md:hidden">
               {s.button.label}
               <Icon name="arrow" />
             </Button>
@@ -46,10 +46,17 @@ export async function ArticlesPreview({ articles }: { articles: ArticleCardData[
         {featured ? (
           <div className="grid gap-6 md:gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             <Featured article={featured} />
+            {/* phones: the newest piece only, then the way to the rest */}
+            {s.moreLabel && s.button.href && (
+              <Button href={s.button.href} variant="brand" size="lg" className="w-full md:hidden">
+                {s.moreLabel}
+                <Icon name="arrow" />
+              </Button>
+            )}
             {rest.length > 0 && (
-              <ol className="border-t-[1.5px] border-text" data-reveal>
-                {rest.map((a, i) => (
-                  <li key={a.slug} className={`border-b border-border ${i >= 2 ? 'max-md:hidden' : ''}`}>
+              <ol className="border-t-[1.5px] border-text max-md:hidden" data-reveal>
+                {rest.map((a) => (
+                  <li key={a.slug} className="border-b border-border">
                     <Link href={`/articles/${a.slug}`} className="group flex flex-col gap-2 py-4 no-underline md:py-6">
                       {a.topics[0] && <span className="hidden text-200 font-extrabold text-link md:block">{a.topics[0].name}</span>}
                       <h3 className="text-400 font-extrabold leading-snug text-text transition-colors group-hover:text-link md:text-500">{a.title}</h3>
