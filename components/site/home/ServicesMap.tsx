@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { askAssistant } from '@/components/site/chat/events'
 import { Icon } from '@/components/ui/Icon'
 
 export type MapService = {
@@ -12,7 +13,7 @@ export type MapService = {
   button: string
 }
 
-type Labels = { close: string }
+type Labels = { close: string; ai: string }
 
 /**
  * The services picture's own pixel space (services-chip.webp, 1586×992): each
@@ -30,6 +31,8 @@ const ROUTES: { pad: [number, number]; path: string }[] = [
 ]
 // the chip's gold lid (inside its bevel, so the sheen stays on the metal)
 const LID = { x: 548, y: 230, w: 480, h: 434 }
+// the small black IC left of the chip, which carries a glowing "AI" (owner)
+const AI_CHIP = { x: 140, y: 338, w: 97, h: 77 }
 const CYCLE_MS = 3200
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`
@@ -191,6 +194,18 @@ export function ServicesMap({ services, labels }: { services: MapService[]; labe
             className="sm-sheen"
             style={{ left: pct(LID.x, VB.w), top: pct(LID.y, VB.h), width: pct(LID.w, VB.w), height: pct(LID.h, VB.h) }}
           />
+
+          {/* "AI" glows on the small black IC; pressing it opens the assistant */}
+          <button
+            type="button"
+            onClick={() => askAssistant()}
+            className="sm-ai-chip"
+            style={{ left: pct(AI_CHIP.x, VB.w), top: pct(AI_CHIP.y, VB.h), width: pct(AI_CHIP.w, VB.w), height: pct(AI_CHIP.h, VB.h) }}
+            aria-label={labels.ai}
+            title={labels.ai}
+          >
+            <span aria-hidden>AI</span>
+          </button>
 
           {mapped.map((s, i) => {
             const [px, py] = ROUTES[i]!.pad

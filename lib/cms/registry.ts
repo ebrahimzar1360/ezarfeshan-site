@@ -342,6 +342,7 @@ export const SECTIONS = {
       { type: 'textarea', name: 'text', label: 'متن کوتاه', max: 300, rows: 2 },
       { type: 'link', name: 'button', label: 'دکمهٔ همهٔ خدمات', optional: true },
       { type: 'text', name: 'closeLabel', label: 'دکمهٔ بستن کارت', required: true, max: 20 },
+      { type: 'text', name: 'aiLabel', label: 'راهنمای تراشهٔ AI (باز کردن دستیار)', required: true, max: 60 },
       { type: 'boolean', name: 'hidden', label: 'این بخش پنهان باشد' },
     ],
     defaults: {
@@ -349,6 +350,7 @@ export const SECTIONS = {
       text: 'چهار مسیر، همه از یک نقطه شروع می‌شوند؛ ترتیبی در کار نیست.',
       button: link('همهٔ خدمات', '/services'),
       closeLabel: 'بستن',
+      aiLabel: 'از دستیار هوشمند بپرسید',
       hidden: false,
     },
   }),

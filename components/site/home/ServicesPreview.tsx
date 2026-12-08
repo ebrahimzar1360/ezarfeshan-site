@@ -37,7 +37,7 @@ export async function ServicesPreview() {
 
         <ServicesMap
           services={services.map((v) => ({ slug: v.slug, title: v.title, problem: v.problem, button: v.button }))}
-          labels={{ close: s.closeLabel }}
+          labels={{ close: s.closeLabel, ai: s.aiLabel }}
         />
       </Container>
 

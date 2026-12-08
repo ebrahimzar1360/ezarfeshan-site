@@ -288,8 +288,9 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   sheet from the foot on a phone) with the title, the problem and the request
   button; outside press / Esc / close shut it. The card is positioned from the
   pad's measured rect and rendered outside the stage. Copy: `home.services`
-  (`closeLabel`). No flags, no hint line, no AI chip (the chat launcher does
-  that job). Two earlier self-rendered maps were rejected as toy-like — keep
+  (`closeLabel`). No flags, no hint line. «AI» glows on the small black IC
+  left of the chip (`AI_CHIP`, owner asked for it back 1405/09/17); pressing
+  it opens the assistant (`aiLabel`). Two earlier self-rendered maps were rejected as toy-like — keep
   the photograph. `askAssistant()` (`components/site/chat/events.ts`) still
   opens the chat with a question; the chat's knowledge lists the services.
 - **Experience strip** (1405/09): `Experience` is one slim burgundy band under

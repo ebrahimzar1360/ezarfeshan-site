@@ -1317,6 +1317,46 @@ samp {
     overflow: hidden;
     pointer-events: none;
   }
+  /* "AI" glowing on the small black IC of the board (owner); opens the assistant */
+  .sm-ai-chip {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border-radius: 6%;
+    cursor: pointer;
+    font-family: var(--font-latin);
+    font-weight: 800;
+    font-size: clamp(0.55rem, 1.6vw, 1.4rem);
+    letter-spacing: 0.06em;
+    color: color-mix(in oklab, var(--color-gold-light) 60%, white);
+    text-shadow:
+      0 0 3px var(--color-gold),
+      0 0 10px var(--color-gold),
+      0 0 22px color-mix(in oklab, var(--color-gold) 85%, transparent);
+    animation: sm-ai 2.6s ease-in-out infinite;
+  }
+  .sm-ai-chip::after {
+    content: '';
+    position: absolute;
+    inset: -6%;
+    border-radius: 10%;
+    border: 1px solid color-mix(in oklab, var(--color-gold) 55%, transparent);
+    box-shadow: 0 0 14px color-mix(in oklab, var(--color-gold) 50%, transparent);
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+  .sm-ai-chip:hover::after, .sm-ai-chip:focus-visible::after { opacity: 1; }
+  .sm-ai-chip:focus-visible { outline: none; }
+  @keyframes sm-ai {
+    0%, 100% { opacity: 0.9; }
+    50% {
+      opacity: 1;
+      text-shadow:
+        0 0 4px var(--color-gold),
+        0 0 14px var(--color-gold),
+        0 0 32px var(--color-gold);
+    }
+  }
   .sm-sheen::before {
     content: '';
     position: absolute;
@@ -1716,7 +1756,7 @@ samp {
   .pj-poster, .sf-thumb, .pb-ground, .pb-tab, .pb-accent { transition: none; }
   .pb-pin, .pb-mod, .pb-cta { transition: none; }
   .pb-pin.is-lit::after { animation: none; }
-  .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-sheen::before { animation: none; }
+  .sm-trace.is-on .sm-trace-pulse, .sm-trace.is-on .sm-pad-halo, .sm-sheen::before, .sm-ai-chip { animation: none; }
   .sm-card { animation: none; }
   .pg-float { animation: none; }
   .tilt { transform: none !important; }
