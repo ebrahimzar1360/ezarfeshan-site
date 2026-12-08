@@ -18,7 +18,9 @@ import { faNum, formatDate } from '@/lib/format'
  * The featured cover is the article's own cover image (uploaded in the admin's
  * article editor); without one it is a typographic cover — the title in large
  * type on the burgundy band. With nothing published it shows a quiet empty
- * card rather than filler. Copy: CMS home.articles (`count` = featured + list).
+ * card rather than filler. Phones get the essentials only: the featured
+ * picture and title, then two titles (owner: too much text on a phone).
+ * Copy: CMS home.articles (`count` = featured + list).
  */
 export async function ArticlesPreview({ articles }: { articles: ArticleCardData[] }) {
   const s = await getSection('home.articles')
@@ -31,7 +33,7 @@ export async function ArticlesPreview({ articles }: { articles: ArticleCardData[
           <div>
             <h2 className="text-700 font-extrabold md:text-800">{s.title}</h2>
             <span aria-hidden className="mt-5 block h-1 w-14 rounded-full bg-gold" />
-            {s.lead && <p className="mt-5 max-w-[34rem] text-400 leading-normal text-text-muted">{s.lead}</p>}
+            {s.lead && <p className="mt-5 hidden max-w-[34rem] text-400 leading-normal text-text-muted md:block">{s.lead}</p>}
           </div>
           {s.button.label && (
             <Button href={s.button.href} variant="outline">
@@ -42,16 +44,16 @@ export async function ArticlesPreview({ articles }: { articles: ArticleCardData[
         </header>
 
         {featured ? (
-          <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
+          <div className="grid gap-6 md:gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             <Featured article={featured} />
             {rest.length > 0 && (
               <ol className="border-t-[1.5px] border-text" data-reveal>
-                {rest.map((a) => (
-                  <li key={a.slug} className="border-b border-border">
-                    <Link href={`/articles/${a.slug}`} className="group flex flex-col gap-2 py-5 no-underline md:py-6">
-                      {a.topics[0] && <span className="text-200 font-extrabold text-link">{a.topics[0].name}</span>}
-                      <h3 className="text-500 font-extrabold leading-snug text-text transition-colors group-hover:text-link">{a.title}</h3>
-                      <Meta article={a} short />
+                {rest.map((a, i) => (
+                  <li key={a.slug} className={`border-b border-border ${i >= 2 ? 'max-md:hidden' : ''}`}>
+                    <Link href={`/articles/${a.slug}`} className="group flex flex-col gap-2 py-4 no-underline md:py-6">
+                      {a.topics[0] && <span className="hidden text-200 font-extrabold text-link md:block">{a.topics[0].name}</span>}
+                      <h3 className="text-400 font-extrabold leading-snug text-text transition-colors group-hover:text-link md:text-500">{a.title}</h3>
+                      <Meta article={a} short className="hidden md:flex" />
                     </Link>
                   </li>
                 ))}
@@ -96,18 +98,18 @@ function Featured({ article: a }: { article: ArticleCardData }) {
             </div>
           )}
         </div>
-        {topic && <span className="mt-1 text-200 font-extrabold text-link">{topic.name}</span>}
-        <h3 className="text-600 font-extrabold leading-snug text-text transition-colors group-hover:text-link md:text-700">{a.title}</h3>
-        {a.excerpt && <p className="line-clamp-3 text-400 leading-loose text-text-muted">{a.excerpt}</p>}
-        <Meta article={a} />
+        {topic && <span className="mt-1 hidden text-200 font-extrabold text-link md:block">{topic.name}</span>}
+        <h3 className="text-500 font-extrabold leading-snug text-text transition-colors group-hover:text-link md:text-700">{a.title}</h3>
+        {a.excerpt && <p className="hidden line-clamp-3 text-400 leading-loose text-text-muted md:block">{a.excerpt}</p>}
+        <Meta article={a} className="hidden md:flex" />
       </Link>
     </article>
   )
 }
 
-function Meta({ article: a, short = false }: { article: ArticleCardData; short?: boolean }) {
+function Meta({ article: a, short = false, className = 'flex' }: { article: ArticleCardData; short?: boolean; className?: string }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-2 text-200 text-text-subtle">
+    <p className={`${className} flex-wrap items-center gap-x-2 text-200 text-text-subtle`}>
       {a.publishedAt && <time dateTime={a.publishedAt.toISOString()}>{formatDate(a.publishedAt)}</time>}
       <span aria-hidden>·</span>
       <span>

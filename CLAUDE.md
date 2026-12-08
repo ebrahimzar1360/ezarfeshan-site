@@ -220,7 +220,8 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
     management-magazine front page: the newest piece large — its own cover
     (uploaded in the article editor) or, without one, a typographic burgundy
     cover with the title — and the next ones as a plain list beside it.
-    `home.articles.count` is featured + list (default 5). The 3D topic
+    `home.articles.count` is featured + list (default 5). Phones: featured
+    picture and title, then two titles — nothing else. The 3D topic
     renders are no longer used on the homepage.
   - Renders live in `public/renders/`, made by `npm run renders`
     (`tools/render/`); `lib/content/renders.ts` picks them. Homepage only —
