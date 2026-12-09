@@ -103,7 +103,7 @@ export default async function AboutPage() {
           <figure
             data-reveal
             style={{ '--d': 1 } as CSSProperties}
-            className="ab-chart card-v3 flex flex-col p-6 lg:col-span-5 lg:col-start-5 lg:row-start-1 lg:px-6 lg:py-5 xl:p-7"
+            className="ab-chart card-v3 flex flex-col p-6 lg:col-span-5 lg:col-start-5 xl:col-span-4 lg:row-start-1 lg:px-6 lg:py-5 xl:p-7"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               {band.chartTitle && <h2 className="text-500 font-extrabold xl:text-600">{band.chartTitle}</h2>}
@@ -151,7 +151,7 @@ export default async function AboutPage() {
         <div
           data-reveal
           style={{ '--d': 2 } as CSSProperties}
-          className="tone-inverse relative flex min-h-[20rem] flex-col overflow-hidden rounded-[1.75rem] bg-forest-deep p-6 lg:col-span-5 lg:col-start-5 lg:row-start-2 lg:min-h-0 lg:p-7"
+          className="tone-inverse relative flex min-h-[20rem] flex-col overflow-hidden rounded-[1.75rem] bg-forest-deep p-6 lg:col-span-5 lg:col-start-5 xl:col-span-4 lg:row-start-2 lg:min-h-0 lg:p-7"
         >
           {turning.image.src && (
             <CmsImage
@@ -181,7 +181,7 @@ export default async function AboutPage() {
           <div
             data-reveal
             style={{ '--d': 3 } as CSSProperties}
-            className="card-v3 hidden flex-col p-6 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:flex lg:p-5 xl:p-6"
+            className="card-v3 hidden flex-col p-6 lg:col-span-3 lg:col-start-10 xl:col-span-4 xl:col-start-9 lg:row-start-1 lg:flex lg:p-5 xl:p-6"
           >
             {building.title && <Eyebrow>{building.title}</Eyebrow>}
             <ShotCycle shots={screens} className="mt-4 aspect-[16/10] lg:aspect-auto lg:min-h-0 lg:flex-1" />
@@ -206,7 +206,7 @@ export default async function AboutPage() {
           <div
             data-reveal
             style={{ '--d': 4 } as CSSProperties}
-            className="card-v3 flex flex-col p-6 lg:col-span-3 lg:col-start-10 lg:row-start-2 lg:p-5 xl:p-6"
+            className="card-v3 flex flex-col p-6 lg:col-span-3 lg:col-start-10 xl:col-span-4 xl:col-start-9 lg:row-start-2 lg:p-5 xl:p-6"
           >
             {credentials.title && <Eyebrow>{credentials.title}</Eyebrow>}
             <ul className="mt-4 grid flex-1 grid-cols-2 gap-2.5">
