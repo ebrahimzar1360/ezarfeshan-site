@@ -69,7 +69,7 @@ export default async function AboutPage() {
 
   return (
     <section className="pb-6 pt-4 md:pb-5">
-      <Container className="grid gap-4 lg:max-w-[78rem] lg:px-6 lg:h-[calc(100svh-8.5rem)] lg:min-h-[34rem] lg:max-h-[52rem] lg:grid-cols-12 lg:grid-rows-2">
+      <Container className="grid gap-4 lg:max-w-[112rem] lg:px-[clamp(1.5rem,3vw,3.5rem)] lg:h-[calc(100svh-8.5rem)] lg:min-h-[34rem] lg:max-h-[52rem] lg:grid-cols-12 lg:grid-rows-2">
         {/* 1 — who: the portrait, the slogan, the years */}
         <div
           data-reveal
