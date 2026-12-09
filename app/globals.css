@@ -1498,12 +1498,17 @@ samp {
     --pb-on: var(--color-forest-deep);
     background: var(--color-forest-deep);
   }
-  [data-product='tama'] { --pb-bg1: #0b3150; --pb-bg2: #03111f; --pb-accent: #38b6f0; --pb-on: #03111f; }
-  [data-product='budgetyar'] { --pb-bg1: #1a2b5c; --pb-bg2: #0a1230; --pb-accent: #f27a12; --pb-on: #0a1230; }
-  [data-product='performance-evaluation'] { --pb-bg1: #182a55; --pb-bg2: #0a1230; --pb-accent: #f27a12; --pb-on: #0a1230; }
-  [data-product='organizational-intelligence'] { --pb-bg1: #1d2a52; --pb-bg2: #0b1129; --pb-accent: #f27a12; --pb-on: #0b1129; }
+  [data-product='tama'],
+  body:has(.pjd[data-product='tama']) .site-footer { --pb-bg1: #0b3150; --pb-bg2: #03111f; --pb-accent: #38b6f0; --pb-on: #03111f; }
+  [data-product='budgetyar'],
+  body:has(.pjd[data-product='budgetyar']) .site-footer { --pb-bg1: #1a2b5c; --pb-bg2: #0a1230; --pb-accent: #f27a12; --pb-on: #0a1230; }
+  [data-product='performance-evaluation'],
+  body:has(.pjd[data-product='performance-evaluation']) .site-footer { --pb-bg1: #182a55; --pb-bg2: #0a1230; --pb-accent: #f27a12; --pb-on: #0a1230; }
+  [data-product='organizational-intelligence'],
+  body:has(.pjd[data-product='organizational-intelligence']) .site-footer { --pb-bg1: #1d2a52; --pb-bg2: #0b1129; --pb-accent: #f27a12; --pb-on: #0b1129; }
   /* teal darkened from the app's #00a3a7 so amber text keeps AA on it */
-  [data-product='gam'] { --pb-bg1: #045a5e; --pb-bg2: #012a35; --pb-accent: #ffbd03; --pb-on: #012a35; }
+  [data-product='gam'],
+  body:has(.pjd[data-product='gam']) .site-footer { --pb-bg1: #045a5e; --pb-bg2: #012a35; --pb-accent: #ffbd03; --pb-on: #012a35; }
 
   /* ---- PROJECT PAGE: /projects/<slug>, pjd- ----------------------------------
      One product on one screen (owner, 1405/09/18): copy on the reading side,
@@ -1732,6 +1737,15 @@ samp {
     .pjd-btn { display: flex; justify-content: center; width: 100%; margin-block-start: 1.25rem; }
     .pjd-pager { order: 6; margin-block-start: 1.75rem; }
     .pjd-pager b { font-size: var(--text-200); }
+  }
+
+  /* A project page's footer takes the product's ground too (owner,
+     1405/09/18): the burgundy band under a navy page read as a mistake.
+     !important because the footer's bg-forest is a utility, and utilities
+     sit in a later layer than this one. */
+  body:has(.pjd) .site-footer {
+    background: radial-gradient(70% 120% at 85% 0%, var(--pb-bg1), var(--pb-bg2)) !important;
+    border-block-start: 1px solid color-mix(in oklab, var(--color-paper) 10%, transparent);
   }
 
   /* /projects cards (ProjectTile), pjc-: the same ground, smaller */

@@ -20,7 +20,7 @@ export async function Footer() {
   const social = channels.filter((c) => c.inFooter)
 
   return (
-    <footer className="tone-inverse bg-forest">
+    <footer className="site-footer tone-inverse bg-forest">
       <Container className="py-12 md:py-14">
         <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
           <Logo tone="light" name={identity.name} />
