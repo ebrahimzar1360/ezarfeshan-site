@@ -1026,3 +1026,10 @@ Satori الگوریتم bidi ندارد. `app/api/og/route.tsx` این را در
   nullable و یک ایندکس)؛ `source` ردیف‌های قبلی را از روی متن پر می‌کند و اگر منوی
   اصلی در پنل ذخیره شده باشد، «خدمات» را بعد از «درباره من» اضافه می‌کند. دوبار
   اجرا شدنش بی‌اثر است.
+
+## Chess board start year (1405/09/18)
+
+The about chart's fifth row, «ریاست هیئت شطرنج لارستان», has no start year:
+the owner is asking. It is saved with `yearPending`, so the row shows no
+number and no bar. When the year is known: admin → about → مسیر حرفه‌ای →
+that milestone → enter the year, untick «سال شروع هنوز معلوم نیست».

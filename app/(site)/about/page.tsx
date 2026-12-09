@@ -16,9 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata('about.seo', '/about', 'درباره من')
 }
 
-/** The chess knight from the old role icons: the one role the bars cannot show. */
-const KNIGHT = 'M12 2.5v4M10 4.5h4M8.5 10a3.5 3.5 0 0 1 7 0c0 1.6-.8 2.6-1.5 3.5h-4c-.7-.9-1.5-1.9-1.5-3.5M9.5 13.5 8.5 19h7l-1-5.5M6.5 21.5h11'
-
 function Eyebrow({ children, onDark }: { children: ReactNode; onDark?: boolean }) {
   return (
     <p className={`flex items-center gap-2.5 text-200 font-bold ${onDark ? 'text-gold-light' : 'text-forest'}`}>
@@ -31,7 +28,7 @@ function Eyebrow({ children, onDark }: { children: ReactNode; onDark?: boolean }
 /**
  * The whole page is one screen on a laptop or larger (owner, 1405/09/18): a
  * bento of five tiles sized by priority — the portrait with a short slogan and
- * the years badge, the road as bars (chess as a line under them), the turning
+ * the years badge, the road as bars (chess among them, its year still to come), the turning
  * point, what he builds today (the products' real screens), the
  * credentials. Phones stack the tiles in that order.
  *
@@ -57,14 +54,17 @@ export default async function AboutPage() {
 
   // One bar per milestone, from its start year to today. Bars sit at the end
   // (today's) side, so a later start is a shorter bar — a timeline in RTL.
+  // A milestone whose start year is not known yet shows as a row with no
+  // number and an empty track — never a guessed duration.
   const spans = path.milestones.map((m, i) => ({
     key: `${m.year}-${i}`,
     title: m.title,
     year: m.year,
-    years: yearsSince(m.year),
+    years: m.yearPending ? null : yearsSince(m.year),
   }))
-  const longest = Math.max(0, ...spans.map((b) => b.years))
-  const bars = longest > 0 ? spans.map((b) => ({ ...b, share: Math.max(4, (b.years / longest) * 100) })) : []
+  const longest = Math.max(0, ...spans.map((b) => b.years ?? 0))
+  const bars =
+    longest > 0 ? spans.map((b) => ({ ...b, share: b.years === null ? 0 : Math.max(4, (b.years / longest) * 100) })) : []
   const today = [path.todayTitle, path.todayBody].filter(Boolean).join(': ')
 
   return (
@@ -114,39 +114,31 @@ export default async function AboutPage() {
                 <li key={b.key} style={{ '--d': i, '--w': `${b.share}%` } as CSSProperties}>
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="text-300 font-bold lg:text-200 xl:text-300">
-                      {b.title} <span className="text-200 font-normal text-text-muted">از {fa(b.year)}</span>
+                      {b.title}{' '}
+                      {b.years !== null && <span className="text-200 font-normal text-text-muted">از {fa(b.year)}</span>}
                     </span>
-                    <span className="flex-none text-400 font-black text-forest">
-                      {fa(b.years)} <span className="text-200 font-bold text-text-muted">سال</span>
-                    </span>
+                    {b.years !== null && (
+                      <span className="flex-none text-400 font-black text-forest">
+                        {fa(b.years)} <span className="text-200 font-bold text-text-muted">سال</span>
+                      </span>
+                    )}
                   </div>
-                  <span className="mt-1 flex h-2 justify-end overflow-hidden rounded-full bg-border">
-                    <span className="ab-bar block h-full rounded-full bg-forest" />
-                  </span>
+                  {b.years !== null ? (
+                    <span className="mt-1 flex h-2 justify-end overflow-hidden rounded-full bg-border">
+                      <span className="ab-bar block h-full rounded-full bg-forest" />
+                    </span>
+                  ) : (
+                    <span aria-hidden className="mt-1 block h-2 rounded-full border border-dashed border-border-strong" />
+                  )}
                 </li>
               ))}
             </ul>
-            {(today || band.chartAside) && (
-              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-dashed border-border-strong pt-2.5 text-200 font-bold">
+            {today && (
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-dashed border-border-strong pt-2.5 text-200 font-bold lg:hidden">
                 {today && (
-                  <p className="flex items-center gap-2.5 lg:hidden">
+                  <p className="flex items-center gap-2.5">
                     <span aria-hidden className="size-3 flex-none rounded-full bg-gold" />
                     {today}
-                  </p>
-                )}
-                {band.chartAside && (
-                  <p className="flex items-center gap-2">
-                    <svg
-                      aria-hidden
-                      viewBox="0 0 24 24"
-                      className="size-4 flex-none fill-none stroke-forest"
-                      strokeWidth={1.8}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d={KNIGHT} />
-                    </svg>
-                    {band.chartAside}
                   </p>
                 )}
               </div>
@@ -189,7 +181,7 @@ export default async function AboutPage() {
           <div
             data-reveal
             style={{ '--d': 3 } as CSSProperties}
-            className="card-v3 flex flex-col p-6 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:p-5 xl:p-6"
+            className="card-v3 hidden flex-col p-6 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:flex lg:p-5 xl:p-6"
           >
             {building.title && <Eyebrow>{building.title}</Eyebrow>}
             <ShotCycle shots={screens} className="mt-4 aspect-[16/10] lg:aspect-auto lg:min-h-0 lg:flex-1" />

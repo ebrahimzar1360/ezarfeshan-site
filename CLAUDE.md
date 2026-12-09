@@ -326,10 +326,12 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   tangle comes first; original in `brand-source/about/`); today's roles with
   what he builds today (`about.building`: the projects' real desktop screens
   crossfading in `ShotCycle`, the count of shown projects, a link to
-  /projects) — it replaced a roles list that repeated the bars (owner,
-  1405/09/18; the chess role, the one the bars cannot show, is a line under
-  the chart, `about.band.chartAside`); the credentials as short marks
-  (`mark`/`caption`). Phones stack the tiles.
+  /projects; laptop and up only — phones skip it) — it replaced a roles
+  list that repeated the bars (owner, 1405/09/18); the credentials as short
+  marks (`mark`/`caption`). The chess board is a fifth bar whose start year
+  is not known yet: `yearPending` on a milestone shows the row with no
+  number and an empty dashed track — never a guessed duration. Untick it
+  and enter the year in the admin once the owner has it. Phones stack the tiles.
   No path timeline, learning, field example or closing CTA on the page any
   more — those sections stay in the CMS for the chatbot. Rejected on the way:
   3D pies/orbits, a chess board, a gantt, evaluator dots, any chart in the

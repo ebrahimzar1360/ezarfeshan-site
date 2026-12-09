@@ -36,7 +36,7 @@ async function staticFacts(): Promise<string> {
   const roles = rolesS.items.map((r) => `- ${r.title}${r.detail ? ` (${r.detail})` : ''}`).join('\n')
   const creds = credsS.items.map((c) => `- ${c.title}${c.note ? ` — ${c.note}` : ''}`).join('\n')
   const milestones = path.milestones
-    .map((m) => `- ${fa(m.year)}: ${m.title} — ${m.body}`)
+    .map((m) => `- ${m.yearPending ? '' : `${fa(m.year)}: `}${m.title} — ${m.body}`)
     .join('\n')
   const figures = metrics.items.map((m) => `- ${fa(yearsSince(m.startYear))} سال ${m.label}`).join('\n')
   // the services, so the assistant can point a visitor at the right one (the
