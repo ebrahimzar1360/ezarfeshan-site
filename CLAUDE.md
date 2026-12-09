@@ -324,8 +324,12 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   a gold-struck word + the bold line, over the owner's picture of tangled
   threads becoming gold lines — `about.turning.image`, mirrored so in RTL the
   tangle comes first; original in `brand-source/about/`); today's roles with
-  line icons (`about.roles.items[].icon`, «خودکار» guesses from the words);
-  the credentials as short marks (`mark`/`caption`). Phones stack the tiles.
+  what he builds today (`about.building`: the projects' real desktop screens
+  crossfading in `ShotCycle`, the count of shown projects, a link to
+  /projects) — it replaced a roles list that repeated the bars (owner,
+  1405/09/18; the chess role, the one the bars cannot show, is a line under
+  the chart, `about.band.chartAside`); the credentials as short marks
+  (`mark`/`caption`). Phones stack the tiles.
   No path timeline, learning, field example or closing CTA on the page any
   more — those sections stay in the CMS for the chatbot. Rejected on the way:
   3D pies/orbits, a chess board, a gantt, evaluator dots, any chart in the

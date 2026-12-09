@@ -42,17 +42,6 @@ export type IconValue =
   | 'check'
   | 'search'
 
-/** Icons for the about page's roles. 'auto' picks one from the role's words. */
-const ROLE_ICONS: readonly Option[] = [
-  { value: 'auto', label: 'خودکار (از روی متن)' },
-  { value: 'shop', label: 'نمایندگی' },
-  { value: 'gear', label: 'قطعه' },
-  { value: 'chess', label: 'شطرنج' },
-  { value: 'gym', label: 'ورزش' },
-  { value: 'ai', label: 'هوش مصنوعی' },
-  { value: 'car', label: 'خودرو' },
-]
-
 const SEO_FIELDS: readonly Field[] = [
   { type: 'text', name: 'title', label: 'عنوان صفحه (تگ title)', max: 70, hint: 'بهتر است زیر ۶۰ کاراکتر بماند.' },
   {
@@ -452,6 +441,7 @@ export const SECTIONS = {
       { type: 'text', name: 'chartLabel', label: 'برچسب کادر نمودار', max: 40 },
       { type: 'text', name: 'chartTitle', label: 'تیتر کادر نمودار', max: 80 },
       { type: 'text', name: 'chartNote', label: 'یادداشت نمودار (برای صفحه‌خوان)', max: 120 },
+      { type: 'text', name: 'chartAside', label: 'خط کوتاه زیر نمودار', max: 80, hint: 'نقشی که سال شروع ندارد؛ مثلاً هیئت شطرنج.' },
     ],
     defaults: {
       title: 'مشاوری که هم از *میدان* آمده، هم از *آینده*',
@@ -459,6 +449,7 @@ export const SECTIONS = {
       badgeLabel: 'سال تجربه',
       chartLabel: 'مسیر کاری',
       chartTitle: 'چهار کار، هم‌زمان',
+      chartAside: 'رئیس هیئت شطرنج لارستان',
       chartNote: 'هر نوار: از سال شروع آن کار تا امروز',
     },
   }),
@@ -554,6 +545,7 @@ export const SECTIONS = {
     key: 'about.roles',
     group: 'about',
     label: 'نقش‌های فعلی',
+    description: 'روی صفحه نیست (نمودار همین‌ها را نشان می‌دهد)؛ چت‌بات و داده‌های گوگل آن را می‌خوانند.',
     fields: [
       { type: 'text', name: 'title', label: 'عنوان بخش', required: true, max: 120 },
       {
@@ -565,19 +557,34 @@ export const SECTIONS = {
         fields: [
           { type: 'text', name: 'title', label: 'نقش', required: true, max: 120 },
           { type: 'text', name: 'detail', label: 'از کی', max: 40 },
-          { type: 'select', name: 'icon', label: 'آیکون', options: ROLE_ICONS },
         ],
       },
     ],
     defaults: {
       title: 'نقش‌های فعلی من',
       items: [
-        { title: 'مدیر نمایندگی سایپا', detail: 'از ۱۳۹۰', icon: 'shop' },
-        { title: 'فروش و پخش قطعات یدکی', detail: 'از ۱۳۹۱', icon: 'gear' },
-        { title: 'رئیس هیئت شطرنج لارستان', detail: 'در حال حاضر', icon: 'chess' },
-        { title: 'مؤسس باشگاه ورزشی', detail: 'از ۱۳۹۷', icon: 'gym' },
-        { title: 'سیستم‌سازی و هوش مصنوعی', detail: 'امروز', icon: 'ai' },
+        { title: 'مدیر نمایندگی سایپا', detail: 'از ۱۳۹۰' },
+        { title: 'فروش و پخش قطعات یدکی', detail: 'از ۱۳۹۱' },
+        { title: 'رئیس هیئت شطرنج لارستان', detail: 'در حال حاضر' },
+        { title: 'مؤسس باشگاه ورزشی', detail: 'از ۱۳۹۷' },
+        { title: 'سیستم‌سازی و هوش مصنوعی', detail: 'امروز' },
       ],
+    },
+  }),
+  'about.building': section({
+    key: 'about.building',
+    group: 'about',
+    label: 'امروز می‌سازم',
+    description: 'کادر کنار نمودار: صفحه‌های واقعی محصولات یکی‌یکی عوض می‌شوند. عدد، تعداد پروژه‌های نمایش‌داده‌شده است.',
+    fields: [
+      { type: 'text', name: 'title', label: 'برچسب کادر', max: 40 },
+      { type: 'text', name: 'countLabel', label: 'برچسب کنار عدد', max: 40 },
+      { type: 'link', name: 'link', label: 'پیوند' },
+    ],
+    defaults: {
+      title: 'امروز می‌سازم',
+      countLabel: 'محصول در حال ساخت',
+      link: link('پروژه‌ها را ببینید', '/projects'),
     },
   }),
   'about.credentials': section({

@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { CmsImage } from '@/components/cms/CmsImage'
 import { Inline } from '@/components/cms/Inline'
+import { ShotCycle } from '@/components/site/about/ShotCycle'
 import { Container } from '@/components/ui/Container'
 import { getSection } from '@/lib/cms/content'
 import { cmsMetadata } from '@/lib/cms/metadata'
 import { fa, yearsSince } from '@/lib/content/bio'
+import { getProjects } from '@/lib/content/projects'
 
 export const revalidate = 3600
 
@@ -13,27 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata('about.seo', '/about', 'درباره من')
 }
 
-/** Line icons for today's roles, 24×24, stroked in the current colour. */
-const ROLE_PATHS = {
-  shop: 'M3 9.5 4.6 4h14.8L21 9.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 9.5M5 12v8h14v-8M10 20v-5h4v5',
-  gear: 'M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1',
-  chess: 'M12 2.5v4M10 4.5h4M8.5 10a3.5 3.5 0 0 1 7 0c0 1.6-.8 2.6-1.5 3.5h-4c-.7-.9-1.5-1.9-1.5-3.5M9.5 13.5 8.5 19h7l-1-5.5M6.5 21.5h11',
-  gym: 'M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11',
-  ai: 'M8 8h8v8H8zM10 2.5v3M14 2.5v3M10 18.5v3M14 18.5v3M2.5 10h3M2.5 14h3M18.5 10h3M18.5 14h3',
-  car: 'M4 16.5V12l2-5h12l2 5v4.5M4 16.5h16M4 16.5V19h3v-2.5M17 16.5V19h3v-2.5M7.5 13.5h.01M16.5 13.5h.01',
-} as const
-type RoleIcon = keyof typeof ROLE_PATHS
-
-/** 'auto' (and anything saved before the field existed) reads the role's words. */
-function roleIcon(icon: string, title: string): RoleIcon {
-  if (icon in ROLE_PATHS) return icon as RoleIcon
-  if (/شطرنج/.test(title)) return 'chess'
-  if (/باشگاه|ورزش/.test(title)) return 'gym'
-  if (/هوش|سیستم/.test(title)) return 'ai'
-  if (/قطع/.test(title)) return 'gear'
-  if (/نمایندگی/.test(title)) return 'shop'
-  return 'car'
-}
+/** The chess knight from the old role icons: the one role the bars cannot show. */
+const KNIGHT = 'M12 2.5v4M10 4.5h4M8.5 10a3.5 3.5 0 0 1 7 0c0 1.6-.8 2.6-1.5 3.5h-4c-.7-.9-1.5-1.9-1.5-3.5M9.5 13.5 8.5 19h7l-1-5.5M6.5 21.5h11'
 
 function Eyebrow({ children, onDark }: { children: ReactNode; onDark?: boolean }) {
   return (
@@ -47,7 +31,8 @@ function Eyebrow({ children, onDark }: { children: ReactNode; onDark?: boolean }
 /**
  * The whole page is one screen on a laptop or larger (owner, 1405/09/18): a
  * bento of five tiles sized by priority — the portrait with a short slogan and
- * the years badge, the road as bars, the turning point, today's roles, the
+ * the years badge, the road as bars (chess as a line under them), the turning
+ * point, what he builds today (the products' real screens), the
  * credentials. Phones stack the tiles in that order.
  *
  * Every figure is a duration computed from a start year the owner stated. No
@@ -55,13 +40,20 @@ function Eyebrow({ children, onDark }: { children: ReactNode; onDark?: boolean }
  * chatbot reads the same sections, including the longer ones not shown here.
  */
 export default async function AboutPage() {
-  const [band, turning, path, roles, credentials] = await Promise.all([
+  const [band, turning, path, building, credentials, projects] = await Promise.all([
     getSection('about.band'),
     getSection('about.turning'),
     getSection('about.path'),
-    getSection('about.roles'),
+    getSection('about.building'),
     getSection('about.credentials'),
+    getProjects(),
   ])
+
+  // What he builds today: each project's main desktop screen, real ones only.
+  const screens = projects.flatMap((p) => {
+    const s = p.shots.find((x) => x.device === 'desktop')
+    return s ? [{ src: s.src, width: s.width, height: s.height, alt: s.alt, title: p.title }] : []
+  })
 
   // One bar per milestone, from its start year to today. Bars sit at the end
   // (today's) side, so a later start is a shorter bar — a timeline in RTL.
@@ -111,10 +103,12 @@ export default async function AboutPage() {
           <figure
             data-reveal
             style={{ '--d': 1 } as CSSProperties}
-            className="card-v3 flex flex-col p-6 lg:col-span-5 lg:col-start-5 lg:row-start-1 lg:px-6 lg:py-5 xl:p-7"
+            className="ab-chart card-v3 flex flex-col p-6 lg:col-span-5 lg:col-start-5 lg:row-start-1 lg:px-6 lg:py-5 xl:p-7"
           >
-            {band.chartLabel && <Eyebrow>{band.chartLabel}</Eyebrow>}
-            {band.chartTitle && <h2 className="mt-1 text-500 font-extrabold xl:text-600">{band.chartTitle}</h2>}
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              {band.chartTitle && <h2 className="text-500 font-extrabold xl:text-600">{band.chartTitle}</h2>}
+              {band.chartLabel && <Eyebrow>{band.chartLabel}</Eyebrow>}
+            </div>
             <ul className="mt-3 grid flex-1 content-evenly gap-2.5">
               {bars.map((b, i) => (
                 <li key={b.key} style={{ '--d': i, '--w': `${b.share}%` } as CSSProperties}>
@@ -132,11 +126,30 @@ export default async function AboutPage() {
                 </li>
               ))}
             </ul>
-            {today && (
-              <p className="mt-3 flex items-center gap-2.5 border-t border-dashed lg:[@media(max-height:820px)]:hidden border-border-strong pt-2.5 text-200 font-bold">
-                <span aria-hidden className="size-3 flex-none rounded-full bg-gold" />
-                {today}
-              </p>
+            {(today || band.chartAside) && (
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-dashed border-border-strong pt-2.5 text-200 font-bold">
+                {today && (
+                  <p className="flex items-center gap-2.5 lg:hidden">
+                    <span aria-hidden className="size-3 flex-none rounded-full bg-gold" />
+                    {today}
+                  </p>
+                )}
+                {band.chartAside && (
+                  <p className="flex items-center gap-2">
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 24 24"
+                      className="size-4 flex-none fill-none stroke-forest"
+                      strokeWidth={1.8}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d={KNIGHT} />
+                    </svg>
+                    {band.chartAside}
+                  </p>
+                )}
+              </div>
             )}
             {band.chartNote && <figcaption className="sr-only">{band.chartNote}</figcaption>}
           </figure>
@@ -171,32 +184,28 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        {/* 4 — today's roles */}
-        {roles.items.length > 0 && (
+        {/* 4 — what he builds today: the products' real screens */}
+        {screens.length > 0 && (
           <div
             data-reveal
             style={{ '--d': 3 } as CSSProperties}
-            className="card-v3 p-6 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:p-5 xl:p-6"
+            className="card-v3 flex flex-col p-6 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:p-5 xl:p-6"
           >
-            <Eyebrow>{roles.title}</Eyebrow>
-            <ul className="mt-4 grid gap-3 lg:gap-2.5">
-              {roles.items.map((r, i) => (
-                <li key={`${r.title}-${i}`} className="flex items-center gap-3 text-300 font-bold leading-snug lg:text-200 xl:text-[0.9rem]">
-                  <span aria-hidden className="grid size-8 flex-none place-items-center rounded-[0.65rem] bg-forest lg:size-7 xl:size-8">
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="size-4 fill-none stroke-gold-light"
-                      strokeWidth={1.8}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d={ROLE_PATHS[roleIcon(r.icon, r.title)]} />
-                    </svg>
-                  </span>
-                  {r.title}
-                </li>
-              ))}
-            </ul>
+            {building.title && <Eyebrow>{building.title}</Eyebrow>}
+            <ShotCycle shots={screens} className="mt-4 aspect-[16/10] lg:aspect-auto lg:min-h-0 lg:flex-1" />
+            <p className="flex items-baseline gap-2 pt-4">
+              <span className="text-700 font-black leading-none text-forest">{fa(projects.length)}</span>
+              {building.countLabel && <span className="text-200 font-bold text-text-muted">{building.countLabel}</span>}
+            </p>
+            {building.link.href && building.link.label && (
+              <Link
+                href={building.link.href}
+                className="mt-2 inline-flex items-center gap-1.5 text-200 font-bold text-forest underline-offset-4 hover:underline"
+              >
+                {building.link.label}
+                <span aria-hidden>←</span>
+              </Link>
+            )}
           </div>
         )}
 
