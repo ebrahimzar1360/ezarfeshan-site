@@ -279,7 +279,11 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   marks are measured on). `/projects` is a showcase of product-coloured cards
   (`ProjectTile`), the first full width; the homepage roadmap and the about
   page's «امروز می‌سازم» picture link to the product shown (the about cycle
-  holds still under the pointer). Rejected: a long scrolling project page.
+  holds still under the pointer). **Phones** (owner: too busy) get name,
+  line, one picture (main screen only — no phone over it, no switcher), the
+  sentence, a full-width button, the neighbours; no breadcrumb, status or
+  labels. Phone cards on /projects: name, line, picture, an arrow. Rejected:
+  a long scrolling project page.
 - **Contact** has four channels and a four-field form → `/api/contact`, stored as a
   `Lead`. No phone, no address anywhere (removed on purpose).
 - **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`

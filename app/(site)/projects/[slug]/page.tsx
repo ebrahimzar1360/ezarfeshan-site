@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div className="pjd-main">
         <div className="pjd-copy">
           {copy.crumb && (
-            <nav aria-label="مسیر صفحه" className="text-200 text-text-muted">
+            <nav aria-label="مسیر صفحه" className="pjd-crumb text-200 text-text-muted">
               <Link href="/projects" className="hover:text-text">
                 {copy.crumb}
               </Link>
@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </ul>
           )}
           {p.cta && (
-            <div className="hero-rise" style={{ '--dl': '0.3s' } as CSSProperties}>
+            <div className="pjd-cta hero-rise" style={{ '--dl': '0.3s' } as CSSProperties}>
               <Link href={p.cta.href} className="pjd-btn">
                 {p.cta.label}
                 <span aria-hidden>←</span>

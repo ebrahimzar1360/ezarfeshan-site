@@ -1712,6 +1712,28 @@ samp {
   .pjd-thumb-img { width: 3.6rem; height: 2.25rem; border-radius: 0.45rem; object-fit: cover; object-position: top; }
   .pjd-thumb-img.is-phone { width: 1.6rem; height: 2.25rem; }
 
+  /* Phones (owner, 1405/09/18: too busy): name and line, then one picture —
+     the main screen alone, no phone over it, no switcher — then the sentence,
+     a full-width button and the neighbours. The breadcrumb, status and
+     labels are left out. The copy column dissolves into the grid so the
+     picture can sit between the line and the sentence. */
+  @media (max-width: 1023.98px) {
+    .pjd { padding-block: 6rem 2.5rem; }
+    .pjd-main { gap: 0; }
+    .pjd-copy { display: contents; }
+    .pjd :is(.pjd-crumb, .pjd-pill, .pjd-chips, .pjd-thumbs, .pjd-phone, .pjd-phone-side) { display: none; }
+    .pjd-title { order: 1; margin-block-start: 0.5rem; font-size: clamp(2.1rem, 10vw, 2.8rem); }
+    .pjd-tag { order: 2; font-size: var(--text-500); }
+    .pjd-vis { order: 3; margin-block-start: 1.5rem; }
+    .pjd-stage.has-phone { padding-block-end: 0; margin-inline-end: 0; }
+    .pjd-phone-mid { width: 62%; }
+    .pjd .pjd-lead { order: 4; margin-block-start: 1.5rem; font-size: var(--text-300); line-height: 1.9; }
+    .pjd-cta { order: 5; }
+    .pjd-btn { display: flex; justify-content: center; width: 100%; margin-block-start: 1.25rem; }
+    .pjd-pager { order: 6; margin-block-start: 1.75rem; }
+    .pjd-pager b { font-size: var(--text-200); }
+  }
+
   /* /projects cards (ProjectTile), pjc-: the same ground, smaller */
   .pjc {
     position: relative;
@@ -1766,6 +1788,32 @@ samp {
   }
   .pjc-pic.is-phones .pjc-phone { width: 27%; height: auto; opacity: 0.8; margin-block-start: 1.5rem; }
   .pjc-pic.is-phones .pjc-phone.is-mid { width: 32%; opacity: 1; margin-block-start: 0; }
+  /* phones: no status, no sentence, no «دیدن پروژه» — name, line, picture;
+     the whole card is the link and an arrow says so */
+  @media (max-width: 767.98px) {
+    .pjc .pjd-pill, .pjc .pjd-lead, .pjc-open { display: none; }
+    .pjc-copy { position: relative; padding: 1.4rem 1.4rem 0; padding-inline-end: 3.5rem; }
+    .pjc-copy::after {
+      content: '←';
+      position: absolute;
+      inset-block-start: 1.55rem;
+      inset-inline-end: 1.4rem;
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      font-size: var(--text-200);
+      color: var(--pb-accent);
+    }
+    .pjc-title { margin-block-start: 0; font-size: var(--text-600); }
+    .pjc-tag { font-size: var(--text-300); }
+    .pjc-pic { padding-block-start: 1.25rem; padding-inline: 1.4rem; }
+    .pjc-browser { aspect-ratio: 16 / 6; }
+    .pjc-phone.is-front { display: none; }
+    .pjc-pic.is-phones { height: 9.5rem; padding-block-start: 1.25rem; }
+  }
   @media (min-width: 768px) {
     .pjc.is-wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
     .pjc.is-wide .pjc-copy { padding: 3rem; }
