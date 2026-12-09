@@ -263,11 +263,23 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   locally on **fictional demo data** — never screenshot real staff, customers or
   figures. `ShotFrames.tsx` draws them in a browser window / phone bezel
   (`.sf-*`; the phone bezel is sized in `cqi`, so it scales with its width).
-  On large screens `/projects` alternates sides with thumbnails to switch
-  screens (`ProjectGallery` → `ShotStage`, phone overlapping the browser's
-  corner); below `lg` it is a swipe strip, phones first (`ShotStrip`). The
-  homepage roadmap uses `ShotCompact` on phones. A project without shots falls
-  back to its CMS image or a drawn mock.
+  Each product's page shows them (see *Project pages*). A project without
+  shots falls back to its CMS image.
+- **Project pages** (1405/09/18, owner's pick): `/projects/<slug>` is one
+  product on **one screen, no scroll** on a laptop or larger
+  (`app/(site)/projects/[slug]/page.tsx`, `.pjd-*`): the name, a tagline in
+  the product's colour, one or two sentences, up to three labels, one button,
+  previous/next; opposite, its screens (`ProjectViewer`) with small labelled
+  buttons to switch them, the customer phone over the browser's far corner (a
+  phone-only app: three phones, the chosen one in the middle). The ground is
+  the product's palette (`[data-product]`, § BLUEPRINT). Copy: new
+  `projects.items` fields `tagline`/`lead`/`features` (one per line)/`cta`,
+  shared labels in `projects.page`. Screens: `PROJECT_VIEWS` in
+  `project-shots.ts` (separate from `PROJECT_SHOTS`, whose files the homepage
+  marks are measured on). `/projects` is a showcase of product-coloured cards
+  (`ProjectTile`), the first full width; the homepage roadmap and the about
+  page's «امروز می‌سازم» picture link to the product shown (the about cycle
+  holds still under the pointer). Rejected: a long scrolling project page.
 - **Contact** has four channels and a four-field form → `/api/contact`, stored as a
   `Lead`. No phone, no address anywhere (removed on purpose).
 - **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`

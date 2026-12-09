@@ -95,3 +95,62 @@ export const PHONE_PINNED: ReadonlySet<string> = new Set(['gam'])
 export function projectPins(slug: string) {
   return PROJECT_PINS[slug] ?? []
 }
+
+/**
+ * A project's own page (/projects/<slug>): the screens a visitor switches
+ * between with the small buttons under the picture, each with a short label,
+ * and the phone that stands in front of the browser. A phone-only app lists
+ * its phones as views and has no companion phone. The homepage and /about
+ * keep using PROJECT_SHOTS — the marks above are measured on those files.
+ */
+export type View = Shot & { readonly label: string }
+export type ProjectViews = { readonly views: readonly View[]; readonly phone?: Shot }
+
+const v = (shot: Shot, label: string): View => ({ ...shot, label })
+
+export const PROJECT_VIEWS: Readonly<Record<string, ProjectViews>> = {
+  'performance-evaluation': {
+    views: [
+      v(PROJECT_SHOTS['performance-evaluation']![0]!, 'کارنامهٔ فصلی'),
+      v(PROJECT_SHOTS['performance-evaluation']![1]!, 'نتایج فصل'),
+      v(PROJECT_SHOTS['performance-evaluation']![2]!, 'آغاز فصل'),
+    ],
+  },
+  tama: {
+    views: [
+      v(d('tama-today', 'پنل نمایندگی تاما: خودروهای امروز و برنامهٔ جایگاه‌های تعمیراتی با داده‌های نمونه'), 'جایگاه‌های امروز'),
+      v(d('tama-file', 'پروندهٔ یک خودروی نمونه در تاما با مراحل پذیرش، تشخیص و تعمیر'), 'پروندهٔ خودرو'),
+      v(d('tama-summary', 'خلاصهٔ روز نمایندگی در تاما با شاخص‌های نوبت، پذیرش و تحویل'), 'خلاصهٔ روز'),
+    ],
+    phone: p('tama-phone-status', 'اپ مشتری تاما: وضعیت خودرو در حال تعمیر و مراحل انجام کار'),
+  },
+  'organizational-intelligence': {
+    views: [
+      v(PROJECT_SHOTS['organizational-intelligence']![0]!, 'گانت کارها'),
+      v(PROJECT_SHOTS['organizational-intelligence']![1]!, 'پروژه‌ها'),
+      v(PROJECT_SHOTS['organizational-intelligence']![2]!, 'تقویم'),
+    ],
+  },
+  budgetyar: {
+    views: [
+      v(PROJECT_SHOTS.budgetyar![0]!, 'داشبورد مالی'),
+      v(PROJECT_SHOTS.budgetyar![1]!, 'بودجهٔ شش‌ماهه'),
+      v(PROJECT_SHOTS.budgetyar![2]!, 'گزارش انحراف'),
+    ],
+  },
+  gam: {
+    views: [
+      v(PROJECT_SHOTS.gam![0]!, 'امروز'),
+      v(PROJECT_SHOTS.gam![1]!, 'تقویم'),
+      v(PROJECT_SHOTS.gam![2]!, 'تمرکز'),
+    ],
+  },
+}
+
+/** The page's screens; a project not listed falls back to its shots, unlabelled. */
+export function projectViews(slug: string): ProjectViews {
+  const own = PROJECT_VIEWS[slug]
+  if (own) return own
+  const shots = projectShots(slug)
+  return { views: shots.map((s) => v(s, '')), phone: undefined }
+}

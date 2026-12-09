@@ -49,7 +49,7 @@ export default async function AboutPage() {
   // What he builds today: each project's main desktop screen, real ones only.
   const screens = projects.flatMap((p) => {
     const s = p.shots.find((x) => x.device === 'desktop')
-    return s ? [{ src: s.src, width: s.width, height: s.height, alt: s.alt, title: p.title }] : []
+    return s ? [{ src: s.src, width: s.width, height: s.height, alt: s.alt, title: p.name, href: `/projects/${p.slug}` }] : []
   })
 
   // One bar per milestone, from its start year to today. Bars sit at the end

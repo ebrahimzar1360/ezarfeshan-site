@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { pageCount } from '@/lib/content/pagination'
 import { getPublishedPages } from '@/lib/cms/pages'
 import { getIndexableArticles, getPublishedArticles, getTopics } from '@/lib/content/queries'
+import { getProjects } from '@/lib/content/projects'
 import { site } from '@/lib/site'
 
 export const revalidate = 3600
@@ -15,11 +16,12 @@ export const revalidate = 3600
  * to index a dead end.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, indexable, topics, pages] = await Promise.all([
+  const [articles, indexable, topics, pages, projects] = await Promise.all([
     getPublishedArticles(),
     getIndexableArticles(),
     getTopics(),
     getPublishedPages(),
+    getProjects(),
   ])
   const base = site.url
 
@@ -28,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/articles`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/about`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/projects`, changeFrequency: 'monthly', priority: 0.8 },
+    ...projects.map((p) => ({ url: `${base}/projects/${p.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${base}/services`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/newsletter`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/consult`, changeFrequency: 'monthly', priority: 0.6 },

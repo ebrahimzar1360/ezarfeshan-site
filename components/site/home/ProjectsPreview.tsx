@@ -20,7 +20,7 @@ export async function ProjectsPreview() {
         project: p,
         pins: projectPins(p.slug),
         phonePinned: PHONE_PINNED.has(p.slug),
-        href: p.link?.href ?? `/projects#${p.slug}`,
+        href: p.link?.href ?? `/projects/${p.slug}`,
       }))}
     />
   )

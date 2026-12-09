@@ -1,7 +1,7 @@
 import { getSection } from '@/lib/cms/content'
 import type { ImageValue } from '@/lib/cms/fields'
 import { projectPhoto } from './photos'
-import { projectShots, type Shot } from './project-shots'
+import { projectShots, projectViews, type ProjectViews, type Shot } from './project-shots'
 
 /**
  * The products on /projects and the homepage preview.
@@ -32,6 +32,13 @@ export type ProjectImage = {
 export type Project = {
   readonly slug: string
   readonly title: string
+  /** the product's own name: the title up to its «|» */
+  readonly name: string
+  /** its page (/projects/<slug>): a short line, one or two sentences, up to three labels, a button */
+  readonly tagline: string
+  readonly lead: string
+  readonly features: readonly string[]
+  readonly cta?: { readonly label: string; readonly href: string }
   readonly text: string
   readonly status: string
   readonly mock?: 'performance' | 'tama' | 'intelligence'
@@ -62,6 +69,15 @@ export async function getProjects(): Promise<Project[]> {
       return {
         slug: p.slug,
         title: p.title,
+        name: p.title.split('|')[0]!.trim() || p.title,
+        tagline: p.tagline,
+        lead: p.lead || p.text,
+        features: p.features
+          .split('\n')
+          .map((f) => f.trim())
+          .filter(Boolean)
+          .slice(0, 3),
+        cta: p.cta.label && p.cta.href ? p.cta : undefined,
         text: p.text,
         status: p.status,
         mock: p.mock as Project['mock'],
@@ -85,4 +101,14 @@ export async function getProjects(): Promise<Project[]> {
             : undefined,
       }
     })
+}
+
+/**
+ * The screens on a project's own page and card: its labelled real screens,
+ * or, for a project added in the admin without any, its CMS picture alone.
+ */
+export function pageViews(p: Project): ProjectViews {
+  const own = projectViews(p.slug)
+  if (own.views.length > 0 || !p.image) return own
+  return { views: [{ ...p.image, device: 'desktop', label: '' }] }
 }
