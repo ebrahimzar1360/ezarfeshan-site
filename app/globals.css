@@ -910,6 +910,37 @@ samp {
   .ab-bar,
   html.js [data-shown] .ab-bar { inline-size: var(--w, 100%); }
 
+  /* About bento: the portrait darkens toward its foot so the slogan reads
+     without a box; the turning point's picture fades in from the copy above
+     it; the struck word is crossed by one gold stroke. */
+  .ab-id-shade {
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--color-forest-deep) 92%, transparent) 0%,
+      color-mix(in oklab, var(--color-forest-deep) 55%, transparent) 24%,
+      transparent 46%
+    );
+  }
+  .ab-turn-img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%);
+    mask-image: linear-gradient(to bottom, transparent, #000 24%);
+  }
+  .ab-strike {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .ab-strike::after {
+    content: '';
+    position: absolute;
+    inset-inline: -0.25rem;
+    inset-block-start: 55%;
+    block-size: 3px;
+    border-radius: 3px;
+    background: var(--color-gold);
+    transform: rotate(-3deg);
+  }
+
 }
 
 /* motion off: everything lands in its finished place at once. */

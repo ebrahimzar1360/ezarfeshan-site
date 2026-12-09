@@ -42,6 +42,17 @@ export type IconValue =
   | 'check'
   | 'search'
 
+/** Icons for the about page's roles. 'auto' picks one from the role's words. */
+const ROLE_ICONS: readonly Option[] = [
+  { value: 'auto', label: 'خودکار (از روی متن)' },
+  { value: 'shop', label: 'نمایندگی' },
+  { value: 'gear', label: 'قطعه' },
+  { value: 'chess', label: 'شطرنج' },
+  { value: 'gym', label: 'ورزش' },
+  { value: 'ai', label: 'هوش مصنوعی' },
+  { value: 'car', label: 'خودرو' },
+]
+
 const SEO_FIELDS: readonly Field[] = [
   { type: 'text', name: 'title', label: 'عنوان صفحه (تگ title)', max: 70, hint: 'بهتر است زیر ۶۰ کاراکتر بماند.' },
   {
@@ -433,17 +444,21 @@ export const SECTIONS = {
     key: 'about.band',
     group: 'about',
     label: 'سرصفحه',
-    description: 'نمودار زیر تیتر از ایستگاه‌های «مسیر حرفه‌ای» ساخته می‌شود؛ طول هر نوار از سال شروع تا امروز است.',
+    description: 'صفحهٔ درباره من یک صفحه است، بی‌اسکرول: تیتر روی عکس می‌نشیند (شعار کوتاه). نمودار از ایستگاه‌های «مسیر حرفه‌ای» ساخته می‌شود؛ هر نوار از سال شروع تا امروز.',
     fields: [
       { type: 'text', name: 'title', label: 'تیتر', required: true, max: 160, hint: INLINE_HINT },
       { type: 'image', name: 'portrait', label: 'عکس' },
       { type: 'text', name: 'badgeLabel', label: 'برچسب کنار عدد روی عکس', max: 40 },
-      { type: 'text', name: 'chartNote', label: 'یادداشت زیر نمودار', max: 120 },
+      { type: 'text', name: 'chartLabel', label: 'برچسب کادر نمودار', max: 40 },
+      { type: 'text', name: 'chartTitle', label: 'تیتر کادر نمودار', max: 80 },
+      { type: 'text', name: 'chartNote', label: 'یادداشت نمودار (برای صفحه‌خوان)', max: 120 },
     ],
     defaults: {
       title: 'مشاوری که هم از *میدان* آمده، هم از *آینده*',
       portrait: img('/site-images/home-hero-portrait.webp', 'ابراهیم زرفشان پشت میز کارش', 1100, 1465),
       badgeLabel: 'سال تجربه',
+      chartLabel: 'مسیر کاری',
+      chartTitle: 'چهار کار، هم‌زمان',
       chartNote: 'هر نوار: از سال شروع آن کار تا امروز',
     },
   }),
@@ -451,6 +466,7 @@ export const SECTIONS = {
     key: 'about.figures',
     group: 'about',
     label: 'سه عدد',
+    description: 'فعلاً روی صفحه نیست: درباره من یک صفحهٔ بی‌اسکرول است و این بخش در آن جا نشد.',
     fields: [
       {
         type: 'list',
@@ -477,11 +493,15 @@ export const SECTIONS = {
     key: 'about.turning',
     group: 'about',
     label: 'نقطهٔ عطف',
+    description: 'روی صفحه: برچسب، خط کوتاه با کلمهٔ خط‌خورده، جملهٔ پررنگ و تصویر. تیتر و دو بند را چت‌بات می‌خواند.',
     fields: [
       { type: 'text', name: 'badge', label: 'برچسب', max: 40 },
       { type: 'textarea', name: 'title', label: 'تیتر', required: true, max: 240, rows: 2 },
       { type: 'textarea', name: 'before', label: 'بند اول', max: 800, rows: 3 },
       { type: 'text', name: 'emphasis', label: 'جملهٔ پررنگ', max: 120 },
+      { type: 'text', name: 'lead', label: 'خط کوتاه روی صفحه', max: 80, hint: 'پیش از کلمهٔ خط‌خورده می‌آید.' },
+      { type: 'text', name: 'struck', label: 'کلمهٔ خط‌خورده', max: 30 },
+      { type: 'image', name: 'image', label: 'تصویر' },
       { type: 'textarea', name: 'after', label: 'بند پایانی', max: 800, rows: 3 },
     ],
     defaults: {
@@ -490,6 +510,9 @@ export const SECTIONS = {
       before:
         'سال‌ها فکر می‌کردم بسیاری از مشکلات با نیروی بهتر حل می‌شوند. اما وقتی همان مسئله در بخش‌های مختلف و با افراد مختلف تکرار شد، فهمیدم:',
       emphasis: 'مشکل از سیستم است.',
+      lead: 'سال‌ها فکر می‌کردم مشکل از',
+      struck: 'آدم‌هاست',
+      image: img('/site-images/about-turn-threads.webp', '', 1400, 788),
       after: 'از همان‌جا مسیر من از مدیریت روزمره به سمت سیستم‌سازی و بعد استفاده کاربردی از هوش مصنوعی تغییر کرد.',
     },
   }),
@@ -542,17 +565,18 @@ export const SECTIONS = {
         fields: [
           { type: 'text', name: 'title', label: 'نقش', required: true, max: 120 },
           { type: 'text', name: 'detail', label: 'از کی', max: 40 },
+          { type: 'select', name: 'icon', label: 'آیکون', options: ROLE_ICONS },
         ],
       },
     ],
     defaults: {
       title: 'نقش‌های فعلی من',
       items: [
-        { title: 'مدیر نمایندگی سایپا', detail: 'از ۱۳۹۰' },
-        { title: 'فعال در فروش و پخش قطعات یدکی خودرو', detail: 'از ۱۳۹۱' },
-        { title: 'رئیس هیئت شطرنج لارستان', detail: 'در حال حاضر' },
-        { title: 'مؤسس باشگاه ورزشی', detail: 'از ۱۳۹۷' },
-        { title: 'فعال در حوزه مدیریت، سیستم‌سازی و هوش مصنوعی', detail: 'امروز' },
+        { title: 'مدیر نمایندگی سایپا', detail: 'از ۱۳۹۰', icon: 'shop' },
+        { title: 'فروش و پخش قطعات یدکی', detail: 'از ۱۳۹۱', icon: 'gear' },
+        { title: 'رئیس هیئت شطرنج لارستان', detail: 'در حال حاضر', icon: 'chess' },
+        { title: 'مؤسس باشگاه ورزشی', detail: 'از ۱۳۹۷', icon: 'gym' },
+        { title: 'سیستم‌سازی و هوش مصنوعی', detail: 'امروز', icon: 'ai' },
       ],
     },
   }),
@@ -560,8 +584,9 @@ export const SECTIONS = {
     key: 'about.credentials',
     group: 'about',
     label: 'مدارک و دوره‌ها',
-    description: 'روی صفحه دیده نمی‌شود؛ به داده‌های ساختاریافتهٔ گوگل و چت‌بات می‌رسد.',
+    description: 'در کادر «مدرک‌ها» با نشان کوتاه و زیرنویس دیده می‌شود؛ به داده‌های ساختاریافتهٔ گوگل و چت‌بات هم می‌رسد.',
     fields: [
+      { type: 'text', name: 'title', label: 'عنوان کادر', max: 40 },
       {
         type: 'list',
         name: 'items',
@@ -571,15 +596,18 @@ export const SECTIONS = {
         fields: [
           { type: 'text', name: 'title', label: 'عنوان', required: true, max: 120 },
           { type: 'text', name: 'note', label: 'یادداشت', max: 80, hint: 'مثلاً «در حال گذراندن». مدرک یادداشت‌دار به گوگل اعلام نمی‌شود.' },
+          { type: 'text', name: 'mark', label: 'نشان کوتاه', max: 6, hint: 'مثلاً MBA. خالی: عنوان.' },
+          { type: 'text', name: 'caption', label: 'زیرنویس روی صفحه', max: 30, hint: 'خالی: یادداشت.' },
         ],
       },
     ],
     defaults: {
+      title: 'مدرک‌ها',
       items: [
-        { title: 'MBA', note: '' },
-        { title: 'DBA', note: '' },
-        { title: 'دورهٔ تخصصی مارکتینگ', note: '' },
-        { title: 'دورهٔ حرفه‌ای هوش مصنوعی', note: 'در حال گذراندن' },
+        { title: 'MBA', note: '', mark: 'MBA', caption: 'مدیریت' },
+        { title: 'DBA', note: '', mark: 'DBA', caption: 'دکتری حرفه‌ای' },
+        { title: 'دورهٔ تخصصی مارکتینگ', note: '', mark: 'MKT', caption: 'مارکتینگ' },
+        { title: 'دورهٔ حرفه‌ای هوش مصنوعی', note: 'در حال گذراندن', mark: 'AI', caption: '' },
       ],
     },
   }),
@@ -587,6 +615,7 @@ export const SECTIONS = {
     key: 'about.learning',
     group: 'about',
     label: 'یادگیری و توسعه',
+    description: 'فعلاً روی صفحه نیست: درباره من یک صفحهٔ بی‌اسکرول است و این بخش در آن جا نشد.',
     fields: [
       { type: 'text', name: 'title', label: 'عنوان', required: true, max: 120 },
       { type: 'textarea', name: 'text', label: 'متن', max: 500, rows: 3 },
@@ -609,7 +638,7 @@ export const SECTIONS = {
     key: 'about.example',
     group: 'about',
     label: 'مثال میدانی',
-    description: 'سه کارت مسئله، اقدام، نتیجه. چت‌بات هم همین را نقل می‌کند.',
+    description: 'روی صفحه نیست؛ چت‌بات آن را نقل می‌کند.',
     fields: [
       { type: 'text', name: 'title', label: 'عنوان', required: true, max: 160 },
       { type: 'text', name: 'problemLabel', label: 'برچسب کارت اول', max: 40 },
@@ -633,6 +662,7 @@ export const SECTIONS = {
     key: 'about.cta',
     group: 'about',
     label: 'دعوت پایانی',
+    description: 'فعلاً روی صفحه نیست: درباره من یک صفحهٔ بی‌اسکرول است و این بخش در آن جا نشد.',
     fields: CTA_FIELDS,
     defaults: {
       title: 'برای گفت‌وگو آماده‌ام',

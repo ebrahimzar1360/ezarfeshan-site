@@ -314,13 +314,22 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   the CMS list, stored as a `Lead` with `source: 'services'` and the service
   title. Every lead has a `source` (services | consult | contact);
   `/admin/leads` is the one inbox, with a tab per source.
-- **About masthead** (1405/09/17, owner's pick after rejecting 3D pies,
-  orbits and pillars as childish): light, no PageBand — the title, a gold
-  rule, a plain bar chart (one bar per `about.path` milestone, its length
-  `yearsSince(year)` as a share of the longest; `.ab-bar` grows on reveal),
-  and the desk portrait (`about.band.portrait`, the homepage hero photo) in a
-  rounded frame with a burgundy «۲۵+ سال تجربه» badge. The three figure
-  cards (`about.figures`) are no longer rendered: the chart says the same.
+- **About** (1405/09/18, owner's pick after a run of mockups) is **one
+  screen, no scroll** on a laptop or larger: a bento of five tiles sized by
+  priority (`app/(site)/about/page.tsx`, grid 12 × 2 rows, height
+  `100svh − header`). The desk portrait fills the tall tile with the short
+  slogan (`about.band.title`, the h1) at its foot and the «۲۵+ سال تجربه»
+  badge; the road as plain bars (one per `about.path` milestone, from its
+  start year to today, anchored at today's side); the turning point (lead +
+  a gold-struck word + the bold line, over the owner's picture of tangled
+  threads becoming gold lines — `about.turning.image`, mirrored so in RTL the
+  tangle comes first; original in `brand-source/about/`); today's roles with
+  line icons (`about.roles.items[].icon`, «خودکار» guesses from the words);
+  the credentials as short marks (`mark`/`caption`). Phones stack the tiles.
+  No path timeline, learning, field example or closing CTA on the page any
+  more — those sections stay in the CMS for the chatbot. Rejected on the way:
+  3D pies/orbits, a chess board, a gantt, evaluator dots, any chart in the
+  turning-point tile, generated 3D role icons.
 - Biography copy (CMS sections `about.*`) feeds /about, the JSON-LD *and* the
   chatbot — change it once, in the admin.
 
