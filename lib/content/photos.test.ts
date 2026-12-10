@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
-import { PHOTOS, projectPhoto, topicPhoto } from './photos'
+import { PHOTOS, projectPhoto, servicePhoto, topicPhoto } from './photos'
 
 describe('site photos', () => {
   // next/image reserves the box from these numbers: a wrong one is layout shift
@@ -21,5 +21,7 @@ describe('site photos', () => {
     expect(projectPhoto('gam')).toBeNull()
     expect(projectPhoto('budgetyar')).toBeNull()
     expect(topicPhoto('unknown')).toBeNull()
+    expect(servicePhoto('tama')?.src).toBe('/site-images/service-tama-v1.webp')
+    expect(servicePhoto('unknown')).toBeNull()
   })
 })

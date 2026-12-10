@@ -7,7 +7,9 @@ import type { z } from 'zod'
 import { Button } from '@/components/ui/Button'
 import { FormField, Honeypot, inputClass, textareaClass } from '@/components/ui/FormField'
 import { Icon } from '@/components/ui/Icon'
+import type { Service } from '@/lib/content/services'
 import { serviceRequestSchema } from '@/lib/validation'
+import type { ServiceLabels } from './ServicesPanels'
 
 export type ServiceFormCopy = {
   title: string
@@ -32,9 +34,12 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 /**
  * The request form inside the /services dialog. The service is fixed by the
- * card that opened it: shown read-only, sent as its slug. Validated here for
- * the message (the same zod schema as the server) and again on the server for
- * the protection — rate limit, honeypot, the slug against the CMS list.
+ * panel that opened it: shown read-only, sent as its slug, with its details
+ * (audience, problem, outputs, time, price) under a fold — the panels show
+ * only a sentence, and this is where someone deciding reads the rest.
+ * Validated here for the message (the same zod schema as the server) and
+ * again on the server for the protection — rate limit, honeypot, the slug
+ * against the CMS list.
  *
  * A failed request keeps everything typed; field errors the server returns are
  * put back on their fields.
@@ -42,10 +47,12 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 export function ServiceRequestForm({
   service,
   copy,
+  labels,
   onClose,
 }: {
-  service: { slug: string; title: string }
+  service: Service
   copy: ServiceFormCopy
+  labels: ServiceLabels
   onClose: () => void
 }) {
   const [status, setStatus] = useState<Status>('idle')
@@ -119,6 +126,7 @@ export function ServiceRequestForm({
               {errors.service.message}
             </p>
           )}
+          <ServiceDetails service={service} labels={labels} />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
@@ -197,5 +205,51 @@ export function ServiceRequestForm({
         </Button>
       </div>
     </form>
+  )
+}
+
+/** what the service is, folded: open it to read before asking */
+function ServiceDetails({ service: s, labels }: { service: Service; labels: ServiceLabels }) {
+  const facts = [
+    { label: labels.audience, value: s.audience },
+    { label: labels.problem, value: s.problem },
+    { label: labels.duration, value: s.duration },
+    { label: labels.price, value: s.price },
+  ].filter((f) => f.value)
+  if (facts.length === 0 && s.outputs.length === 0) return null
+  return (
+    <details className="group mt-2 rounded-md border border-border">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-200 font-bold text-text-muted [&::-webkit-details-marker]:hidden">
+        {labels.details}
+        <Icon name="chevronDown" className="transition-transform duration-200 group-open:rotate-180" />
+      </summary>
+      <div className="space-y-4 border-t border-border px-4 pb-4 pt-3.5 text-200 leading-normal">
+        {s.outputs.length > 0 && (
+          <div>
+            {s.outputsLabel && <p className="font-bold text-text-subtle">{s.outputsLabel}</p>}
+            <ul className="mt-2 space-y-1.5">
+              {s.outputs.map((o) => (
+                <li key={o} className="flex gap-2.5 text-text">
+                  <span aria-hidden className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-forest text-[0.6rem] text-paper">
+                    <Icon name="check" />
+                  </span>
+                  {o}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {facts.length > 0 && (
+          <dl className="grid gap-2">
+            {facts.map((f) => (
+              <div key={f.label} className="flex gap-2">
+                <dt className="shrink-0 text-text-subtle">{f.label}:</dt>
+                <dd className="text-text">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </details>
   )
 }

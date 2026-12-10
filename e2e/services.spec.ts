@@ -1,8 +1,9 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import pg from 'pg'
 
 /**
- * /services: four cards, one request dialog, real rows in `leads`.
+ * /services: four picture panels (one open at a time), one request dialog,
+ * real rows in `leads`.
  *
  * Each run sends its own X-Forwarded-For so the hourly limit (5 requests per
  * address) starts fresh — the suite submits four. The stored rows are read back
@@ -13,11 +14,23 @@ import pg from 'pg'
 const ALERT = '[role="alert"]:not(#__next-route-announcer__)'
 
 const SERVICES = [
-  { button: 'درخواست عارضه‌یابی', title: 'عارضه‌یابی و نقشهٔ راه هوشمندسازی نمایندگی خودرو' },
-  { button: 'درخواست معرفی تاما', title: 'تاما؛ مدیریت فرآیند پذیرش تا ترخیص خودرو' },
-  { button: 'درخواست سیستم‌سازی', title: 'سیستم‌سازی و داشبورد مدیریت عملکرد' },
-  { button: 'درخواست کارگاه', title: 'کارگاه کاربردی هوش مصنوعی برای مدیران' },
+  { slug: 'dealership-diagnosis', short: 'عارضه‌یابی نمایندگی', button: 'درخواست عارضه‌یابی', title: 'عارضه‌یابی و نقشهٔ راه هوشمندسازی نمایندگی خودرو' },
+  { slug: 'tama', short: 'استقرار تاما', button: 'درخواست معرفی تاما', title: 'تاما؛ مدیریت فرآیند پذیرش تا ترخیص خودرو' },
+  { slug: 'systems-dashboard', short: 'سیستم‌سازی و داشبورد', button: 'درخواست سیستم‌سازی', title: 'سیستم‌سازی و داشبورد مدیریت عملکرد' },
+  { slug: 'ai-workshop', short: 'کارگاه هوش مصنوعی', button: 'درخواست کارگاه', title: 'کارگاه کاربردی هوش مصنوعی برای مدیران' },
 ]
+
+/**
+ * Opens a service's panel (a press on its name) and waits until its fold is
+ * live. A closed panel's fold is `inert` and clipped to no height — which
+ * Playwright's visibility check does not see, so the attribute is the test.
+ */
+async function openPanel(page: Page, s: (typeof SERVICES)[number]) {
+  const toggle = page.getByRole('button', { name: s.short, exact: true })
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator(`#svp-${s.slug}`)).not.toHaveAttribute('inert')
+}
 
 function databaseUrl(): string | undefined {
   if (!process.env.DATABASE_URL) {
@@ -35,12 +48,28 @@ test.describe('services', () => {
     await page.setExtraHTTPHeaders({ 'x-forwarded-for': `203.0.113.${Math.floor(Math.random() * 250)}-${Date.now()}` })
   })
 
-  test('shows the four services in order, each with its own button', async ({ page }) => {
+  test('shows the four services in order, one panel open at a time', async ({ page }) => {
     await page.goto('/services')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('از تجربهٔ مدیریتی تا')
-    const titles = await page.locator('main li h2').allInnerTexts()
-    expect(titles).toEqual(SERVICES.map((s) => s.title))
-    for (const s of SERVICES) await expect(page.getByRole('button', { name: s.button })).toBeVisible()
+    const names = await page.locator('main .svp-panel h2').allInnerTexts()
+    expect(names).toEqual(SERVICES.map((s) => s.short))
+    // the first is open; a closed panel's fold (its button with it) is inert
+    await expect(page.getByRole('button', { name: SERVICES[0]!.button })).toBeVisible()
+    await expect(page.locator(`#svp-${SERVICES[1]!.slug}`)).toHaveAttribute('inert', '')
+    for (const s of SERVICES) await openPanel(page, s)
+    await expect(page.locator('.svp-panel[data-open]')).toHaveCount(1)
+    await expect(page.getByRole('button', { name: SERVICES[0]!.short, exact: true })).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('the dialog folds the service’s details above the form', async ({ page }) => {
+    await page.goto('/services')
+    await openPanel(page, SERVICES[2]!)
+    await page.getByRole('button', { name: SERVICES[2]!.button }).click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toContainText(SERVICES[2]!.title)
+    await expect(dialog.getByText('طراحی KPI')).toBeHidden()
+    await dialog.getByText('جزئیات این خدمت').click()
+    await expect(dialog.getByText('طراحی KPI')).toBeVisible()
   })
 
   test('validates on the client and keeps what was typed when the server fails', async ({ page }) => {
@@ -77,6 +106,7 @@ test.describe('services', () => {
     const stamp = Date.now()
     await page.goto('/services')
     for (const [i, s] of SERVICES.entries()) {
+      await openPanel(page, s)
       await page.getByRole('button', { name: s.button }).click()
       const dialog = page.getByRole('dialog')
       await expect(dialog).toContainText(s.title)

@@ -929,6 +929,7 @@ export const SECTIONS = {
     key: 'services.band',
     group: 'services',
     label: 'سرصفحهٔ خدمات',
+    description: 'تیتر بالای پنل‌ها. متن زیر تیتر فعلاً روی صفحه نشان داده نمی‌شود؛ صفحه تصویری است (مالک، ۱۴۰۵/۰۹).',
     fields: [
       { type: 'text', name: 'title', label: 'تیتر', required: true, max: 160, hint: INLINE_HINT },
       { type: 'textarea', name: 'lead', label: 'متن زیر تیتر', max: 500, rows: 3, hint: INLINE_HINT },
@@ -944,7 +945,7 @@ export const SECTIONS = {
     group: 'services',
     label: 'فهرست خدمات',
     description:
-      'ترتیب همین‌جا ترتیب صفحه است. شناسه در نشانی فرم (/services?service=…) و در بررسی سرور به کار می‌رود؛ بعد از انتشار عوضش نکنید.',
+      'ترتیب همین‌جا ترتیب صفحه است. هر خدمت یک پنل تصویری است: بسته، فقط تصویر و عنوان کوتاه؛ باز، مشکل خط‌خورده، یک جمله، سه برچسب و دکمه. مخاطب، مسئله، خروجی‌ها، مدت و قیمت در پنجرهٔ درخواست زیر «جزئیات» می‌آیند. شناسه در نشانی فرم (/services?service=…) و در بررسی سرور به کار می‌رود؛ بعد از انتشار عوضش نکنید.',
     fields: [
       {
         type: 'list',
@@ -954,7 +955,12 @@ export const SECTIONS = {
         max: 8,
         fields: [
           { type: 'text', name: 'slug', label: 'شناسه', required: true, ltr: true, max: 60, hint: 'حروف کوچک لاتین، رقم و خط تیره.' },
-          { type: 'text', name: 'title', label: 'عنوان', required: true, max: 120 },
+          { type: 'text', name: 'title', label: 'عنوان', required: true, max: 120, hint: 'عنوان کامل: در پنجرهٔ درخواست و در فهرست درخواست‌ها.' },
+          { type: 'text', name: 'short', label: 'عنوان کوتاه (روی پنل)', max: 40, hint: 'خالی بماند تا عنوان کامل بیاید.' },
+          { type: 'text', name: 'pain', label: 'مشکل در چند کلمه (خط می‌خورد)', max: 70, hint: 'روی پنل باز، بالای عنوان، با خط طلایی.' },
+          { type: 'textarea', name: 'line', label: 'یک جمله (روی پنل باز)', max: 160, rows: 2 },
+          { type: 'textarea', name: 'chips', label: 'برچسب‌ها (روی پنل باز)', max: 120, rows: 3, hint: 'هر خط یک برچسب؛ حداکثر سه تا.' },
+          { type: 'image', name: 'image', label: 'تصویر پنل', hint: 'مربع (۱۶۰۰×۱۶۰۰). سوژه در وسط و نیمهٔ بالا، پایین تصویر تیره و خالی؛ پنل بسته فقط نوار وسط را نشان می‌دهد.' },
           { type: 'text', name: 'kind', label: 'نوع', max: 80 },
           { type: 'text', name: 'audience', label: 'مخاطب', max: 160 },
           { type: 'textarea', name: 'problem', label: 'مسئله', max: 400, rows: 2 },
@@ -972,6 +978,11 @@ export const SECTIONS = {
         {
           slug: 'dealership-diagnosis',
           title: 'عارضه‌یابی و نقشهٔ راه هوشمندسازی نمایندگی خودرو',
+          short: 'عارضه‌یابی نمایندگی',
+          pain: 'گزارش‌های نامنظم، کارهای وابسته به مدیر',
+          line: 'یک هفته کنار تیم شما؛ سه مشکل اصلی، با راه‌حل و شاخص.',
+          chips: 'جلسهٔ ۹۰ دقیقه‌ای\nیک هفته بررسی\nگزارش مکتوب',
+          image: img('/site-images/service-diagnosis-v1.webp', 'گرهی در طنابی قرمز، درون حلقه‌ای طلایی؛ پس از گره، طناب سیمی طلایی و صاف می‌شود', 1600, 1600),
           kind: 'مشاوره مدیریتی و سیستم‌سازی',
           audience: 'مدیران و مالکان نمایندگی‌های خودروساز',
           problem: 'ضعف نظارت مدیریتی، گزارش‌های نامنظم، ناهماهنگی واحدها و وابستگی زیاد کارها به پیگیری شخص مدیر.',
@@ -986,6 +997,11 @@ export const SECTIONS = {
         {
           slug: 'tama',
           title: 'تاما؛ مدیریت فرآیند پذیرش تا ترخیص خودرو',
+          short: 'استقرار تاما',
+          pain: 'خودروی معطل، مشتری بی‌خبر',
+          line: 'پذیرش تا ترخیص در یک پنل، و اپی که مشتری هر مرحله را در آن می‌بیند.',
+          chips: 'پنل نمایندگی\nاپ مشتری\nآموزش کارکنان',
+          image: img('/site-images/service-tama-v1.webp', 'طنابی قرمز که از پنج حلقهٔ طلایی می‌گذرد و در هر حلقه طلایی‌تر می‌شود', 1600, 1600),
           kind: 'استقرار نرم‌افزار و بهبود فرآیند',
           audience: 'نمایندگی‌ها و مراکز خدمات پس از فروش خودرو',
           problem: 'تأخیر در تحویل خودرو، فراموش‌شدن پیگیری‌ها، اطلاع‌رسانی نامناسب و نداشتن دید مدیریتی کافی.',
@@ -1001,6 +1017,11 @@ export const SECTIONS = {
         {
           slug: 'systems-dashboard',
           title: 'سیستم‌سازی و داشبورد مدیریت عملکرد',
+          short: 'سیستم‌سازی و داشبورد',
+          pain: 'گزارش‌های پراکنده، شاخص‌های نامعلوم',
+          line: 'کارها مستند، مسئولیت‌ها روشن، و برای هر مدیر یک داشبورد.',
+          chips: 'مستندسازی فرآیند\nشاخص عملکرد\nداشبورد مدیریتی',
+          image: img('/site-images/service-systems-v1.webp', 'نخ‌های درهم که به خط‌های طلایی منظم تبدیل می‌شوند', 1600, 1600),
           kind: 'مشاوره و طراحی سیستم مدیریتی',
           audience: 'مدیران نمایندگی‌ها و کسب‌وکارهای خدماتی',
           problem: 'گزارش‌های پراکنده، نبود شاخص عملکرد مشخص، مسئولیت‌های نامشخص و کنترل دشوار فرآیندها.',
@@ -1015,6 +1036,11 @@ export const SECTIONS = {
         {
           slug: 'ai-workshop',
           title: 'کارگاه کاربردی هوش مصنوعی برای مدیران',
+          short: 'کارگاه هوش مصنوعی',
+          pain: 'هوش مصنوعی هست، روش به‌کارگیری‌اش نیست',
+          line: 'سه ساعت کار عملی با ابزارهای واقعی، روی گزارش و تحلیل خود شما.',
+          chips: 'کارگاه عملی\nمحرمانگی اطلاعات\nراهنمای کاربردی',
+          image: img('/site-images/service-ai-v1.webp', 'نورونی از نخ: رشته‌های قرمز به گلوله‌ای از سیم طلایی می‌رسند و یک سیم طلایی از آن بیرون می‌رود', 1600, 1600),
           kind: 'آموزش',
           audience: 'مدیران و کارکنان کلیدی کسب‌وکارها',
           problem: 'استفادهٔ محدود یا غیراصولی از هوش مصنوعی و نداشتن روش عملی برای استفاده از آن در مدیریت.',
@@ -1032,14 +1058,23 @@ export const SECTIONS = {
   'services.labels': section({
     key: 'services.labels',
     group: 'services',
-    label: 'برچسب‌های کارت‌ها',
+    label: 'برچسب‌های صفحهٔ خدمات',
     fields: [
       { type: 'text', name: 'audience', label: 'برچسب مخاطب', required: true, max: 30 },
       { type: 'text', name: 'problem', label: 'برچسب مسئله', required: true, max: 30 },
       { type: 'text', name: 'duration', label: 'برچسب مدت', required: true, max: 30 },
       { type: 'text', name: 'price', label: 'برچسب قیمت', required: true, max: 30 },
+      { type: 'text', name: 'details', label: 'عنوان جزئیات در پنجرهٔ درخواست', required: true, max: 40 },
+      { type: 'text', name: 'hint', label: 'راهنمای کنار تیتر (لپ‌تاپ)', max: 80, hint: 'روی گوشی نشان داده نمی‌شود.' },
     ],
-    defaults: { audience: 'مخاطب', problem: 'مسئله', duration: 'مدت', price: 'قیمت' },
+    defaults: {
+      audience: 'مخاطب',
+      problem: 'مسئله',
+      duration: 'مدت',
+      price: 'قیمت',
+      details: 'جزئیات این خدمت',
+      hint: 'روی هر خدمت بروید تا باز شود',
+    },
   }),
   'services.form': section({
     key: 'services.form',

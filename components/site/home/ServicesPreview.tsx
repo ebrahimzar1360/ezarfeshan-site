@@ -9,7 +9,7 @@ import { ServicesMap } from './ServicesMap'
 /**
  * The homepage's services (1405/09): the chip picture alone; each service
  * opens from its pad (ServicesMap). Each service's button
- * opens its request form (/services?service=slug — ServicesBoard opens it on
+ * opens its request form (/services?service=slug — ServicesPanels opens it on
  * arrival). Copy: home.services; the services themselves: services.items.
  */
 export async function ServicesPreview() {

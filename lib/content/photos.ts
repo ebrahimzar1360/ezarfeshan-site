@@ -48,6 +48,13 @@ export const PHOTOS = {
   pillarProcesses: photo('pillar-processes', 'چرخ‌دنده‌های فلزی زیر ذره‌بین، نماد تحلیل فرایند', 949, 1000),
   pillarSystems: photo('pillar-systems', 'پایگاه داده با سپر و تیک، نماد سیستم مطمئن', 901, 902),
   pillarAi: photo('pillar-ai', 'ربات با نشان AI و نمادهای داده، نماد هوش مصنوعی کاربردی', 731, 1000),
+  // the /services panels (1405/09): the owner's renders, the threads photo and
+  // the TAMA app on one studio ground, by tools/photos/service-panels.mjs —
+  // square, the subject in the middle strip, the lower part dark for the copy
+  serviceDiagnosis: photo('service-diagnosis-v1', 'گرهی در طنابی قرمز، درون حلقه‌ای طلایی؛ پس از گره، طناب سیمی طلایی و صاف می‌شود', 1600, 1600),
+  serviceTama: photo('service-tama-v1', 'طنابی قرمز که از پنج حلقهٔ طلایی می‌گذرد و در هر حلقه طلایی‌تر می‌شود', 1600, 1600),
+  serviceSystems: photo('service-systems-v1', 'نخ‌های درهم که به خط‌های طلایی منظم تبدیل می‌شوند', 1600, 1600),
+  serviceAi: photo('service-ai-v1', 'نورونی از نخ: رشته‌های قرمز به گلوله‌ای از سیم طلایی می‌رسند و یک سیم طلایی از آن بیرون می‌رود', 1600, 1600),
 } as const
 
 /** inner pages that carry a picture in their masthead or body */
@@ -79,6 +86,23 @@ export const PILLAR_PHOTOS = {
   systems: PHOTOS.pillarSystems,
   ai: PHOTOS.pillarAi,
 } as const
+
+/**
+ * The /services panel picture of each shipped service. The CMS field
+ * (services.items → image) ships these same files and wins when set; this
+ * map only covers copy saved before the field existed or emptied by hand.
+ */
+const SERVICE_PHOTOS: Record<string, SitePhoto> = {
+  'dealership-diagnosis': PHOTOS.serviceDiagnosis,
+  tama: PHOTOS.serviceTama,
+  'systems-dashboard': PHOTOS.serviceSystems,
+  'ai-workshop': PHOTOS.serviceAi,
+}
+
+/** the panel picture for a service whose CMS item has none */
+export function servicePhoto(slug: string): SitePhoto | null {
+  return SERVICE_PHOTOS[slug] ?? null
+}
 
 /** the masthead picture of a topic page, if its topic has one */
 export function topicPhoto(slug: string): SitePhoto | null {

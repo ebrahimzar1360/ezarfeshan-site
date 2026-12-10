@@ -325,9 +325,35 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   screens the strip carries the owner's figures (`home.metrics`, computed from
   start years) instead of the line; the separate figures section was removed
   (owner, 1405/09/17: it repeated the strip).
-- **Services** (`/services`, in the nav): four cards from the CMS
-  (`services.*`, `getServices()` in `lib/content/services.ts`), one request
-  dialog (`ServicesBoard` → `ServiceRequestForm`), deep-linkable with
+- **Services** (`/services`, in the nav; reworked 1405/09, owner's pick of
+  several mockups) are **picture panels** (`ServicesPanels`, `.svp-*`), one
+  per CMS service (`services.*`, `getServices()` in `lib/content/services.ts`),
+  on the dark burgundy ground: on a laptop side by side, one open (wider, with
+  its copy) and the rest narrow strips — picture and short name only. A press
+  or keyboard focus opens a panel; a resting mouse opens it after a short
+  intent delay, **side-by-side layout only** (stacked, the layout shift under
+  a still pointer cascade-opened panel after panel). Phones stack them and
+  the open one grows to show its picture. Closed panels' copy is `inert`. The
+  open panel: the old pain struck through in gold (`pain`), the short name
+  (`short`), one sentence (`line`), up to three chips (`chips`) and the
+  request button; the longer copy (audience, problem, outputs, duration,
+  price) is folded under «جزئیات این خدمت» in the request dialog
+  (`ServiceRequestForm`). Saved copy got the new fields from migration
+  `20261210090000_service_panels`. The dialog is portalled to `<body>`: a
+  `<dialog>` inherits the dark band's tokens where it sits.
+  The pictures (`image`, CMS-replaceable) are **one symbol per service in the
+  threads photograph's language** (owner: "like the threads", and nothing the
+  homepage shows): red twisted twine for the problem, polished gold wire for
+  the way out — a knot ringed in gold (diagnosis), a cord through five stage
+  rings that turns gold ring by ring (TAMA), the threads photograph itself
+  (systems), a neuron whose threads gather into a ball of gold wire (AI).
+  `tools/photos/service-panels.mjs` makes all four
+  (`public/site-images/service-*-v1.webp`; bump the version on change — and
+  locally `rm -rf .next/cache/images`, next/image caches by URL); the three
+  drawn ones come from `tools/photos/thread-render.mjs`, a small
+  deterministic software renderer for those two materials. Rejected on the
+  way: device mockups, a clipboard report, a tablet chat (too literal), and
+  the homepage's pillar renders and TAMA screens. Deep-linkable with
   `?service=<slug>` (the homepage `ServicesPreview` buttons use it). The form
   posts to **`/api/leads`** — a body with `service` takes the services branch:
   `serviceRequestSchema` (Iranian mobile in Persian or Latin digits, normalised

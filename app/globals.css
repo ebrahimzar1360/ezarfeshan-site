@@ -2230,6 +2230,253 @@ samp {
   }
   .pb-cta:hover { color: var(--pb-on); filter: brightness(1.08); translate: 0 -1px; }
 
+  /* ---- SERVICES: /services (ServicesPanels), svp- ----------------------------
+     One picture panel per service (owner's pick, 1405/09). Laptop and up: one
+     screen, the panels side by side, the open one wide (flex-grow); its copy
+     is laid at the open width, so while a panel grows it is clipped, never
+     re-wrapped. Phones: the panels stacked, the open one tall. The pictures
+     (tools/photos/service-panels.mjs) are square, the subject in the middle
+     strip and the lower part dark, so a closed strip and an open panel both
+     frame them. */
+  .svp {
+    position: relative;
+    isolation: isolate;
+    padding-block: 6.5rem 2.5rem;
+  }
+  .svp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(60% 45% at 50% 0%, color-mix(in oklab, var(--color-forest) 45%, transparent), transparent 70%);
+  }
+  .svp-in {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) { .svp-in { padding-inline: 1.5rem; } }
+  .svp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-block-end: 1.25rem;
+  }
+  .svp-title {
+    font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .svp-hint { display: none; color: var(--text-subtle); font-size: var(--text-200); }
+
+  .svp-row {
+    --gap: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .svp-panel {
+    --pad: 1.25rem;
+    /* phones: the picture's room above the copy of an open panel */
+    --room: clamp(15rem, 60vw, 22rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 6.75rem;
+    padding: var(--pad);
+    padding-block-start: 3.25rem;
+    border-radius: 1.25rem;
+    background: color-mix(in oklab, black 25%, var(--color-forest-deep));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-paper) 8%, transparent);
+    transition: padding-block-start 650ms var(--ease-brand);
+  }
+  .svp-panel[data-open] { padding-block-start: var(--room); }
+  /* phones: the picture fills the room above the copy; a closed panel shows
+     the band through the subject's upper middle, and opening slides it down */
+  .svp-media {
+    position: absolute;
+    z-index: -2;
+    inset-inline: 0;
+    inset-block-start: 0;
+    height: calc(var(--room) + 5rem);
+    transform: translateY(-22%);
+    transition: transform 650ms var(--ease-brand);
+  }
+  .svp-panel[data-open] .svp-media { transform: none; }
+  .svp-img {
+    object-fit: cover;
+    object-position: 50% 12%;
+    filter: brightness(0.68) saturate(0.85);
+    transform: scale(1.06);
+    transition: filter 600ms var(--ease-brand), transform 1400ms var(--ease-brand);
+  }
+  .svp-panel[data-open] .svp-img { filter: none; transform: none; }
+  .svp-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--color-forest-deep) 94%, black) 0%,
+      color-mix(in oklab, var(--color-forest-deep) 72%, transparent) 36%,
+      transparent 68%
+    );
+  }
+  /* the "open me" mark on a closed panel */
+  .svp-plus {
+    position: absolute;
+    inset-block-start: 0.9rem;
+    inset-inline-end: 0.9rem;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid color-mix(in oklab, var(--color-paper) 35%, transparent);
+    border-radius: 50%;
+    transition: opacity 300ms, transform 500ms var(--ease-brand);
+  }
+  .svp-plus::before,
+  .svp-plus::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 0.75rem;
+    height: 1.5px;
+    margin: auto;
+    border-radius: 2px;
+    background: var(--color-paper);
+  }
+  .svp-plus::after { transform: rotate(90deg); }
+  .svp-panel[data-open] .svp-plus { opacity: 0; transform: rotate(45deg) scale(0.6); }
+
+  .svp-copy { display: flex; flex-direction: column; align-items: flex-start; }
+  /* the parts only an open panel shows: folded to no height, then unfolded */
+  .svp-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 500ms var(--ease-brand), opacity 180ms;
+  }
+  .svp-fold > div { min-height: 0; overflow: hidden; }
+  .svp-panel[data-open] .svp-fold {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 650ms var(--ease-brand) 120ms, opacity 500ms ease 320ms;
+  }
+  .svp-pain {
+    padding-block-end: 0.3rem;
+    font-size: var(--text-300);
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  /* the old problem, struck in gold once the panel has opened */
+  .svp-strike { position: relative; display: inline-block; text-decoration: none; }
+  .svp-strike::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    /* Estedad sits high in its line box: the letters' middle is near 40% */
+    inset-block-start: 40%;
+    block-size: 2.5px;
+    border-radius: 3px;
+    background: var(--color-gold);
+    /* a phrase, not a word: a shallower slant than .ab-strike keeps it on the letters */
+    transform: rotate(-1deg) scaleX(0);
+    transform-origin: 100% 50%;
+    transition: transform 200ms;
+  }
+  .svp-panel[data-open] .svp-strike::after {
+    transform: rotate(-1deg) scaleX(1);
+    transition: transform 700ms var(--ease-brand) 800ms;
+  }
+  .svp-name {
+    font-size: clamp(1.2rem, 0.95rem + 0.75vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .svp-toggle { color: inherit; text-align: start; cursor: pointer; }
+  /* the whole panel answers the toggle: its hit area is stretched over it */
+  .svp-toggle::after { content: ''; position: absolute; inset: 0; border-radius: 1.25rem; }
+  .svp-toggle:focus-visible { outline: none; }
+  .svp-toggle:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -3px; }
+  .svp-panel[data-open] .svp-toggle { cursor: default; }
+  .svp-more { position: relative; z-index: 1; padding-block-start: 0.35rem; }
+  .svp-line { max-width: 36rem; font-size: var(--text-300); line-height: 1.9; color: var(--text-muted); }
+  /* phones: no labels — the sentence and the button are enough there */
+  .svp-chips { display: none; flex-wrap: wrap; gap: 0.4rem; margin-block: 0.8rem 1.1rem; }
+  @media (min-width: 640px) { .svp-chips { display: flex; } }
+  @media (max-width: 639.98px) {
+    .svp-line { margin-block-end: 1rem; }
+    .svp-btn { width: 100%; }
+  }
+  .svp-chips li {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid color-mix(in oklab, var(--color-paper) 20%, transparent);
+    border-radius: 0.6rem;
+    background: color-mix(in oklab, var(--color-paper) 9%, transparent);
+    font-size: var(--text-200);
+    font-weight: 700;
+  }
+
+  @media (min-width: 1024px) {
+    .svp {
+      display: flex;
+      flex-direction: column;
+      height: 100svh;
+      min-height: 40rem;
+      max-height: 75rem;
+      padding-block: 6.25rem 1.75rem;
+    }
+    .svp-in {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      padding-inline: clamp(1.5rem, 3vw, 3.5rem);
+    }
+    .svp-hint { display: block; }
+    .svp-row {
+      --gap: 0.875rem;
+      --grow: 2.8;
+      container-type: inline-size;
+      flex: 1;
+      flex-direction: row;
+      min-height: 0;
+    }
+    .svp-panel {
+      --pad: clamp(1.25rem, 1.7vw, 2rem);
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 0;
+      padding-block-start: var(--pad);
+      cursor: pointer;
+      transition: flex-grow 750ms var(--ease-brand);
+    }
+    .svp-panel[data-open] { flex-grow: var(--grow); padding-block-start: var(--pad); cursor: auto; }
+    .svp-panel:not([data-open]):hover .svp-img { filter: brightness(0.82) saturate(0.95); }
+    .svp-media { inset: 0; height: auto; transform: none; transition: none; }
+    .svp-img { object-position: 50% 50%; }
+    /* the open panel's copy width, from the row's: n panels, one grown */
+    .svp-fold > div {
+      width: calc((100cqi - (var(--n) - 1) * var(--gap)) * var(--grow) / (var(--n) - 1 + var(--grow)) - 2 * var(--pad));
+    }
+  }
+  /* laptops ~768px tall: the labels give way so the picture keeps its air */
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .svp-chips { display: none; }
+    .svp-line { margin-block-end: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svp-panel, .svp-media, .svp-img, .svp-fold, .svp-plus { transition: none; }
+    .svp-strike::after, .svp-panel[data-open] .svp-strike::after { transition: none; }
+  }
+
   /* ---- tilt (components/ui/Tilt) ---------------------------------- */
   .tilt {
     position: relative;
