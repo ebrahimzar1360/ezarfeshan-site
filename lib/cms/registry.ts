@@ -695,6 +695,7 @@ export const SECTIONS = {
     key: 'projects.band',
     group: 'projects',
     label: 'سرصفحه',
+    description: 'تیتر بالای ویترین پروژه‌ها. متن زیر تیتر فعلاً نشان داده نمی‌شود.',
     fields: [
       { type: 'text', name: 'title', label: 'تیتر', required: true, max: 160, hint: INLINE_HINT },
       { type: 'textarea', name: 'lead', label: 'متن زیر تیتر', max: 400, rows: 2 },
@@ -720,7 +721,7 @@ export const SECTIONS = {
           { type: 'text', name: 'status', label: 'وضعیت', max: 40 },
           { type: 'text', name: 'tagline', label: 'شعار کوتاه (صفحهٔ پروژه)', max: 60, hint: 'یک جملهٔ کوتاه زیر نام، به رنگ محصول.' },
           { type: 'textarea', name: 'lead', label: 'توضیح صفحهٔ پروژه', max: 260, rows: 3, hint: 'یکی دو جمله؛ صفحه بدون اسکرول است.' },
-          { type: 'textarea', name: 'features', label: 'برچسب‌ها', max: 160, rows: 3, hint: 'هر خط یک برچسب کوتاه؛ حداکثر سه تا نشان داده می‌شود.' },
+          { type: 'textarea', name: 'features', label: 'برچسب‌ها', max: 160, rows: 3, hint: 'هر خط یک برچسب کوتاه. فعلاً در صفحه نشان داده نمی‌شود؛ صفحه فقط تصویر و یک جمله دارد.' },
           { type: 'link', name: 'cta', label: 'دکمهٔ صفحهٔ پروژه', optional: true },
           { type: 'image', name: 'image', label: 'تصویر یا اسکرین‌شات' },
           {
@@ -882,7 +883,7 @@ export const SECTIONS = {
     label: 'صفحهٔ هر پروژه',
     description: 'متن‌های مشترک صفحهٔ هر پروژه (/projects/…) و کارت‌های فهرست پروژه‌ها. متن خود هر پروژه در «فهرست پروژه‌ها» است.',
     fields: [
-      { type: 'text', name: 'crumb', label: 'نام فهرست در مسیر صفحه', max: 40 },
+      { type: 'text', name: 'crumb', label: 'نام فهرست در مسیر صفحه', max: 40, hint: 'فعلاً نشان داده نمی‌شود.' },
       { type: 'text', name: 'prevLabel', label: 'برچسب پروژهٔ قبلی', max: 20 },
       { type: 'text', name: 'nextLabel', label: 'برچسب پروژهٔ بعدی', max: 20 },
       { type: 'text', name: 'screensLabel', label: 'نام گروه تصویرها (برای صفحه‌خوان)', max: 60 },
@@ -900,6 +901,7 @@ export const SECTIONS = {
     key: 'projects.cta',
     group: 'projects',
     label: 'دعوت پایانی',
+    description: 'فعلاً در صفحهٔ پروژه‌ها نشان داده نمی‌شود؛ صفحه فقط ویترین پروژه‌هاست.',
     fields: CTA_FIELDS,
     defaults: {
       title: 'اگر ایده یا چالشی در کسب‌وکارتان دارید، می‌توانیم با هم بررسی کنیم.',

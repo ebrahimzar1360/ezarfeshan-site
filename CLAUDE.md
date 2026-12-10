@@ -276,8 +276,13 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   `projects.items` fields `tagline`/`lead`/`features` (one per line)/`cta`,
   shared labels in `projects.page`. Screens: `PROJECT_VIEWS` in
   `project-shots.ts` (separate from `PROJECT_SHOTS`, whose files the homepage
-  marks are measured on). `/projects` is a showcase of product-coloured cards
-  (`ProjectTile`), the first full width; the homepage roadmap and the about
+  marks are measured on). The picture is the page (owner, 1405/09/19): copy
+  takes a quarter, no breadcrumb or labels. `/projects` (1405/09/19) has no
+  masthead or closing band: on a laptop it is `ProjectsShowcase` (`.psc-*`) —
+  a track one screen tall per product with a sticky stage, the products
+  rising in turn into one large browser window, the ground cross-fading to
+  each palette, a numbered list to jump; phones get product-coloured cards
+  (`ProjectTile`). The homepage roadmap and the about
   page's «امروز می‌سازم» picture link to the product shown (the about cycle
   holds still under the pointer). **Phones** (owner: too busy) get name,
   line, one picture (main screen only — no phone over it, no switcher), the
@@ -351,7 +356,8 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   No path timeline, learning, field example or closing CTA on the page any
   more — those sections stay in the CMS for the chatbot. Rejected on the way:
   3D pies/orbits, a chess board, a gantt, evaluator dots, any chart in the
-  turning-point tile, generated 3D role icons.
+  turning-point tile, generated 3D role icons. The gold strike over the old
+  belief is drawn when the tile arrives (`html.js [data-shown] .ab-strike`).
 - Biography copy (CMS sections `about.*`) feeds /about, the JSON-LD *and* the
   chatbot — change it once, in the admin.
 

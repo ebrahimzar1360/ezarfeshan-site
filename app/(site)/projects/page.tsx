@@ -1,14 +1,11 @@
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
-import { CmsCta } from '@/components/cms/CmsCta'
-import { Inline } from '@/components/cms/Inline'
-import { PageBand } from '@/components/site/PageBand'
 import { ProjectTile } from '@/components/site/projects/ProjectTile'
-import { Container } from '@/components/ui/Container'
+import { ProjectsShowcase } from '@/components/site/projects/ProjectsShowcase'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { getSection } from '@/lib/cms/content'
 import { cmsMetadata } from '@/lib/cms/metadata'
-import { PAGE_PHOTOS } from '@/lib/content/photos'
+import { plainInline } from '@/lib/cms/tokens'
 import { getProjects, pageViews } from '@/lib/content/projects'
 
 export const revalidate = 3600
@@ -18,49 +15,59 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The showcase: one card per product, each in the product's own colours, its
- * name, short line and main screen; the card opens the product's own page
- * (/projects/<slug>). The first card runs the full width. List and order:
- * CMS projects.items; card copy: tagline (or the old one-line text).
+ * The showcase (owner, 1405/09/19: the pictures are what matters, drop the
+ * rest). No masthead photo and no closing band: the page opens dark under
+ * the header with the products themselves. Laptop and up: ProjectsShowcase,
+ * one still screen the products scroll through, each in its own palette.
+ * Phones: a stack of large product-coloured cards (ProjectTile), each the
+ * link to its page. List and order: CMS projects.items; the heading is
+ * projects.band.title.
  */
 export default async function ProjectsPage() {
   const [band, page, projects] = await Promise.all([getSection('projects.band'), getSection('projects.page'), getProjects()])
+  const title = plainInline(band.title)
+
+  const items = projects.map((p) => {
+    const { views, phone } = pageViews(p)
+    return { project: p, views, phone }
+  })
 
   return (
-    <>
-      <PageBand
-        title={<Inline text={band.title} accentClass="text-gold-light" />}
-        lead={band.lead ? <Inline text={band.lead} accentClass="text-gold-light" /> : undefined}
-        photo={PAGE_PHOTOS.projects}
-      />
+    <section className="psc tone-inverse">
+      {projects.length === 0 ? (
+        <div className="px-4 py-16">
+          <h1 className="mb-8 text-center text-700 font-black">{title}</h1>
+          <EmptyState title="پروژه‌ای برای نمایش نیست" body="به‌زودی پروژه‌های تازه اینجا معرفی می‌شوند." />
+        </div>
+      ) : (
+        <>
+          <div className="hidden lg:block">
+            <ProjectsShowcase
+              title={title}
+              openLabel={page.openLabel}
+              items={items.map(({ project: p, views, phone }) => ({
+                slug: p.slug,
+                name: p.name,
+                tagline: p.tagline || p.text,
+                status: p.status,
+                shots: views.slice(0, 3),
+                phone,
+              }))}
+            />
+          </div>
 
-      <section className="py-12 md:py-20">
-        <Container>
-          {projects.length === 0 ? (
-            <EmptyState title="پروژه‌ای برای نمایش نیست" body="به‌زودی پروژه‌های تازه اینجا معرفی می‌شوند." />
-          ) : (
-            <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
-              {projects.map((p, i) => {
-                const { views, phone } = pageViews(p)
-                const lead = i === 0 && projects.length > 2
-                return (
-                  <li
-                    key={p.slug}
-                    id={p.slug}
-                    data-reveal
-                    style={{ '--d': i % 2 } as CSSProperties}
-                    className={lead ? 'md:col-span-2' : ''}
-                  >
-                    <ProjectTile project={p} views={views} phone={phone} wide={lead} openLabel={page.openLabel} />
-                  </li>
-                )
-              })}
+          <div className="psc-phonelist lg:hidden">
+            <h1 className="text-700 font-black">{title}</h1>
+            <ul className="mt-6 grid gap-5 md:grid-cols-2">
+              {items.map(({ project: p, views, phone }, i) => (
+                <li key={p.slug} id={p.slug} data-reveal style={{ '--d': i % 2 } as CSSProperties}>
+                  <ProjectTile project={p} views={views} phone={phone} openLabel={page.openLabel} />
+                </li>
+              ))}
             </ul>
-          )}
-        </Container>
-      </section>
-
-      <CmsCta section="projects.cta" />
-    </>
+          </div>
+        </>
+      )}
+    </section>
   )
 }

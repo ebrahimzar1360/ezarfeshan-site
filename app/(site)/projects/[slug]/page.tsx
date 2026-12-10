@@ -56,15 +56,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div aria-hidden className="pjd-ground" />
       <div className="pjd-main">
         <div className="pjd-copy">
-          {copy.crumb && (
-            <nav aria-label="مسیر صفحه" className="pjd-crumb text-200 text-text-muted">
-              <Link href="/projects" className="hover:text-text">
-                {copy.crumb}
-              </Link>
-              <span aria-hidden> / </span>
-              <span aria-current="page">{p.name}</span>
-            </nav>
-          )}
           {p.status && (
             <p className="pjd-pill hero-rise" style={{ '--dl': '0.05s' } as CSSProperties}>
               <i aria-hidden />
@@ -83,13 +74,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <p className="pjd-lead hero-rise" style={{ '--dl': '0.2s' } as CSSProperties}>
               {p.lead}
             </p>
-          )}
-          {p.features.length > 0 && (
-            <ul className="pjd-chips hero-rise" style={{ '--dl': '0.25s' } as CSSProperties}>
-              {p.features.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
           )}
           {p.cta && (
             <div className="pjd-cta hero-rise" style={{ '--dl': '0.3s' } as CSSProperties}>
