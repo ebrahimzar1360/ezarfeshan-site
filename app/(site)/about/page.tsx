@@ -28,7 +28,7 @@ function Eyebrow({ children, onDark }: { children: ReactNode; onDark?: boolean }
 /**
  * The whole page is one screen on a laptop or larger (owner, 1405/09/18): a
  * bento of five tiles sized by priority — the portrait with a short slogan and
- * the years badge, the road as bars (chess among them, its year still to come), the turning
+ * the years badge, the road as bars (chess among them, since 1404), the turning
  * point, what he builds today (the products' real screens), the
  * credentials. Phones stack the tiles in that order.
  *

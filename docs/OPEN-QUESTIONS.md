@@ -1029,7 +1029,7 @@ Satori الگوریتم bidi ندارد. `app/api/og/route.tsx` این را در
 
 ## Chess board start year (1405/09/18)
 
-The about chart's fifth row, «ریاست هیئت شطرنج لارستان», has no start year:
-the owner is asking. It is saved with `yearPending`, so the row shows no
-number and no bar. When the year is known: admin → about → مسیر حرفه‌ای →
-that milestone → enter the year, untick «سال شروع هنوز معلوم نیست».
+Answered: the owner has chaired the Larestan chess board since **1404**. The
+default carries it and migration `20261213090000_chess_year` fills saved copy
+where the row was still `yearPending`. The flag stays in the admin for any
+future milestone whose year is not known yet.

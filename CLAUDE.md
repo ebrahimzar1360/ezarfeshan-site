@@ -403,10 +403,10 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   crossfading in `ShotCycle`, the count of shown projects, a link to
   /projects; laptop and up only — phones skip it) — it replaced a roles
   list that repeated the bars (owner, 1405/09/18); the credentials as short
-  marks (`mark`/`caption`). The chess board is a fifth bar whose start year
-  is not known yet: `yearPending` on a milestone shows the row with no
-  number and an empty dashed track — never a guessed duration. Untick it
-  and enter the year in the admin once the owner has it. Phones stack the tiles.
+  marks (`mark`/`caption`). The chess board is the fifth bar (since 1404,
+  migration `20261213090000_chess_year`). `yearPending` on a milestone
+  still shows a row with no number and an empty dashed track for a year
+  not known yet — never a guessed duration. Phones stack the tiles.
   No path timeline, learning, field example or closing CTA on the page any
   more — those sections stay in the CMS for the chatbot. Rejected on the way:
   3D pies/orbits, a chess board, a gantt, evaluator dots, any chart in the
