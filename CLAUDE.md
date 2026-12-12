@@ -341,19 +341,19 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   (`ServiceRequestForm`). Saved copy got the new fields from migration
   `20261210090000_service_panels`. The dialog is portalled to `<body>`: a
   `<dialog>` inherits the dark band's tokens where it sits.
-  The pictures (`image`, CMS-replaceable) are **one symbol per service in the
-  threads photograph's language** (owner: "like the threads", and nothing the
-  homepage shows): red twisted twine for the problem, polished gold wire for
-  the way out — a knot ringed in gold (diagnosis), a cord through five stage
-  rings that turns gold ring by ring (TAMA), the threads photograph itself
-  (systems), a neuron whose threads gather into a ball of gold wire (AI).
-  `tools/photos/service-panels.mjs` makes all four
-  (`public/site-images/service-*-v1.webp`; bump the version on change — and
-  locally `rm -rf .next/cache/images`, next/image caches by URL); the three
-  drawn ones come from `tools/photos/thread-render.mjs`, a small
-  deterministic software renderer for those two materials. Rejected on the
-  way: device mockups, a clipboard report, a tablet chat (too literal), and
-  the homepage's pillar renders and TAMA screens. Deep-linkable with
+  The pictures (`image`, CMS-replaceable) are **one symbol per service, red
+  for the problem and gold for the way out** (owner: "like the threads", and
+  nothing the homepage shows). Three are the **owner's own renders**
+  (`brand-source/services/*-owner.webp`, 1024×1536): a cracked red sphere
+  opening on gold gears (diagnosis), a car key on a cord that turns from red
+  twine to gold wire (TAMA), red threads into a glass block with a gold brain
+  and gold lines out (AI); systems is the threads photograph itself.
+  `tools/photos/service-panels.mjs` re-encodes them
+  (`public/site-images/service-*-v<n>.webp`; bump the version on change — and
+  locally `rm -rf .next/cache/images`, next/image caches by URL). Rejected on
+  the way: device mockups, a clipboard report, a tablet chat (too literal),
+  the homepage's pillar renders and TAMA screens, and self-drawn thread
+  symbols (a knot, stage rings, a neuron — "نه بابا این چیه"). Deep-linkable with
   `?service=<slug>` (the homepage `ServicesPreview` buttons use it). The form
   posts to **`/api/leads`** — a body with `service` takes the services branch:
   `serviceRequestSchema` (Iranian mobile in Persian or Latin digits, normalised

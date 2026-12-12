@@ -2461,7 +2461,9 @@ samp {
     .svp-panel[data-open] { flex-grow: var(--grow); padding-block-start: var(--pad); cursor: auto; }
     .svp-panel:not([data-open]):hover .svp-img { filter: brightness(0.82) saturate(0.95); }
     .svp-media { inset: 0; height: auto; transform: none; transition: none; }
-    .svp-img { object-position: 50% 50%; }
+    /* an open panel is wider than tall: show the dark floor, so the symbol
+       rises above the copy */
+    .svp-img { object-position: 50% 85%; }
     /* the open panel's copy width, from the row's: n panels, one grown */
     .svp-fold > div {
       width: calc((100cqi - (var(--n) - 1) * var(--gap)) * var(--grow) / (var(--n) - 1 + var(--grow)) - 2 * var(--pad));

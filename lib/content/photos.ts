@@ -48,13 +48,12 @@ export const PHOTOS = {
   pillarProcesses: photo('pillar-processes', 'چرخ‌دنده‌های فلزی زیر ذره‌بین، نماد تحلیل فرایند', 949, 1000),
   pillarSystems: photo('pillar-systems', 'پایگاه داده با سپر و تیک، نماد سیستم مطمئن', 901, 902),
   pillarAi: photo('pillar-ai', 'ربات با نشان AI و نمادهای داده، نماد هوش مصنوعی کاربردی', 731, 1000),
-  // the /services panels (1405/09): the owner's renders, the threads photo and
-  // the TAMA app on one studio ground, by tools/photos/service-panels.mjs —
-  // square, the subject in the middle strip, the lower part dark for the copy
-  serviceDiagnosis: photo('service-diagnosis-v1', 'گرهی در طنابی قرمز، درون حلقه‌ای طلایی؛ پس از گره، طناب سیمی طلایی و صاف می‌شود', 1600, 1600),
-  serviceTama: photo('service-tama-v1', 'طنابی قرمز که از پنج حلقهٔ طلایی می‌گذرد و در هر حلقه طلایی‌تر می‌شود', 1600, 1600),
+  // the /services panels (1405/09): three of the owner's own renders and the
+  // threads photograph, via tools/photos/service-panels.mjs
+  serviceDiagnosis: photo('service-diagnosis-v2', 'گوی قرمز ترک‌خورده‌ای که باز می‌شود و چرخ‌دنده‌های طلایی درونش پیداست', 1024, 1536),
+  serviceTama: photo('service-tama-v2', 'سوئیچ خودرو آویخته از نخی که از کنف قرمز به سیم طلایی صاف تبدیل می‌شود', 1024, 1536),
   serviceSystems: photo('service-systems-v1', 'نخ‌های درهم که به خط‌های طلایی منظم تبدیل می‌شوند', 1600, 1600),
-  serviceAi: photo('service-ai-v1', 'نورونی از نخ: رشته‌های قرمز به گلوله‌ای از سیم طلایی می‌رسند و یک سیم طلایی از آن بیرون می‌رود', 1600, 1600),
+  serviceAi: photo('service-ai-v2', 'نخ‌های قرمز درهم که وارد قابی شیشه‌ای با مغزی طلایی می‌شوند و خط‌های طلایی منظم از آن بیرون می‌آیند', 1024, 1536),
 } as const
 
 /** inner pages that carry a picture in their masthead or body */

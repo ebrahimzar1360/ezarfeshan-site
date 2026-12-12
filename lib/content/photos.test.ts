@@ -21,7 +21,7 @@ describe('site photos', () => {
     expect(projectPhoto('gam')).toBeNull()
     expect(projectPhoto('budgetyar')).toBeNull()
     expect(topicPhoto('unknown')).toBeNull()
-    expect(servicePhoto('tama')?.src).toBe('/site-images/service-tama-v1.webp')
+    expect(servicePhoto('tama')?.src).toBe('/site-images/service-tama-v2.webp')
     expect(servicePhoto('unknown')).toBeNull()
   })
 })

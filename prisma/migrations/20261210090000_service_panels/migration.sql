@@ -16,13 +16,13 @@ SET "value" = jsonb_set(s."value", '{items}', (
             'pain', 'گزارش‌های نامنظم، کارهای وابسته به مدیر',
             'line', 'یک هفته کنار تیم شما؛ سه مشکل اصلی، با راه‌حل و شاخص.',
             'chips', E'جلسهٔ ۹۰ دقیقه‌ای\nیک هفته بررسی\nگزارش مکتوب',
-            'image', jsonb_build_object('src', '/site-images/service-diagnosis-v1.webp', 'alt', 'گرهی در طنابی قرمز، درون حلقه‌ای طلایی؛ پس از گره، طناب سیمی طلایی و صاف می‌شود', 'width', 1600, 'height', 1600))
+            'image', jsonb_build_object('src', '/site-images/service-diagnosis-v2.webp', 'alt', 'گوی قرمز ترک‌خورده‌ای که باز می‌شود و چرخ‌دنده‌های طلایی درونش پیداست', 'width', 1024, 'height', 1536))
           WHEN item->>'slug' = 'tama' THEN item || jsonb_build_object(
             'short', 'استقرار تاما',
             'pain', 'خودروی معطل، مشتری بی‌خبر',
             'line', 'پذیرش تا ترخیص در یک پنل، و اپی که مشتری هر مرحله را در آن می‌بیند.',
             'chips', E'پنل نمایندگی\nاپ مشتری\nآموزش کارکنان',
-            'image', jsonb_build_object('src', '/site-images/service-tama-v1.webp', 'alt', 'طنابی قرمز که از پنج حلقهٔ طلایی می‌گذرد و در هر حلقه طلایی‌تر می‌شود', 'width', 1600, 'height', 1600))
+            'image', jsonb_build_object('src', '/site-images/service-tama-v2.webp', 'alt', 'سوئیچ خودرو آویخته از نخی که از کنف قرمز به سیم طلایی صاف تبدیل می‌شود', 'width', 1024, 'height', 1536))
           WHEN item->>'slug' = 'systems-dashboard' THEN item || jsonb_build_object(
             'short', 'سیستم‌سازی و داشبورد',
             'pain', 'گزارش‌های پراکنده، شاخص‌های نامعلوم',
@@ -34,7 +34,7 @@ SET "value" = jsonb_set(s."value", '{items}', (
             'pain', 'هوش مصنوعی هست، روش به‌کارگیری‌اش نیست',
             'line', 'سه ساعت کار عملی با ابزارهای واقعی، روی گزارش و تحلیل خود شما.',
             'chips', E'کارگاه عملی\nمحرمانگی اطلاعات\nراهنمای کاربردی',
-            'image', jsonb_build_object('src', '/site-images/service-ai-v1.webp', 'alt', 'نورونی از نخ: رشته‌های قرمز به گلوله‌ای از سیم طلایی می‌رسند و یک سیم طلایی از آن بیرون می‌رود', 'width', 1600, 'height', 1600))
+            'image', jsonb_build_object('src', '/site-images/service-ai-v2.webp', 'alt', 'نخ‌های قرمز درهم که وارد قابی شیشه‌ای با مغزی طلایی می‌شوند و خط‌های طلایی منظم از آن بیرون می‌آیند', 'width', 1024, 'height', 1536))
           ELSE item
         END ORDER BY ord), '[]'::jsonb)
       FROM jsonb_array_elements(s."value"->'items') WITH ORDINALITY AS t(item, ord)
