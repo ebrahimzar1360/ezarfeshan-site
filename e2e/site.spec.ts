@@ -15,7 +15,7 @@ test('the homepage states the promise within one screen', async ({ page }) => {
 
 test('an article opens from the list and is readable', async ({ page }) => {
   await page.goto('/articles')
-  await page.getByRole('heading', { level: 3 }).first().click()
+  await page.getByRole('heading', { level: 2 }).first().click()
   await expect(page).toHaveURL(/\/articles\//)
   await expect(page.locator('.prose p').first()).toBeVisible()
 })

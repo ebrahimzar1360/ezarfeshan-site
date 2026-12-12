@@ -333,6 +333,15 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   screens the strip carries the owner's figures (`home.metrics`, computed from
   start years) instead of the line; the separate figures section was removed
   (owner, 1405/09/17: it repeated the strip).
+- **Article list** (1405/09, owner's pick of three mockups) is a **table of
+  contents** (`ArticleIndex`, `.ai-*`), on /articles, its pages and
+  /topics/<slug>: the title large, the lead, the topic chips, then one row per
+  piece between hairlines — number (running on across pages), title, first
+  topic, reading time. On a laptop with a mouse, pointing at a row floats the
+  article's own cover beside it, tilted, over the topic/time columns; a piece
+  without a cover shows none. No masthead picture, no cards, no references
+  box. Topic pages keep the small breadcrumb (it carries the JSON-LD).
+  Rejected: a magazine front (the homepage already has one), an author column.
 - **Services** (`/services`, in the nav; reworked 1405/09, owner's pick of
   several mockups) are **picture panels** (`ServicesPanels`, `.svp-*`), one
   per CMS service (`services.*`, `getServices()` in `lib/content/services.ts`),

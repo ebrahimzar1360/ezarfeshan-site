@@ -1,13 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ArticleGrid } from '@/components/ui/ArticleGrid'
-import { PageHeader } from '@/components/ui/PageHeader'
-import { Breadcrumb } from '@/components/ui/Breadcrumb'
+import { ArticleIndex } from '@/components/site/articles/ArticleIndex'
+import { ArticlesHead } from '@/components/site/articles/ArticlesHead'
 import { Container } from '@/components/ui/Container'
 import { Pagination } from '@/components/ui/Pagination'
-import { TopicChips } from '@/components/ui/TopicChips'
 import { faNum } from '@/lib/format'
-import { pageCount, parsePageParam } from '@/lib/content/pagination'
+import { pageCount, pageOffset, parsePageParam } from '@/lib/content/pagination'
 import { getArticlesByTopicPage, getTopicBySlug, getTopics } from '@/lib/content/queries'
 
 export const revalidate = 3600
@@ -60,30 +58,23 @@ export default async function TopicPaginated({
     .map((t) => ({ slug: t.slug, name: t.name, count: t._count.articles }))
 
   return (
-    <>
-    <PageHeader eyebrow="موضوع" title={`${topic.name} — صفحهٔ ${faNum(n)}`}>
-      <div className="mb-8">
-      <Breadcrumb
+    <Container className="ai-page">
+      <ArticlesHead
+        title={`${topic.name} — صفحهٔ ${faNum(n)}`}
+        topics={withArticles}
+        activeSlug={topic.slug}
         trail={[
           { name: 'موضوع‌ها', path: '/topics' },
           { name: topic.name, path: `/topics/${topic.slug}` },
           { name: `صفحهٔ ${faNum(n)}`, path: `/topics/${topic.slug}/page/${n}` },
         ]}
       />
-      </div>
-    </PageHeader>
-    <Container className="py-14 md:py-20">
-
-      <TopicChips topics={withArticles} activeSlug={topic.slug} />
-
-      <ArticleGrid items={items} />
-
+      <ArticleIndex items={items} start={pageOffset(n)} />
       <Pagination
         page={n}
         count={pageCount(total)}
         hrefFor={(p) => (p === 1 ? `/topics/${slug}` : `/topics/${slug}/page/${p}`)}
       />
     </Container>
-    </>
   )
 }

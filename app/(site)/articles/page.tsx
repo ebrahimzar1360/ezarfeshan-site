@@ -1,15 +1,12 @@
 import type { Metadata } from 'next'
 import { Inline } from '@/components/cms/Inline'
-import { PageBand } from '@/components/site/PageBand'
-import { ReferencesNote } from '@/components/site/ReferencesNote'
-import { ArticleGrid } from '@/components/ui/ArticleGrid'
+import { ArticleIndex } from '@/components/site/articles/ArticleIndex'
+import { ArticlesHead } from '@/components/site/articles/ArticlesHead'
 import { Container } from '@/components/ui/Container'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Pagination } from '@/components/ui/Pagination'
-import { TopicChips } from '@/components/ui/TopicChips'
 import { getSection } from '@/lib/cms/content'
 import { cmsMetadata } from '@/lib/cms/metadata'
-import { PAGE_PHOTOS } from '@/lib/content/photos'
 import { pageCount } from '@/lib/content/pagination'
 import { getPublishedArticlesPage, getTopics } from '@/lib/content/queries'
 
@@ -28,35 +25,29 @@ export default async function ArticlesPage() {
   const chips = topics.map((t) => ({ slug: t.slug, name: t.name }))
 
   return (
-    <>
-      <PageBand
-        title={<Inline text={copy.title} accentClass="text-gold-light" />}
-        lead={copy.lead ? <Inline text={copy.lead} accentClass="text-gold-light" /> : undefined}
-        photo={PAGE_PHOTOS.articles}
+    <Container className="ai-page">
+      <ArticlesHead
+        title={<Inline text={copy.title} />}
+        lead={copy.lead ? <Inline text={copy.lead} /> : undefined}
+        topics={chips}
       />
 
-      <Container className="py-12 md:py-16">
-        <TopicChips topics={chips} />
-
-        {items.length === 0 ? (
-          <EmptyState
-            title={copy.emptyTitle}
-            body={copy.emptyText}
-            action={copy.emptyAction.label && copy.emptyAction.href ? copy.emptyAction : undefined}
+      {items.length === 0 ? (
+        <EmptyState
+          title={copy.emptyTitle}
+          body={copy.emptyText}
+          action={copy.emptyAction.label && copy.emptyAction.href ? copy.emptyAction : undefined}
+        />
+      ) : (
+        <>
+          <ArticleIndex items={items} />
+          <Pagination
+            page={1}
+            count={pageCount(total)}
+            hrefFor={(n) => (n === 1 ? '/articles' : `/articles/page/${n}`)}
           />
-        ) : (
-          <>
-            <ArticleGrid items={items} priorityFirst />
-            <Pagination
-              page={1}
-              count={pageCount(total)}
-              hrefFor={(n) => (n === 1 ? '/articles' : `/articles/page/${n}`)}
-            />
-          </>
-        )}
-
-        <ReferencesNote className="mt-14 md:mt-20" />
-      </Container>
-    </>
+        </>
+      )}
+    </Container>
   )
 }

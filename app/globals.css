@@ -2230,6 +2230,87 @@ samp {
   }
   .pb-cta:hover { color: var(--pb-on); filter: brightness(1.08); translate: 0 -1px; }
 
+  /* ---- ARTICLE INDEX: /articles, /topics/<slug> (ArticleIndex), ai- --------
+     The list as a table of contents (owner's pick, 1405/09): rows between
+     hairlines — number, the title large, topic, reading time. With a mouse
+     on a laptop, pointing at a row floats its cover beside it, tilted. */
+  .ai-page { padding-block: 2.5rem 4rem; }
+  .ai-head { display: flex; flex-direction: column; gap: 1.75rem; }
+  .ai-head nav { margin-block-end: 2rem; }
+  .ai-h1 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 800; line-height: 1.2; }
+  .ai-lead { margin-block-start: 0.85rem; max-width: 40rem; font-size: var(--text-300); line-height: 1.9; color: var(--text-muted); }
+  .ai { border-block-end: 1px solid var(--border); }
+  .ai > li { border-block-start: 1px solid var(--border); }
+  .ai-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    padding: 1.1rem 0.25rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .ai-row::before {
+    content: '';
+    position: absolute;
+    inset-block: 1.1rem;
+    inset-inline-start: -0.9rem;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--color-gold);
+    opacity: 0;
+    transition: opacity 200ms var(--ease-brand);
+  }
+  .ai-num { font-size: var(--text-200); font-weight: 700; color: var(--text-subtle); }
+  .ai-title { font-size: var(--text-500); font-weight: 800; line-height: 1.6; transition: color 200ms var(--ease-brand); }
+  .ai-meta { grid-column: 2; display: flex; gap: 0.6rem; font-size: var(--text-200); color: var(--text-subtle); }
+  .ai-topic::after { content: '·'; margin-inline-start: 0.6rem; }
+  .ai-pv { display: none; }
+  .ai-row:hover .ai-title, .ai-row:focus-visible .ai-title { color: var(--link); }
+  .ai-row:hover::before, .ai-row:focus-visible::before { opacity: 1; }
+  .ai-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 0.5rem; }
+  @media (min-width: 768px) {
+    .ai-page { padding-block: 3.5rem 5rem; }
+    .ai-row {
+      grid-template-columns: 4rem 1fr 10rem 6rem;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.35rem 0.5rem;
+    }
+    .ai-row:hover, .ai-row:focus-visible {
+      background: linear-gradient(to left, var(--bg-raised), transparent);
+    }
+    .ai-title { font-size: clamp(1.25rem, 1.75vw, 1.6rem); }
+    .ai-meta { display: contents; }
+    .ai-topic::after { content: none; }
+    .ai-time { text-align: end; }
+  }
+  @media (min-width: 1024px) and (hover: hover) {
+    .ai-pv {
+      position: absolute;
+      z-index: 2;
+      inset-inline-end: 0.5rem;
+      top: 50%;
+      display: block;
+      width: 17rem;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 0.9rem;
+      box-shadow: 0 30px 60px -20px color-mix(in oklab, var(--color-forest-deep) 55%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-50%) rotate(-3deg) scale(0.92);
+      transition: opacity 250ms var(--ease-brand), transform 350ms var(--ease-brand);
+    }
+    .ai-pv img { object-fit: cover; }
+    .ai-row:hover .ai-pv, .ai-row:focus-visible .ai-pv { opacity: 1; transform: translateY(-50%) rotate(-3deg) scale(1); }
+    .ai > li:has(.ai-row:hover) { position: relative; z-index: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-pv { transition: opacity 150ms linear; }
+  }
+
   /* ---- CONTACT: /contact, ct- -----------------------------------------------
      Two halves on one screen (owner's pick, 1405/09): the desk portrait on
      the dark ground with the title and the channels, the form on paper. It

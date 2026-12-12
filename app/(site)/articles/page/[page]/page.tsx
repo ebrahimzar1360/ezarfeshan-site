@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ArticleGrid } from '@/components/ui/ArticleGrid'
-import { PageHeader } from '@/components/ui/PageHeader'
+import { ArticleIndex } from '@/components/site/articles/ArticleIndex'
+import { ArticlesHead } from '@/components/site/articles/ArticlesHead'
 import { Container } from '@/components/ui/Container'
 import { Pagination } from '@/components/ui/Pagination'
-import { TopicChips } from '@/components/ui/TopicChips'
 import { faNum } from '@/lib/format'
-import { pageCount, parsePageParam } from '@/lib/content/pagination'
+import { pageCount, pageOffset, parsePageParam } from '@/lib/content/pagination'
 import { getPublishedArticlesPage, getPublishedArticles, getTopics } from '@/lib/content/queries'
 
 export const revalidate = 3600
@@ -69,20 +68,14 @@ export default async function ArticlesPaginated({
     .map((t) => ({ slug: t.slug, name: t.name, count: t._count.articles }))
 
   return (
-    <>
-    <PageHeader eyebrow="مقالات" title={`نوشته‌ها — صفحهٔ ${faNum(n)}`} />
-    <Container className="py-14 md:py-20">
-
-      <TopicChips topics={withArticles} />
-
-      <ArticleGrid items={items} />
-
+    <Container className="ai-page">
+      <ArticlesHead title={`یادداشت‌ها — صفحهٔ ${faNum(n)}`} topics={withArticles} />
+      <ArticleIndex items={items} start={pageOffset(n)} />
       <Pagination
         page={n}
         count={pageCount(total)}
         hrefFor={(p) => (p === 1 ? '/articles' : `/articles/page/${p}`)}
       />
     </Container>
-    </>
   )
 }

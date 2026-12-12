@@ -1,16 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { FramedPhoto } from '@/components/site/FramedPhoto'
-import { ArticleGrid } from '@/components/ui/ArticleGrid'
-import { PageHeader } from '@/components/ui/PageHeader'
-import { faNum } from '@/lib/format'
-import { Breadcrumb } from '@/components/ui/Breadcrumb'
+import { ArticleIndex } from '@/components/site/articles/ArticleIndex'
+import { ArticlesHead } from '@/components/site/articles/ArticlesHead'
 import { Container } from '@/components/ui/Container'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Pagination } from '@/components/ui/Pagination'
-import { TopicChips } from '@/components/ui/TopicChips'
 import { pageCount } from '@/lib/content/pagination'
-import { topicPhoto } from '@/lib/content/photos'
 import { getArticlesByTopicPage, getTopicBySlug, getTopics } from '@/lib/content/queries'
 
 export const revalidate = 3600
@@ -56,39 +51,29 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const withArticles = topics
     .filter((t) => t._count.articles > 0)
     .map((t) => ({ slug: t.slug, name: t.name, count: t._count.articles }))
-  const photo = topicPhoto(topic.slug)
 
   return (
-    <>
-    <PageHeader
-      eyebrow={`موضوع · ${faNum(total)} مقاله`}
-      title={topic.name}
-      lead={topic.description ?? undefined}
-      aside={photo ? <FramedPhoto photo={photo} priority /> : undefined}
-    >
-      <div className="mb-8">
-      <Breadcrumb
+    <Container className="ai-page">
+      <ArticlesHead
+        title={topic.name}
+        lead={topic.description ?? undefined}
+        topics={withArticles}
+        activeSlug={topic.slug}
         trail={[
           { name: 'موضوع‌ها', path: '/topics' },
           { name: topic.name, path: `/topics/${topic.slug}` },
         ]}
       />
-      </div>
-    </PageHeader>
-    <Container className="py-14 md:py-20">
-
-      <TopicChips topics={withArticles} activeSlug={topic.slug} />
-
 
       {items.length === 0 ? (
         <EmptyState
-          title="هنوز مقاله‌ای در این موضوع منتشر نشده"
+          title="هنوز یادداشتی در این موضوع منتشر نشده"
           body="موضوع‌های دیگر را ببین یا از فهرست کامل شروع کن."
-          action={{ label: 'همهٔ مقالات', href: '/articles' }}
+          action={{ label: 'همهٔ یادداشت‌ها', href: '/articles' }}
         />
       ) : (
         <>
-          <ArticleGrid items={items} priorityFirst />
+          <ArticleIndex items={items} />
           <Pagination
             page={1}
             count={pageCount(total)}
@@ -97,6 +82,5 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         </>
       )}
     </Container>
-    </>
   )
 }
