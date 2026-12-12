@@ -332,8 +332,10 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   its copy) and the rest narrow strips — picture and short name only. A press
   or keyboard focus opens a panel; a resting mouse opens it after a short
   intent delay, **side-by-side layout only** (stacked, the layout shift under
-  a still pointer cascade-opened panel after panel). Phones stack them and
-  the open one grows to show its picture. Closed panels' copy is `inert`. The
+  a still pointer cascade-opened panel after panel). Phones stack them: a
+  closed one is its name beside a small square of its picture (a strip cut
+  from a tall picture showed only a rope end — owner, 1405/09), and the open
+  one grows that square into its picture. Closed panels' copy is `inert`. The
   open panel: the old pain struck through in gold (`pain`), the short name
   (`short`), one sentence (`line`), up to three chips (`chips`) and the
   request button; the longer copy (audience, problem, outputs, duration,

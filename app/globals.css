@@ -2298,18 +2298,41 @@ samp {
     transition: padding-block-start 650ms var(--ease-brand);
   }
   .svp-panel[data-open] { padding-block-start: var(--room); }
-  /* phones: the picture fills the room above the copy; a closed panel shows
-     the band through the subject's upper middle, and opening slides it down */
+  /* phones: the picture fills the room above the copy of an open panel; a
+     closed panel shows the whole symbol as a small square beside its name
+     (a strip cut from a tall picture showed only a rope end or a glass rim),
+     and opening grows that square into the room */
   .svp-media {
     position: absolute;
     z-index: -2;
     inset-inline: 0;
     inset-block-start: 0;
     height: calc(var(--room) + 5rem);
-    transform: translateY(-22%);
-    transition: transform 650ms var(--ease-brand);
+    overflow: hidden;
   }
-  .svp-panel[data-open] .svp-media { transform: none; }
+  @media (max-width: 1023.98px) {
+    .svp-media {
+      transition: inset-inline-start 650ms var(--ease-brand), inset-inline-end 650ms var(--ease-brand),
+        inset-block-start 650ms var(--ease-brand), height 650ms var(--ease-brand), border-radius 650ms var(--ease-brand);
+    }
+    .svp-plus { display: none; }
+    .svp-panel:not([data-open]) {
+      justify-content: center;
+      min-height: 6.5rem;
+      padding-block-start: var(--pad);
+      padding-inline-end: calc(var(--pad) + 5.75rem);
+    }
+    .svp-panel:not([data-open]) .svp-media {
+      inset-block-start: 0.75rem;
+      inset-inline-start: calc(100% - 5.75rem);
+      inset-inline-end: 0.75rem;
+      height: calc(100% - 1.5rem);
+      border-radius: 0.875rem;
+    }
+    .svp-panel:not([data-open]) .svp-img { object-position: 50% 45%; filter: none; transform: none; }
+    .svp-panel:not([data-open]) .svp-shade { opacity: 0; }
+    .svp-shade { transition: opacity 650ms var(--ease-brand); }
+  }
   .svp-img {
     object-fit: cover;
     object-position: 50% 12%;
