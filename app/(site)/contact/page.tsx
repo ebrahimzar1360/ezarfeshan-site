@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/Icon'
 import { getSection } from '@/lib/cms/content'
 import { cmsMetadata } from '@/lib/cms/metadata'
 import { PHOTOS } from '@/lib/content/photos'
-import { getChannels } from '@/lib/cms/site'
+import { getChannels, getIdentity } from '@/lib/cms/site'
 
 export const revalidate = 3600
 
@@ -20,13 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * four channels; on the other side the form on paper. No telephone and no
  * street address — removed at the owner's request (1405/07/24). A channel
  * shows its `short` text when it has one (a long URL does not fit a tile).
- * Phones stack the halves. Copy, channels and form labels are the CMS's.
+ * Phones stack the halves, and keep type off the picture (owner): a small
+ * round portrait beside the title, the channels as four icons. Copy, channels and form labels are the CMS's.
  */
 export default async function ContactPage() {
-  const [page, form, channels] = await Promise.all([
+  const [page, form, channels, identity] = await Promise.all([
     getSection('contact.page'),
     getSection('contact.form'),
     getChannels(),
+    getIdentity(),
   ])
   const photo = PHOTOS.homeHero
 
@@ -35,6 +37,7 @@ export default async function ContactPage() {
       <section className="ct-side tone-inverse" aria-labelledby="contact-title">
         <Image src={photo.src} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="ct-photo" />
         <div className="ct-side-in">
+          <Image src={identity.portrait.src || photo.src} alt="" width={160} height={160} className="ct-avatar" />
           <h1 id="contact-title" className="ct-title">
             <Inline text={page.title} accentClass="text-gold-light" />
           </h1>

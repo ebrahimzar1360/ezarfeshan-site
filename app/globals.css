@@ -2245,25 +2245,20 @@ samp {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    /* phones: the face clears the header and stays above the copy */
-    padding: min(100vw, 28rem) 1.25rem 2.25rem;
     background: var(--color-forest-deep);
   }
   .ct-photo {
     z-index: -1;
     object-fit: cover;
-    object-position: 30% 0%;
-    opacity: 0.6;
-    mask-image: linear-gradient(to top, transparent 35%, black 75%);
-  }
-  @media (min-width: 1024px) {
-    .ct-photo { object-position: 30% 22%; opacity: 0.55; mask-image: linear-gradient(to top, transparent 10%, black 62%); }
+    object-position: 30% 22%;
+    opacity: 0.55;
+    mask-image: linear-gradient(to top, transparent 10%, black 62%);
   }
   .ct-side-in { max-width: 36rem; }
   .ct-title { font-size: clamp(2.25rem, 4.2vw, 3.5rem); font-weight: 900; line-height: 1.25; }
   .ct-lead { margin-block-start: 0.9rem; font-size: var(--text-300); line-height: 2; color: var(--text-muted); }
   .ct-channels { display: grid; gap: 0.6rem; margin-block-start: 1.75rem; }
-  @media (min-width: 640px) { .ct-channels { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .ct-channels { grid-template-columns: 1fr 1fr; } }
   .ct-channel {
     display: flex;
     align-items: center;
@@ -2300,6 +2295,31 @@ samp {
     font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .ct-avatar { display: none; }
+  /* phones: no type over the picture (owner, 1405/09) — a small round
+     portrait beside the title, and the channels as four icons with their
+     names, the values left to the links themselves */
+  @media (max-width: 1023.98px) {
+    .ct-side { padding: 7.25rem 1.25rem 2rem; }
+    .ct-photo { display: none; }
+    .ct-side-in { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: center; }
+    .ct-avatar {
+      display: block;
+      width: 4.25rem;
+      height: 4.25rem;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      box-shadow: 0 0 0 2px var(--color-gold);
+    }
+    .ct-title { font-size: 1.85rem; }
+    .ct-lead, .ct-channels { grid-column: 1 / -1; }
+    .ct-lead { margin-block-start: 1rem; font-size: var(--text-200); line-height: 1.95; }
+    .ct-channels { grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-block-start: 1.25rem; }
+    .ct-channel { flex-direction: column; gap: 0.45rem; padding: 0.8rem 0.25rem 0.7rem; text-align: center; }
+    .ct-channel .ct-value { display: none; }
+    .ct-label { color: var(--text-muted); font-weight: 700; }
   }
   .ct-form { padding: 2.5rem 1.25rem 3.5rem; }
   .ct-form-in { max-width: 36rem; margin-inline: auto; }

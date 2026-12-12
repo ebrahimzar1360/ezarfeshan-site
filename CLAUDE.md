@@ -295,7 +295,8 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   a long value — the LinkedIn URL; migration `20261212090000_contact_halves`),
   and the form on paper, the subject as one-press buttons instead of a
   select. It runs up under the header; the form half is a little wider so the
-  glass stays light. Phones stack them, the face above the copy. Form →
+  glass stays light. Phones stack them with no type over a picture: a small
+  round portrait beside the title, the channels as four icons. Form →
   `/api/contact`, stored as a `Lead`. No phone, no address anywhere (removed
   on purpose). Rejected: a letter-shaped form, a bento of channel tiles.
 - **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`
