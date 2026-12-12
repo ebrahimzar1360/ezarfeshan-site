@@ -3,10 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
-import { ArticleJsonLd } from '@/components/seo/JsonLd'
-import { ReferencesNote } from '@/components/site/ReferencesNote'
-import { ArticleGrid } from '@/components/ui/ArticleGrid'
-import { Breadcrumb } from '@/components/ui/Breadcrumb'
+import { ArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
+import { ArticleIndex } from '@/components/site/articles/ArticleIndex'
 import {
   TableOfContentsInline,
   TableOfContentsSticky,
@@ -101,8 +99,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const url = `${site.url}/articles/${article.slug}`
   const headings = extractHeadings(article.body)
 
-  // One array drives both the visible trail and the BreadcrumbList JSON-LD, so
-  // the two can never drift apart.
+  // No visible trail any more (the topic link above the title does its job);
+  // search engines still get the BreadcrumbList.
   const trail = [
     { name: 'مقالات', path: '/articles' },
     ...(article.topics[0]
@@ -110,6 +108,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       : []),
     { name: article.title, path: `/articles/${article.slug}` },
   ]
+
+  const topic = article.topics[0]
+  const authorLink = [author.primary, author.secondary].find((l) => l.label && l.href)
 
   return (
     <article>
@@ -123,142 +124,97 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         topics={article.topics}
         image={shareImage(article)}
       />
-      <header className="bp-grid relative overflow-hidden border-b border-border bg-bg-band">
-        <Container className="py-12 md:py-20">
-          <Breadcrumb trail={trail} />
-          <div className="mt-10 max-w-4xl">
-            {article.topics[0] && (
-              <Link
-                href={`/topics/${article.topics[0].slug}`}
-                className="enter inline-flex rounded-md border border-border-strong bg-bg-raised px-3 py-1 text-200 font-medium text-text no-underline transition-colors duration-150 hover:border-accent"
-              >
-                {article.topics[0].name}
-              </Link>
-            )}
-            <h1 className="enter mt-5 text-display-sm font-black leading-[1.25]" style={{ animationDelay: '80ms' }}>
+      <BreadcrumbJsonLd trail={trail} />
+
+      {/* Article page (owner's pick, 1405/09): the first screen in two
+          halves — title, lead and byline on the reading side, the cover
+          opposite — then the body with a rail beside it on lg and up. */}
+      <Container>
+        <header className={article.coverImage ? 'ar-hero' : 'ar-hero ar-hero-plain'}>
+          <div className="ar-head">
+            <p className="ar-kick enter">
+              {topic && <Link href={`/topics/${topic.slug}`}>{topic.name}</Link>}
+              {topic && <span aria-hidden className="ar-dot" />}
+              <span>{faNum(article.readingMinutes)} دقیقه مطالعه</span>
+            </p>
+            <h1 className="ar-title enter" style={{ animationDelay: '80ms' }}>
               {article.title}
             </h1>
-            <p className="enter mt-6 max-w-(--container-measure) text-500 leading-normal text-text-muted" style={{ animationDelay: '160ms' }}>
+            <p className="ar-lead enter" style={{ animationDelay: '160ms' }}>
               {article.excerpt}
             </p>
-            <div className="enter mt-8 flex items-center gap-4" style={{ animationDelay: '240ms' }}>
-              {portrait && (
-                <Image
-                  src={portrait.src}
-                  alt=""
-                  width={48}
-                  height={48}
-                  className="size-12 rounded-lg border border-border object-cover"
-                />
-              )}
+            <div className="ar-by enter" style={{ animationDelay: '240ms' }}>
+              {portrait && <Image src={portrait.src} alt="" width={44} height={44} />}
               <div>
-                <p className="text-300 font-bold text-text">{authorName}</p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-200 text-text-subtle">
-                  <span>{faNum(article.readingMinutes)} دقیقه مطالعه</span>
-                  {article.publishedAt && (
-                    <>
-                      <span aria-hidden>·</span>
-                      <time dateTime={article.publishedAt.toISOString()}>
-                        {formatDate(article.publishedAt)}
-                      </time>
-                    </>
-                  )}
-                </p>
+                <p className="ar-by-name">{authorName}</p>
+                {article.publishedAt && (
+                  <time dateTime={article.publishedAt.toISOString()}>
+                    {formatDate(article.publishedAt)}
+                  </time>
+                )}
               </div>
             </div>
           </div>
-        </Container>
-      </header>
-
-      {article.coverImage && (
-        <Container className="pt-10 md:pt-14">
-          <figure className="max-w-4xl">
-            <Image
-              src={article.coverImage}
-              alt={article.coverAlt ?? ''}
-              width={1600}
-              height={900}
-              sizes="(min-width: 1024px) 56rem, 100vw"
-              priority
-              className="aspect-[16/9] w-full rounded-xl border border-border object-cover"
-            />
-          </figure>
-        </Container>
-      )}
-
-      {/* Two columns from lg up. The contents sits in the *second* grid column,
-          which under dir="rtl" renders on the left — the arrangement
-          DESIGN-PLAN §8 drew, reached without a single `left` or `order`.
-
-          The body column keeps its own wrapper untouched: the gold reading rail
-          is positioned against that div, so moving or resizing it would stretch
-          the rail across the contents as well. */}
-      <Container className="relative py-14 md:py-20">
-        <div className="lg:grid lg:grid-cols-[minmax(0,var(--container-measure))_1fr] lg:gap-16">
-          <div className="relative ps-6 md:ps-8">
-            <ReadingProgress />
-            {hasDraftMarker(article.body) && <DraftNotice />}
-            <TableOfContentsInline headings={headings} />
-            <div className="prose">
-              <MDXRemote source={prepareMdx(article.body)} components={createMdxComponents()} />
-            </div>
-          </div>
-
-          <TableOfContentsSticky headings={headings} />
-        </div>
-      </Container>
-
-      <Container className="pb-10">
-        <ReferencesNote className="max-w-4xl" />
-      </Container>
-
-      <Container className="pb-16">
-        <div className="max-w-(--container-measure) border-t border-border pt-8">
-          <ShareRow url={url} title={article.title} />
-        </div>
-      </Container>
-
-      <section className="pb-16 md:pb-24">
-        <Container>
-          <div className="tone-inverse tone-deep bp-grid relative grid max-w-4xl items-center gap-8 overflow-hidden rounded-xl p-8 sm:grid-cols-[auto_1fr] md:p-10">
-            {portrait && (
+          {article.coverImage && (
+            <figure className="ar-cover">
               <Image
-                src={portrait.src}
-                alt=""
-                width={112}
-                height={112}
-                className="size-24 rounded-xl border border-border object-cover md:size-28"
+                src={article.coverImage}
+                alt={article.coverAlt ?? ''}
+                fill
+                sizes="(min-width: 1024px) 38rem, 100vw"
+                priority
               />
-            )}
-            <div>
-              {author.eyebrow && <p className="eyebrow">{author.eyebrow}</p>}
-              <p className="mt-3 text-600 font-bold">{authorName}</p>
-              <p className="mt-1 text-300 text-text-muted">{identity.role}</p>
-              <p className="mt-4 text-300 leading-prose text-text-muted">
-                <Inline text={author.bio || identity.description} />
-              </p>
-              <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-                {[author.primary, author.secondary]
-                  .filter((l) => l.label && l.href)
-                  .map((l) => (
-                    <Link key={l.href} href={l.href} className="text-300 font-medium">
-                      {l.label}
-                    </Link>
-                  ))}
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
+            </figure>
+          )}
+        </header>
+      </Container>
 
-      {related.length > 0 && (
-        <section className="border-t border-border bg-bg-band py-16 md:py-24">
-          <Container>
-            <h2 className="gold-marker mb-10 text-700 font-black">{copy.relatedTitle}</h2>
-            <ArticleGrid items={related} />
-          </Container>
-        </section>
-      )}
+      {/* The rail comes first in the DOM, so under dir="rtl" it sits on the
+          reading-start side. The body keeps its own wrapper: the gold reading
+          rail is positioned against that div. */}
+      <Container className="ar-wrap">
+        <aside className="ar-rail">
+          <TableOfContentsSticky headings={headings} />
+          <ShareRow url={url} title={article.title} />
+        </aside>
+        <div className="ar-body">
+          <ReadingProgress />
+          {hasDraftMarker(article.body) && <DraftNotice />}
+          <TableOfContentsInline headings={headings} />
+          <div className="prose">
+            <MDXRemote source={prepareMdx(article.body)} components={createMdxComponents()} />
+          </div>
+          <div className="ar-share-end">
+            <ShareRow url={url} title={article.title} />
+          </div>
+        </div>
+      </Container>
+
+      <Container className="ar-end">
+        <div className="ar-author">
+          {portrait && <Image src={portrait.src} alt="" width={72} height={72} />}
+          <div>
+            <p className="ar-author-name">{authorName}</p>
+            <p className="ar-author-bio">
+              <Inline text={author.bio || identity.description} />
+            </p>
+          </div>
+          {authorLink && (
+            <Link href={authorLink.href} className="ar-author-link">
+              {authorLink.label}
+            </Link>
+          )}
+        </div>
+
+        {related.length > 0 && (
+          <section aria-labelledby="ar-next" className="ar-next">
+            <h2 id="ar-next" className="ar-next-title">
+              {copy.relatedTitle}
+            </h2>
+            <ArticleIndex items={related} level={3} />
+          </section>
+        )}
+      </Container>
     </article>
   )
 }

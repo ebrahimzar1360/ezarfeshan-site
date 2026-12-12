@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Icon, type IconName } from './Icon'
 import { useToast } from './Toast'
 
 /**
@@ -9,21 +10,28 @@ import { useToast } from './Toast'
  * tracker on every article page.
  *
  * Copy is the only interactive part, so it is the only reason this file is a
- * client component.
+ * client component. Square icon buttons (article rail, 1405/09): each carries
+ * its platform's name as its accessible name and tooltip.
  */
 export function ShareRow({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false)
   const toast = useToast()
 
-  const targets = [
-    { label: 'واتس‌اپ', href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}` },
-    {
-      label: 'تلگرام',
-      href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
-    },
+  const targets: { label: string; icon: IconName; href: string }[] = [
     {
       label: 'لینکدین',
+      icon: 'linkedin',
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+    },
+    {
+      label: 'واتس‌اپ',
+      icon: 'whatsapp',
+      href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
+    },
+    {
+      label: 'تلگرام',
+      icon: 'send',
+      href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
     },
   ]
 
@@ -46,29 +54,35 @@ export function ShareRow({ url, title }: { url: string; title: string }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-      <span className="text-200 text-text-subtle">اشتراک‌گذاری</span>
-      {targets.map((t) => (
-        <a
-          key={t.label}
-          href={t.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-300 no-underline hover:underline"
+    <div className="share-row">
+      <span className="share-label">اشتراک‌گذاری</span>
+      <div className="share-btns">
+        {targets.map((t) => (
+          <a
+            key={t.label}
+            href={t.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.label}
+            title={t.label}
+            className="share-btn"
+          >
+            <Icon name={t.icon} />
+          </a>
+        ))}
+        {/* The icon turning into a tick is the confirmation, beside the control
+            the reader just pressed. The toast is only for the failure path. */}
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={copied ? 'کپی شد' : 'کپی لینک'}
+          title={copied ? 'کپی شد' : 'کپی لینک'}
+          className="share-btn"
+          data-done={copied ? '' : undefined}
         >
-          {t.label}
-        </a>
-      ))}
-      {/* The inline label stays the primary confirmation — it is beside the
-          control the reader just pressed, which beats a corner popup. The toast
-          is only for the failure path, which has no inline home. */}
-      <button
-        type="button"
-        onClick={copy}
-        className="text-300 text-link underline underline-offset-4 hover:text-link-hover"
-      >
-        {copied ? 'کپی شد' : 'کپی لینک'}
-      </button>
+          <Icon name={copied ? 'check' : 'copy'} />
+        </button>
+      </div>
     </div>
   )
 }

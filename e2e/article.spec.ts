@@ -63,16 +63,18 @@ test('the contents list appears once per viewport and its links resolve', async 
   await expect(page.locator(href!)).toHaveCount(1)
 })
 
-test('the article cover renders and is marked decorative', async ({ page }) => {
-  await page.goto('/')
-  const cover = page.locator('article img').first()
-  await expect(cover).toBeVisible()
-
-  // Generated covers carry nothing the adjacent heading does not, so alt is
-  // empty on purpose. A non-empty alt here would mean a real uploaded image.
-  const [alt, src] = await Promise.all([cover.getAttribute('alt'), cover.getAttribute('src')])
-  expect(alt).toBe('')
-  expect(src).toBeTruthy()
+test('the cover is the article\'s own picture, or nothing', async ({ page }) => {
+  // The page shows the cover uploaded in the editor beside the title. Without
+  // one the title takes the whole width: no generated stand-in.
+  await page.goto(ARTICLE)
+  const cover = page.locator('.ar-cover img')
+  if ((await cover.count()) > 0) {
+    await expect(cover).toBeVisible()
+    expect(await cover.getAttribute('src')).toBeTruthy()
+  } else {
+    await expect(page.locator('header.ar-hero-plain')).toHaveCount(1)
+    await expect(page.locator('header.ar-hero img').first()).not.toHaveAttribute('src', /covers|og/)
+  }
 })
 
 test('the reading rail still spans only the body copy', async ({ page }) => {

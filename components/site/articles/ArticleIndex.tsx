@@ -13,7 +13,17 @@ import type { ArticleCardData } from '@/lib/content/queries'
  * under the title. `start` is the number of rows on earlier pages, so the
  * numbering runs on across pages.
  */
-export function ArticleIndex({ items, start = 0 }: { items: ArticleCardData[]; start?: number }) {
+export function ArticleIndex({
+  items,
+  start = 0,
+  level = 2,
+}: {
+  items: ArticleCardData[]
+  start?: number
+  /** 3 where the list sits under its own h2 (an article's «خواندن بعدی»). */
+  level?: 2 | 3
+}) {
+  const Title = level === 3 ? 'h3' : 'h2'
   return (
     <ol className="ai">
       {items.map((a, i) => {
@@ -24,7 +34,7 @@ export function ArticleIndex({ items, start = 0 }: { items: ArticleCardData[]; s
               <span aria-hidden className="ai-num">
                 {faNum(start + i + 1).padStart(2, '۰')}
               </span>
-              <h2 className="ai-title">{a.title}</h2>
+              <Title className="ai-title">{a.title}</Title>
               <span className="ai-meta">
                 {topic && <span className="ai-topic">{topic}</span>}
                 <span className="ai-time">{faNum(a.readingMinutes)} دقیقه</span>

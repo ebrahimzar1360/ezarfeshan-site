@@ -2230,6 +2230,76 @@ samp {
   }
   .pb-cta:hover { color: var(--pb-on); filter: brightness(1.08); translate: 0 -1px; }
 
+  /* ---- ARTICLE PAGE: /articles/<slug>, ar- ---------------------------------
+     Owner's pick (1405/09): the first screen in two halves — kicker, title,
+     lead and byline on the reading side, the cover opposite — then the body
+     with a sticky rail on the reading-start side (contents with the current
+     section lit, share buttons). A compact author line and «خواندن بعدی» as
+     index rows close it. Phones: title, then the cover, then the body. */
+  .ar-hero { display: grid; gap: 2rem; padding-block: 2rem 1rem; }
+  .ar-kick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: var(--text-200); font-weight: 800; color: var(--link); }
+  .ar-kick a { color: inherit; text-decoration: none; }
+  .ar-kick a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ar-kick > span:last-child { color: var(--text-subtle); font-weight: 500; }
+  .ar-dot { inline-size: 4px; block-size: 4px; border-radius: 50%; background: var(--border-strong); }
+  .ar-title { margin-block-start: 0.9rem; font-size: clamp(1.9rem, 3.4vw, 3.1rem); font-weight: 900; line-height: 1.4; text-wrap: balance; }
+  .ar-lead { margin-block-start: 1.1rem; max-inline-size: 38rem; font-size: var(--text-400); line-height: 2; color: var(--text-muted); }
+  .ar-by { display: flex; align-items: center; gap: 0.8rem; margin-block-start: 1.75rem; font-size: var(--text-200); color: var(--text-subtle); }
+  .ar-by img { inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; object-fit: cover; }
+  .ar-by-name { font-weight: 800; color: var(--text); }
+  .ar-cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.25rem; background: var(--bg-sunken); }
+  .ar-cover img { object-fit: cover; }
+
+  .ar-wrap { display: block; padding-block: 2.5rem 3rem; }
+  .ar-rail { display: none; }
+  .ar-body { position: relative; padding-inline-start: 1.5rem; }
+  .ar-share-end { margin-block-start: 2.5rem; max-inline-size: var(--container-measure); padding-block-start: 1.5rem; border-block-start: 1px solid var(--border); }
+
+  .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  .share-label { font-size: var(--text-200); color: var(--text-subtle); }
+  .share-btns { display: flex; gap: 0.5rem; }
+  .share-btn {
+    display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem;
+    border: 1px solid var(--border); border-radius: 0.75rem; color: var(--link);
+    font-size: 1.1rem; text-decoration: none; background: transparent;
+    transition: border-color 150ms var(--ease-brand), background-color 150ms var(--ease-brand);
+  }
+  .share-btn:hover { border-color: var(--link); background: var(--bg-raised); }
+  .share-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .share-btn[data-done] { border-color: var(--link); }
+
+  .ar-end { padding-block-end: 4rem; }
+  .ar-author { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem 1.25rem; padding-block: 1.5rem; border-block: 1px solid var(--border); }
+  .ar-author img { inline-size: 4rem; block-size: 4rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent); }
+  .ar-author-name { font-size: var(--text-500); font-weight: 800; }
+  .ar-author-bio { margin-block-start: 0.25rem; font-size: var(--text-200); line-height: 1.9; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ar-author-link { grid-column: 1 / -1; font-size: var(--text-300); font-weight: 800; text-decoration: none; }
+  .ar-next { margin-block-start: 3.5rem; }
+  .ar-next-title { margin-block-end: 0.75rem; font-size: var(--text-600); font-weight: 900; }
+
+  @media (min-width: 768px) {
+    .ar-body { padding-inline-start: 2rem; }
+    .ar-author { grid-template-columns: auto 1fr auto; }
+    .ar-author-link { grid-column: auto; white-space: nowrap; }
+  }
+
+  @media (min-width: 1024px) {
+    .ar-hero {
+      grid-template-columns: 1fr 1.05fr; align-items: center; gap: 3.5rem;
+      min-block-size: calc(100svh - 6.5rem); padding-block: 1.5rem 2rem;
+    }
+    .ar-hero-plain { grid-template-columns: minmax(0, 52rem); min-block-size: 0; padding-block: 4rem 2rem; }
+    .ar-cover { aspect-ratio: auto; block-size: min(37.5rem, calc(100svh - 10rem)); border-radius: 1.5rem; }
+    .ar-wrap {
+      display: grid; grid-template-columns: 13rem minmax(0, calc(var(--container-measure) + 2rem));
+      justify-content: center; gap: 5rem; padding-block: 3rem 4rem;
+    }
+    .ar-rail { display: flex; flex-direction: column; gap: 2rem; position: sticky; inset-block-start: 7rem; align-self: start; }
+    .ar-rail .share-row { flex-direction: column; align-items: flex-start; }
+    .ar-share-end { display: none; }
+    .ar-end { max-inline-size: 65rem; }
+  }
+
   /* ---- ARTICLE INDEX: /articles, /topics/<slug> (ArticleIndex), ai- --------
      The list as a table of contents (owner's pick, 1405/09): rows between
      hairlines — number, the title large, topic, reading time. With a mouse

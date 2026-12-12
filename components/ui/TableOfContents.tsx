@@ -32,18 +32,15 @@ export function TableOfContentsInline({ headings }: { headings: Heading[] }) {
 }
 
 /**
- * Sticky, beside the body. In the article grid this is the second column, which
- * under dir="rtl" renders on the left — the arrangement DESIGN-PLAN §8 drew,
- * reached without a `left` or an `order` anywhere.
- *
- * `top-24` is 6rem, matching the scroll-margin already set on .prose h2/h3, so
- * an anchor jump clears the sticky header by exactly the same amount.
+ * Beside the body, lg and up, in the article's rail on the reading-start side.
+ * Not sticky itself: the article's rail (`.ar-rail`) is, so the share
+ * buttons under the list travel with it.
  */
 export function TableOfContentsSticky({ headings }: { headings: Heading[] }) {
   if (headings.length < MIN_HEADINGS) return null
 
   return (
-    <nav aria-label="فهرست مطالب" className="sticky top-24 hidden lg:block">
+    <nav aria-label="فهرست مطالب" className="hidden lg:block">
       <p className="mb-4 text-200 font-medium tracking-wide text-text-subtle">فهرست مطالب</p>
       <TocList headings={headings} />
     </nav>

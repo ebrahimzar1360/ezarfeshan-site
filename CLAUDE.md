@@ -342,6 +342,15 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   without a cover shows none. No masthead picture, no cards, no references
   box. Topic pages keep the small breadcrumb (it carries the JSON-LD).
   Rejected: a magazine front (the homepage already has one), an author column.
+- **Article page** (1405/09, owner's pick of three mockups): `/articles/<slug>`
+  opens in two halves on the first screen (`.ar-*`) — topic · minutes, title,
+  lead, byline on the reading side, the article's own cover opposite (none
+  without one: the title takes the width, no generated stand-in). Then the
+  body with a sticky rail on the reading-start side: the contents with the
+  current section lit, and share icon buttons (`ShareRow`); the gold reading
+  rail stays on the body's own wrapper. Closes with one author line and
+  «خواندن بعدی» as `ArticleIndex` rows. No visible breadcrumb (its JSON-LD
+  stays), no references box, no cards.
 - **Services** (`/services`, in the nav; reworked 1405/09, owner's pick of
   several mockups) are **picture panels** (`ServicesPanels`, `.svp-*`), one
   per CMS service (`services.*`, `getServices()` in `lib/content/services.ts`),
