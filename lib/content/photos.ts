@@ -39,7 +39,6 @@ export const PHOTOS = {
   tama: photo('tama-auto-service', 'خدمات فنی خودرو و مدیریت ظرفیت تعمیرگاه', 638, 359),
   intelligence: photo('organizational-intelligence', 'هوش و یادگیری سازمانی با استعاره کتاب و ایده‌های متصل', 508, 286),
   articles: photo('articles-learning', 'کتاب‌ها و نور ایده‌ها در فضای مطالعه حرفه‌ای', 509, 286),
-  contact: photo('contact-connect', 'ابزار ارتباط و شبکه‌سازی در فضایی واقعی و انتزاعی', 509, 286),
   leadership: photo('leadership-strategy', 'دست مدیر بر مهره شطرنج و مفهوم تصمیم راهبردی', 551, 310),
   growth: photo('growth-journey', 'پله‌های پیوسته در مسیر پیشرفت شغلی', 504, 284),
   newsletter: photo('newsletter-focus', 'فضای آرام کاری و لامپ روشن نماد ایده', 551, 310),
@@ -62,7 +61,6 @@ export const PAGE_PHOTOS = {
   about: PHOTOS.aboutWorkplace,
   projects: PHOTOS.systems,
   articles: PHOTOS.articles,
-  contact: PHOTOS.contact,
   newsletter: PHOTOS.newsletter,
 } as const
 

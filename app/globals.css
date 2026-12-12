@@ -2230,6 +2230,110 @@ samp {
   }
   .pb-cta:hover { color: var(--pb-on); filter: brightness(1.08); translate: 0 -1px; }
 
+  /* ---- CONTACT: /contact, ct- -----------------------------------------------
+     Two halves on one screen (owner's pick, 1405/09): the desk portrait on
+     the dark ground with the title and the channels, the form on paper. It
+     runs up under the glass header like a dark band; the form half is a
+     little wider, so the header's middle (what HeaderTone samples) sits on
+     paper and the glass stays light. Phones stack the halves. */
+  body:has(#main > .ct:first-child) .site-header { margin-block-end: -6rem; }
+  .ct { display: grid; }
+  .ct-side {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* phones: the face clears the header and stays above the copy */
+    padding: min(100vw, 28rem) 1.25rem 2.25rem;
+    background: var(--color-forest-deep);
+  }
+  .ct-photo {
+    z-index: -1;
+    object-fit: cover;
+    object-position: 30% 0%;
+    opacity: 0.6;
+    mask-image: linear-gradient(to top, transparent 35%, black 75%);
+  }
+  @media (min-width: 1024px) {
+    .ct-photo { object-position: 30% 22%; opacity: 0.55; mask-image: linear-gradient(to top, transparent 10%, black 62%); }
+  }
+  .ct-side-in { max-width: 36rem; }
+  .ct-title { font-size: clamp(2.25rem, 4.2vw, 3.5rem); font-weight: 900; line-height: 1.25; }
+  .ct-lead { margin-block-start: 0.9rem; font-size: var(--text-300); line-height: 2; color: var(--text-muted); }
+  .ct-channels { display: grid; gap: 0.6rem; margin-block-start: 1.75rem; }
+  @media (min-width: 640px) { .ct-channels { grid-template-columns: 1fr 1fr; } }
+  .ct-channel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid color-mix(in oklab, var(--color-paper) 13%, transparent);
+    border-radius: 0.9rem;
+    background: color-mix(in oklab, var(--color-paper) 7%, transparent);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 150ms var(--ease-brand), border-color 150ms var(--ease-brand);
+  }
+  .ct-channel:hover {
+    border-color: color-mix(in oklab, var(--color-gold) 45%, transparent);
+    background: color-mix(in oklab, var(--color-paper) 12%, transparent);
+  }
+  .ct-channel:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ct-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.7rem;
+    background: var(--color-gold);
+    color: var(--color-forest-deep);
+    font-size: 1.15rem;
+  }
+  .ct-label { display: block; font-size: var(--text-200); color: var(--text-subtle); }
+  .ct-value {
+    display: block;
+    overflow: hidden;
+    font-size: var(--text-300);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ct-form { padding: 2.5rem 1.25rem 3.5rem; }
+  .ct-form-in { max-width: 36rem; margin-inline: auto; }
+  .ct-subjects { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ct-subject span {
+    display: inline-flex;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-raised);
+    font-size: var(--text-200);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-brand), border-color 150ms var(--ease-brand), color 150ms var(--ease-brand);
+  }
+  .ct-subject span:hover { border-color: var(--border-strong); }
+  .ct-subject input:checked + span {
+    border-color: var(--color-forest);
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+  .ct-subject input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (min-width: 1024px) {
+    .ct { grid-template-columns: 1fr 1.08fr; min-height: 100svh; }
+    .ct-side { padding: 8rem clamp(2rem, 4.5vw, 4.5rem) 3rem; }
+    .ct-form {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7.5rem clamp(2rem, 5vw, 5rem) 3rem;
+    }
+    .ct-form-in { width: 100%; margin-inline: 0; }
+  }
+
   /* ---- SERVICES: /services (ServicesPanels), svp- ----------------------------
      One picture panel per service (owner's pick, 1405/09). Laptop and up: one
      screen, the panels side by side, the open one wide (flex-grow); its copy

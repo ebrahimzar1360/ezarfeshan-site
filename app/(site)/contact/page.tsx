@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { Inline } from '@/components/cms/Inline'
 import { ContactForm } from '@/components/site/ContactForm'
-import { PageBand } from '@/components/site/PageBand'
-import { Container } from '@/components/ui/Container'
 import { Icon } from '@/components/ui/Icon'
 import { getSection } from '@/lib/cms/content'
 import { cmsMetadata } from '@/lib/cms/metadata'
-import { PAGE_PHOTOS } from '@/lib/content/photos'
+import { PHOTOS } from '@/lib/content/photos'
 import { getChannels } from '@/lib/cms/site'
 
 export const revalidate = 3600
@@ -16,10 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The most minimal page: the ways to reach me and four form fields. No
- * telephone and no street address — removed at the owner's request
- * (1405/07/24). Channels, copy and form labels are the CMS's, so none is
- * written twice.
+ * Two halves on one screen (owner's pick, 1405/09): on the start side the
+ * desk portrait on the dark burgundy ground with the title, one line and the
+ * four channels; on the other side the form on paper. No telephone and no
+ * street address — removed at the owner's request (1405/07/24). A channel
+ * shows its `short` text when it has one (a long URL does not fit a tile).
+ * Phones stack the halves. Copy, channels and form labels are the CMS's.
  */
 export default async function ContactPage() {
   const [page, form, channels] = await Promise.all([
@@ -27,75 +28,59 @@ export default async function ContactPage() {
     getSection('contact.form'),
     getChannels(),
   ])
+  const photo = PHOTOS.homeHero
 
   return (
-    <>
-      <PageBand
-        title={<Inline text={page.title} accentClass="text-gold-light" />}
-        lead={page.lead ? <Inline text={page.lead} accentClass="text-gold-light" /> : undefined}
-        photo={PAGE_PHOTOS.contact}
-      />
-
-      <Container className="py-12 md:py-20">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-8">
+    <div className="ct">
+      <section className="ct-side tone-inverse" aria-labelledby="contact-title">
+        <Image src={photo.src} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="ct-photo" />
+        <div className="ct-side-in">
+          <h1 id="contact-title" className="ct-title">
+            <Inline text={page.title} accentClass="text-gold-light" />
+          </h1>
+          {page.lead && (
+            <p className="ct-lead">
+              <Inline text={page.lead} accentClass="text-gold-light" />
+            </p>
+          )}
           {channels.length > 0 && (
-            <section aria-labelledby="channels-title" className="card-v3 p-6 md:p-8" data-reveal>
-              <h2 id="channels-title" className="text-600 font-extrabold">
-                {page.channelsTitle}
-              </h2>
-              <ul className="mt-6 divide-y divide-border">
-                {channels.map((c) => (
+            <ul className="ct-channels" aria-label={page.channelsTitle || undefined}>
+              {channels.map((c) => {
+                const text = c.short || c.value
+                return (
                   <li key={`${c.label}-${c.href}`}>
                     <a
                       href={c.href}
                       {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="group flex items-center gap-4 py-4 no-underline"
+                      className="ct-channel"
                     >
-                      <span
-                        aria-hidden
-                        className="grid size-12 flex-none place-items-center rounded-xl bg-forest text-500 text-paper transition-colors duration-150 group-hover:bg-emerald"
-                      >
+                      <span aria-hidden className="ct-icon">
                         <Icon name={c.icon} />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-200 text-text-subtle">{c.label}</span>
-                        <span
-                          className={`mt-0.5 block break-all text-300 font-bold text-text transition-colors duration-150 group-hover:text-link ${
-                            c.latin ? 'latin' : ''
-                          }`}
-                        >
-                          {c.value}
-                        </span>
+                        <span className="ct-label">{c.label}</span>
+                        <span className={`ct-value ${c.short ? '' : c.latin ? 'latin' : ''}`}>{text}</span>
                       </span>
                     </a>
                   </li>
-                ))}
-              </ul>
-            </section>
+                )
+              })}
+            </ul>
           )}
-
-          <section aria-labelledby="form-title" className="card-v3 p-6 md:p-8" data-reveal>
-            <h2 id="form-title" className="text-600 font-extrabold">
-              {page.formTitle}
-            </h2>
-            {page.formIntro && <p className="mt-2 text-300 text-text-muted">{page.formIntro}</p>}
-            <div className="mt-6">
-              <ContactForm copy={form} />
-            </div>
-          </section>
         </div>
+      </section>
 
-        {(page.directTitle || page.directText) && (
-          <div className="mt-6 rounded-2xl bg-bg-band px-6 py-6 md:px-8" data-reveal>
-            {page.directTitle && <p className="text-400 font-bold">{page.directTitle}</p>}
-            {page.directText && (
-              <p className="mt-2 max-w-[40rem] text-300 leading-normal text-text-muted">
-                <Inline text={page.directText} />
-              </p>
-            )}
+      <section className="ct-form" aria-labelledby="form-title">
+        <div className="ct-form-in">
+          <h2 id="form-title" className="text-600 font-extrabold">
+            {page.formTitle}
+          </h2>
+          {page.formIntro && <p className="mt-2 text-300 text-text-muted">{page.formIntro}</p>}
+          <div className="mt-6">
+            <ContactForm copy={form} />
           </div>
-        )}
-      </Container>
-    </>
+        </div>
+      </section>
+    </div>
   )
 }

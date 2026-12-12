@@ -11,6 +11,8 @@ export type Channel = {
   icon: IconValue
   label: string
   value: string
+  /** the contact page's tile text when the value is too long; empty → value */
+  short?: string
   href: string
   latin: boolean
   inFooter: boolean

@@ -289,8 +289,15 @@ bands). Five pages and a five-link nav: خانه · درباره من · پرو�
   sentence, a full-width button, the neighbours; no breadcrumb, status or
   labels. Phone cards on /projects: name, line, picture, an arrow. Rejected:
   a long scrolling project page.
-- **Contact** has four channels and a four-field form → `/api/contact`, stored as a
-  `Lead`. No phone, no address anywhere (removed on purpose).
+- **Contact** (1405/09, owner's pick of three mockups) is **two halves on one
+  screen** (`.ct-*`): the desk portrait on the dark ground with the title, the
+  lead and the four channels as small tiles (a channel's `short` text replaces
+  a long value — the LinkedIn URL; migration `20261212090000_contact_halves`),
+  and the form on paper, the subject as one-press buttons instead of a
+  select. It runs up under the header; the form half is a little wider so the
+  glass stays light. Phones stack them, the face above the copy. Form →
+  `/api/contact`, stored as a `Lead`. No phone, no address anywhere (removed
+  on purpose). Rejected: a letter-shaped form, a bento of channel tiles.
 - **Homepage services** (1405/09) are a picture, not cards: `ServicesMap`
   shows the owner's photograph of a processor on a circuit board
   (`brand-source/services/chip.webp`, generated to his prompt with a blank
